@@ -50,7 +50,34 @@ p { margin: .55rem 0 1.1rem; color: var(--muted) }
   box-shadow: inset 0 1px #fff5, 0 2px 4px #27388033;
 }
 .primary:hover,.packages a:hover,.apps a:hover { filter: brightness(.96); text-decoration: none }
-#try, #system { border-top: 1px solid var(--line); padding: 2rem 0 }
+#try, #why, #system { border-top: 1px solid var(--line); padding: 2rem 0 }
+#why p, #why ul { max-width: 44rem }
+#why ul { padding-left: 1.2rem; color: var(--muted) }
+#why li { margin: .65rem 0; padding-left: .25rem }
+#why li::marker { color: var(--accent) }
+#why strong { color: #202023 }
+#why .matrix { display: block; overflow-x: auto; margin: .8rem 0 1rem }
+#why table { width: 100%; border-spacing: 0; font-size: .91rem; min-width: 49rem }
+#why th, #why td { padding: .6rem .45rem; border-bottom: 1px solid #e9e9ed }
+#why th { font-weight: 600 }
+#why tr > :first-child { text-align: left; padding-left: 1rem; width: 34%; position: sticky; left: 0; background: white }
+#why thead th { background: linear-gradient(white,#f5f5f7) }
+#why tr > :nth-child(2) { background: #eef0ff; color: #384da9 }
+#why tbody th { font-weight: 400 }
+#why td { text-align: center; width: 11% }
+#why tbody tr:last-child > * { border: 0 }
+#why tbody tr:hover > * { background-color: #f4f5fc }
+#why .key { display: flex; gap: .45rem 1.1rem; flex-wrap: wrap; font-size: .87rem }
+#why [data-mark] { font: bold 1rem system-ui, sans-serif; color: #606068 }
+#why [data-mark="yes"] { color: #14704d }
+#why [data-mark="no"] { color: #a3433c }
+#why [data-mark="varies"] { color: #885b06 }
+#why [data-mark="planned"] { color: #4355b6 }
+#why .scope { font-size: .87rem; max-width: 54rem }
+@media(max-width: 930px) {
+  #why tr > :first-child { width: 10rem; min-width: 10rem; max-width: 10rem; padding-left: .65rem }
+  #why table { font-size: .85rem; min-width: 43rem }
+}
 aside { font-size: .94rem; margin: 1rem 0; color: #654516 }
 .panel {
   background: white;

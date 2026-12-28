@@ -77,6 +77,19 @@ tar -xzf quartz-framework-0.1.0-linux-x86_64.tar.gz -C ~/.local --strip-componen
     </div>
     <div class="sources"><a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/source.tar.gz">Framework source</a> <a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/SHA256SUMS">SHA-256 checksums</a></div>
   </section>
+  <section id="why">
+    <h2>Why use quartz?</h2>
+    <p>Our goal is to keep apps working after their maintainers move on.</p>
+    <script defer src="comparison.js"></script>
+    <noscript><ul>
+      <li><strong>Linux packages.</strong> Gems carry private libraries, so two apps can use different versions without changing the base OS.</li>
+      <li><strong>Flatpak.</strong> Gems target versioned quartz interfaces instead of a shared runtime release. The framework team takes on compatibility work.</li>
+      <li><strong>AppImage.</strong> You still get a single file. The framework defines which services apps can rely on across distributions.</li>
+      <li><strong>Docker.</strong> A gem calls the framework directly, without starting a container.</li>
+      <li><strong>Bluefin.</strong> We share the goal of separate OS and app updates. You can also add the quartz framework to your current distribution.</li>
+    </ul></noscript>
+    <a href="why/">Read the full comparison and how permissions work ↗</a>
+  </section>
   <section id="system">
     <h2>About quartz</h2>
     <details>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Why quartz? · Keeping apps working across upgrades</title>
+  <meta name="description" content="What a gem carries, what the quartz framework provides, and how that differs from Flatpak, AppImage, Docker and Bluefin.">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="../home.css">
+  <style>
+    main { max-width: 39rem; margin: 3rem auto; line-height: 1.65 }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.4rem) }
+    h2 { margin: 2rem 0 .8rem; font-size: 1.55rem }
+    p { color: #38383e }
+    h1 + p { font-size: 1.16rem }
+    .panel { display: block; padding: 1.1rem 1.3rem }
+    .panel p:last-child { margin-bottom: 0 }
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><img src="../mark.svg" width="25" height="29" alt="">quartz</a>
+  <a href="../#try">Downloads</a>
+  <a href="../architecture/">Architecture</a>
+  <a href="../contribute/">Contribute</a>
+</header>
+<main>
+  <small>Why quartz?</small>
+  <h1>What happens after the last release?</h1>
+  <p>You have ten years of drawings in a format only one program understands. The developer has moved on. You saved the installer. Will it still open your work on your next computer?</p>
+  <p>That depends on what the program expects the computer to provide. If it expects a particular version of a library your distribution dropped, keeping the installer may buy you very little.</p>
+  <div class="panel">
+    <p><strong>The gem carries what the developer chose.</strong> In the drawing program, that might include the library that reads your old files. A newer app can bring a different version.</p>
+    <p><strong>The framework supplies what the system promises.</strong> The program asks quartz to open a document through a versioned interface. On Linux, the framework translates that request into operations the host understands.</p>
+  </div>
+  <p>Developers call the binary form of that promise an ABI. If the host changes how it opens files, quartz can adapt the implementation once. Our aim is for the original program to keep using the interface it was built against, without a rebuild.</p>
+
+  <h2>Who keeps an old app working?</h2>
+  <p>An unmaintained AppImage, Flatpak or distribution package can still work today. The question is who can fix a compatibility break tomorrow. If a hundred old apps use the same quartz interface, the framework team can preserve that interface for all of them, even if nobody is left to publish new builds.</p>
+  <p>That commitment has limits. We can keep the file-opening interface working. We can’t fix a bug in the drawing program’s private file decoder without updating the program or its bundled library.</p>
+
+  <h2>How does that compare?</h2>
+  <p><strong>Distribution packages.</strong> A distribution can patch a shared library once for many apps. It also decides which versions to keep available. Gems let publishers keep private versions, at the cost of duplicate files and responsibility for security updates.</p>
+  <p><strong>Flatpak.</strong> A <a href="https://docs.flatpak.org/en/latest/basic-concepts.html">Flatpak app targets a shared runtime</a> and can bundle additional libraries. That gives developers a common base across distributions. When a runtime branch stops receiving fixes, someone still has to move the app forward. With quartz, the shared maintenance work goes into supporting older system interfaces. Each app brings the libraries it needs beyond those interfaces.</p>
+  <p><strong>AppImage.</strong> Both let you keep a file and run it directly. An <a href="https://docs.appimage.org/reference/best-practices.html">AppImage publisher decides what the target systems can supply</a> and bundles the rest. A gem publisher can target a documented quartz interface instead of estimating what different distributions have in common. The tradeoff is that you need the framework installed. Package size depends on the app.</p>
+  <p><strong>Docker.</strong> A <a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/">container image</a> lets you reproduce an application’s environment. A gem calls into the current system through quartz. You don’t need to ship a Linux filesystem or start a container to open your drawing.</p>
+  <p><strong>Bluefin.</strong> We share <a href="https://docs.projectbluefin.io/introduction/">Bluefin’s goal of updating the base separately from apps</a>. Bluefin uses Flatpak for graphical applications and Homebrew for command-line tools. Our Fedora-based desktop will ship the same framework you can install on another distribution.</p>
+
+  <h2>How to read the comparison</h2>
+  <p>Each column describes the usual way to run an app once the platform is installed. For Bluefin we compare its graphical apps, which use Flatpak. A dash means the project leaves that decision to another layer. A diamond marks a quartz design goal.</p>
+  <p>Portability and file delivery are separate questions. You can <a href="https://docs.flatpak.org/en/latest/single-file-bundles.html">distribute a Flatpak as one file</a>, but its dependencies travel separately. A gem can run directly from a file once the framework is present. The framework supplies the system interfaces across distributions. It also implements the same binary interface as native quartz for the small apps we’ve tested.</p>
+  <p>Sharing that interface means an app can call system services without carrying its own Linux base image. It doesn’t guarantee a smaller download. Two gems might each ship a large private copy of the same library.</p>
+
+  <h2>What about the desktop itself?</h2>
+  <p>A desktop needs to know which windows are open. It shouldn’t need to know how a particular display server tracks them. The quartz design lets the desktop ask for a window interface and lets the system choose the provider. That gives desktop developers a specific boundary to port when the underlying system changes.</p>
+  <p>Security follows the same principle. A gem can declare that it needs a document. A separate security subsystem can grant access to the drawing you chose while keeping the rest of your folder private. Copying the gem to another machine shouldn’t copy your permission decisions with it.</p>
+
+  <h2>What works today?</h2>
+  <p>We’ve run the same small x86-64 gems on Linux and native quartz. That demonstrates portability across two systems. Years of backward compatibility will take years to prove.</p>
+  <p>The Linux preview runs trusted local files without a sandbox. Keeping an old binary runnable doesn’t make it safe to open untrusted files.</p>
+  <a class="primary" href="../#try">Try a gem</a>
+  <a href="../architecture/">Read the architecture</a>
+</main>
+</body>
+</html>
