@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 396" fill="none">
+<defs>
+<pattern id="grid" width="48" height="28" patternUnits="userSpaceOnUse"><path d="M0 0 48 28M0 28 48 0" stroke="#baa5ee" stroke-opacity=".15" stroke-width=".7"/></pattern>
+<radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="edge"><rect width="480" height="396" fill="url(#fade)"/></mask>
+<linearGradient id="glass" x2=".9" y2=".4"><stop stop-color="#d4baff"/><stop offset="1" stop-color="#7750cd" stop-opacity=".38"/></linearGradient>
+<g id="plate" stroke="#d4bcff" stroke-width="1.2" stroke-linejoin="round">
+<path d="M72 126 240 28 408 126 240 224Z" fill="url(#glass)"/>
+<path d="M72 126V142L240 240V224Z" fill="#7651ca"/>
+<path d="M240 224V240L408 142V126Z" fill="#ac8cec"/>
+<path d="M120 98 288 196M168 70 336 168M216 42 384 140M96 140 264 42M144 168 312 70M192 196 360 98" opacity=".34"/>
+</g></defs>
+<rect width="480" height="396" fill="url(#grid)" mask="url(#edge)"/>
+<use href="#plate" y="126" opacity=".6"/><use href="#plate" y="63" opacity=".82"/><use href="#plate"/>
+<path d="M72 142V252M240 240V350M408 142V252" stroke="#fff" stroke-dasharray="3 5"/>
+<path d="M168 126 240 84 312 126 240 168Z" fill="#f6efff"/>
+<path d="M192 126 240 98 288 126 240 154Z" fill="#8061c1"/>
+<path d="M216 126 240 112 264 126 240 140Z" fill="#efe6ff"/>
+</svg>

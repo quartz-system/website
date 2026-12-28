@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The origin, architecture, and first release of quartz, an open call for contributors.">
+  <title>Help me build quartz</title>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="call-for-contributors.css">
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the article</a>
+  <header class="hero">
+    <div class="hero-inner">
+      <a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">quartz</a>
+      <h1>Help me build quartz</h1>
+      <a class="hero-link" href="#where-i-need-help">Where to help <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main class="reading-layout">
+    <nav class="contents" aria-label="In this paper">
+      <p>In this paper</p>
+      <ol><li><a href="#what-i-want-quartz-to-promise">What I want quartz to promise</a></li><li><a href="#how-the-system-fits-together">How the system fits together</a></li><li><a href="#what-works-today">What works today</a></li><li><a href="#where-i-need-help">Where I need help</a></li></ol>
+    </nav>
+    <article id="article" tabindex="-1">
+<p class="archive"><strong>From the archive</strong> · This essay describes the original Linux-based project. The <a href="../">current quartz prototype</a> runs its own microkernel.</p>
+<p>Suppose you kept a copy of a Linux game you bought ten years ago. You still have a machine that can run it, and the kernel still knows how to load the executable. But the game needs a library your distribution stopped shipping, and the studio that built it is gone. Whose job is it to get that game running again?</p>
+<p>That question was the starting point for my open letter on Linux compatibility. I wanted to see if a Linux-based OS could take responsibility for keeping a defined set of userspace interfaces working over time. The part of Windows NT I wanted to borrow was the expectation that an old binary built against a supported interface could still run after the system underneath it had changed. The letter was a proposal. quartz is my attempt to build a system where we can actually test it. <a href="https://parallel-minds0.github.io/An-Open-Letter-on-Linux-Compatibility/">An Open Letter on Linux Compatibility</a></p>
+<p>I haven't built an operating system before. I've used a chatbot to help turn the idea into a design and get prototypes running. That got me far enough to boot a GNOME session under our own init, but there's a lot of judgment between a working VM and an OS someone can depend on. I need people who can read the code, tell me where the design is wrong, and take responsibility for pieces of the system with me.</p>
+<h2 id="what-i-want-quartz-to-promise">What I want quartz to promise</h2>
+<p>A developer should be able to build an app against the published quartz interfaces, archive the binary, and run that same binary on a supported release years later. Ten years is the goal. The scope has to be written down precisely enough that a maintainer can tell whether a behavior change breaks it. That means documenting calling conventions, data layout, symbol versions, permission behavior, and what happens when a call fails. When we need to correct an interface, the design allows us to publish a new version and keep the old behavior available to existing clients.</p>
+<p>Linux already gives us a kernel-to-userspace compatibility boundary. This project is about the libraries, protocols, and services above it. An app can ship private dependencies in its bundle, as it might with other packaging systems. I still want the maintainer of the OS to be able to say which shared interfaces the app can rely on, even if the user reinstalls the app offline from a copy they saved themselves. The first compatibility experiment is deliberately small. Build a C client that requests and queries a service, archive the executable, change the provider underneath it, and run the same executable again. <a href="https://github.com/quartz-system/quartz-contract">quartz-contract</a></p>
+<h2 id="how-the-system-fits-together">How the system fits together</h2>
+<h3>The interface between an app and the OS</h3>
+<p><strong>mica</strong> is the planned native C library and runtime. <strong>libquartz</strong> is a separate C library through which apps request OS services. <strong>quartz-core</strong> implements those services and coordinates providers for the shared desktop environment, including login sessions, seats, device access, and system actions. <strong>garnet</strong> runs as PID 1 and supervises processes. For example, GDM and PAM authenticate a user, quartz-core tracks the session and its seat, and garnet supervises the processes in that session. AGATE is the native utilities subsystem and uses the quartz interfaces.</p>
+<p>The <strong>official Core API/ABI</strong> also includes selected Wayland protocols, native PipeWire, a selected EGL rendering path, the XDG FileChooser and ScreenCast portals, AT-SPI, selected NetworkManager D-Bus interfaces, and the XDG Base Directory Specification. GNOME is our first desktop. A different desktop or a small window manager should be able to satisfy the same contract with compatible session services and backends. For XDG paths, quartz-core owns the session environment and per-user runtime directory lifecycle. Deployment owns the storage underneath, including the read-only system generation and the persistent backing for user configuration, data, and state. <a href="https://github.com/quartz-system/libquartz">libquartz</a> · <a href="https://github.com/quartz-system/quartz-core">quartz-core</a> · <a href="https://github.com/quartz-system/garnet">garnet</a></p>
+<h3>Graphics, media, and optional providers</h3>
+<p>A compositor uses the selected EGL path and a matching Mesa or vendor driver. The user-space driver works with the Linux GPU driver and DRM/KMS. Kernel drivers and the firmware they need ship with the selected Kernel component. A Vulkan app declares the version and features it needs, and the composition must supply a compatible loader, driver, and device. VA-API has its own checks because support for rendering tells us little about which codecs the video engine can decode or encode. CUDA has its own toolkit, driver, and hardware requirements.</p>
+<p>On the audio side, a native PipeWire client connects to the audio server. WirePlumber can supply session policy, and the ALSA library is the user-space path to the kernel audio driver. PulseAudio and JACK compatibility are optional interface claims. So are Vulkan, VA-API, CUDA, and additional OpenGL profiles. An app that requires one of these should get a useful error if the system can't meet that requirement. The same provider model can describe optional runtimes such as Bash, Wine, Proton, and Waydroid, each with its own launch rules and state.</p>
+<h3>Apps, permissions, and updates</h3>
+<p>A gem is an application bundle. It can contain an app, helper executables, and private libraries. A user can install one from a file or from a repository. The permission system has to work in both cases. When a user chooses a photo in a file dialog, for example, the app needs access to the chosen photo. Corundum is the component for granting that access and confining the rest of the launch. We have early grant code. Getting the desktop picker, app launcher, and enforcement to agree throughout a real session is still work. <a href="https://github.com/quartz-system/gem">gem</a> · <a href="https://github.com/quartz-system/quartz-security">Corundum</a></p>
+<h3>What actually boots</h3>
+<p>A Scheme declaration describes the system the user wants. The master manager is meant to resolve compatible subsystems for the target hardware, then record exact provider builds and artifact digests in a lock. A kernel is one of those selections. A user should be able to inspect the declaration, the lock, and the generation that actually booted.</p>
+<p>The deployment layer stages the resolved system as a read-only Btrfs generation. Each EFI boot entry points to the matching kernel, initramfs, and root. The user can try an update and return to a retained generation offline. Home and application state have separate writable storage so that changing the system generation preserves user files. Slate and the CLI are intended to use the same validation and deployment path. The existing EFI fixtures already let us test parts of this design. A general resolver and the complete installation workflow are still ahead of us. <a href="https://github.com/quartz-system/quartz-system">quartz-system</a> · <a href="https://github.com/quartz-system/quartz-deploy">quartz-deploy</a> · <a href="https://github.com/quartz-system/slate">Slate</a></p>
+<h2 id="what-works-today">What works today</h2>
+<p>In a direct x86-64 QEMU boot, garnet ran as PID 1. GDM accepted a password and started GNOME on Wayland. All twelve bundled gems registered, and Calculator opened from its registered entry using the preview runner. Logout returned to GDM, and a shutdown request from the test console powered off the VM cleanly. The run exposed concrete gaps. A stale Wayland socket remained after logout, and the desktop portal reported missing FUSE and PipeWire connections.</p>
+<p>Separate EFI fixtures exercised kernel selection, trial boot, and rollback with matched boot artifacts. One reached a GNOME preview, and another verified garnet as PID 1 on a minimal root. The combined test with the regular garnet GNOME payload is still open. The immediate work is to make the direct-boot system repeatable and verify its Core services. Then we can put that same payload through the EFI fixture and test installation through Slate and the CLI. <a href="https://github.com/quartz-os-org/quartz">Project and source index</a></p>
+<h2 id="where-i-need-help">Where I need help</h2>
+<ul>
+<li><strong>Linux desktop and system integration.</strong> Help turn the direct-boot build into a repeatable recipe. Pick a session bug and follow it through GDM, quartz-core, garnet, and the compositor. The stale runtime directory after logout is a concrete place to start.</li>
+<li><strong>C libraries and ABI maintenance.</strong> Review what belongs in mica and libquartz. Help define a small public surface and a test that catches a real binary compatibility break when a provider changes.</li>
+<li><strong>Desktop permissions, audio, and accessibility.</strong> Bring up native PipeWire under the supervised session, trace a portal request all the way to enforcement, or help make the greeter and first-run flow usable with Orca.</li>
+<li><strong>Release engineering and testing.</strong> Make the QEMU checks repeatable from pinned inputs and preserve the logs that explain a failure. Once the payload is ready, help exercise kernel switching, failed updates, and offline recovery on the same installation.</li>
+<li><strong>Design and documentation.</strong> Work through first boot and recovery with someone who has never seen the system. Help us write SDK examples that an app developer can compile and run.</li>
+</ul>
+<p>You can help without signing up to maintain a whole subsystem. A patch, a reproducible failure, or a specific objection to one interface would give us something to work on together. If you're interested in longer-term maintenance, I'd also like to talk about the question the letter left open. A ten-year promise needs people paid to investigate regressions in year nine. The letter proposes maintenance work for hardware makers as one way to fund that. I haven't worked out the first customer or company.</p>
+<p>If you'd like to help, tell me what part of the stack you know and what you'd want to look at first. <a href="mailto:contact.parallelminds@proton.me">Email me</a> or start with the <a href="https://github.com/quartz-system">public source repositories</a>.</p>
+
+    </article>
+  </main>
+</body>
+</html>

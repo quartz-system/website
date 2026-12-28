@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+:root{font:17px/1.6 system-ui,sans-serif;background:#fbfaf7;color:#252233;--rule:#ddd8e6}
+body,h1,h2,h3,p{margin:0}
+.wrap{width:min(68rem,89%);margin:auto}
+header,.hero{background:#1d162d;color:#fbfaf7}
+nav,.brand,.actions,footer{display:flex;align-items:center;gap:1.65rem}
+nav{min-height:4.6rem;font-size:.9rem;border-bottom:1px solid #ffffff24}
+.brand{margin-right:auto;gap:.6rem;font-size:1.45rem;letter-spacing:-.04em;font-weight:600}
+a{color:#583c90;text-decoration:none;font-weight:520}
+a:hover{text-decoration:underline;text-underline-offset:.25em}
+nav a,.actions a{color:inherit}
+.hero{background:radial-gradient(ellipse at 77% 55%,#493364,transparent 53%),#1d162d;border-bottom:4px solid #ad90ff}
+.split{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%;padding:2.6rem 0}
+.art{width:100%}
+.tag,small{font:500 .82rem ui-monospace,monospace;color:#6949a5}
+.tag{color:#d7c4ff;letter-spacing:.04em}
+i{display:inline-block;background:#b39af7;width:.55rem;height:.55rem;border-radius:50%;margin-right:.45rem}
+h1{font-size:clamp(5rem,9vw,7.3rem);line-height:1.07;letter-spacing:-.042em;font-weight:550;margin:.4rem 0 1.2rem}
+.hero p{color:#e3dbee;font-size:1.2rem;line-height:1.52;max-width:26em}
+.actions{margin-top:2rem;font-size:.93rem}
+.actions .button{background:#ebdfff;color:#241931;border-radius:.55rem;padding:.72rem 1.15rem}
+.button span{margin-left:.7rem}
+section{padding:3rem 0;border-bottom:1px solid var(--rule)}
+h2,h3{font-weight:550;letter-spacing:-.035em;line-height:1.25}
+h2{font-size:2rem;margin-bottom:1.25rem}
+h3{margin:.45rem 0;font-size:1.55rem}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.columns div{border-top:2px solid #bca8e9;padding-top:1.05rem;display:flex;flex-direction:column}
+section p{color:#5d5668;max-width:47rem;margin-bottom:1rem}
+.columns a{margin-top:auto}
+pre{padding:1.4rem;background:#251d36;color:#f1e9ff;overflow:auto;border-radius:.55rem}
+footer{justify-content:space-between;font-size:.88rem;padding:1.8rem 0}
+@media(max-width:760px){
+nav{flex-wrap:wrap;gap:.9rem;font-size:.8rem;padding:1rem 0}
+.brand{width:100%}
+.split,.columns{display:block}
+.art{display:none}
+.columns div+div{margin-top:2rem}
+.actions{gap:1rem;font-size:.85rem}
+.actions .button{padding:.65rem}
+.hero p{font-size:1.05rem}
+}

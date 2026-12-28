@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>quartz · An experimental operating system</title>
+<meta name="description" content="Explore quartz, an experimental operating system built in Rust. Boot the desktop or the mica shell in QEMU.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="home.css">
+<script src="legacy.js"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+<a class="brand" href="./"><img src="mark.svg" width="26" height="30" alt="">quartz</a>
+<a href="#system">System</a><a href="https://quartz-os.org/depot/">Repositories</a><a href="https://github.com/quartz-system/quartz/tree/main/docs">Docs</a><a href="contribute/">Contribute</a><a href="https://github.com/quartz-system">GitHub ↗</a>
+</nav></header>
+<main>
+<div class="hero"><div class="wrap split">
+<div><div class="tag"><i></i> Experimental · x86_64</div>
+<h1>quartz</h1>
+<p>An operating system built in Rust, with its own microkernel and a programmable shell called mica.</p>
+<div class="actions"><a class="button" href="#boot">Run in QEMU <span>↓</span></a><a href="https://github.com/quartz-system/quartz">Browse source ↗</a></div></div>
+<img class="art" src="layers.svg" alt="">
+</div></div>
+<section class="wrap" id="system">
+<h2>Inside the system</h2>
+<div class="columns">
+<div><small>01 &nbsp; / &nbsp; Kernel</small><h3>lattice</h3><p>The microkernel gives each process its own address space. Programs share resources through explicit grants.</p><a href="https://github.com/quartz-system/quartz/tree/main/lattice">Kernel source ↗</a></div>
+<div><small>02 &nbsp; / &nbsp; Shell</small><h3>mica</h3><p>Type a short command or write a Lisp program. The same language drives the quartz build.</p><a href="https://github.com/quartz-system/mica">Explore mica ↗</a></div>
+<div><small>03 &nbsp; / &nbsp; Desktop</small><h3>opal</h3><p>Open Files, Text Editor or Terminal in the graphical session. Each application draws into its own surface.</p><a href="https://github.com/quartz-system/opal">Desktop source ↗</a></div>
+</div></section>
+<section class="wrap" id="boot"><h2>Boot the prototype</h2>
+<p>On Linux, install stable Rust with rustup, a native linker, QEMU with GTK and OVMF firmware. Use a virtual machine for testing.</p>
+<pre><code>git clone https://github.com/quartz-system/quartz.git
+cd quartz
+rustup target add x86_64-unknown-none x86_64-unknown-uefi
+cargo quartz</code></pre>
+<a href="https://github.com/quartz-system/quartz/blob/main/docs/guides/build.md">Full build guide ↗</a></section>
+<section class="wrap" id="story"><h2>Help me build quartz</h2><p>What happens to an application when its developer disappears and the libraries it needs are gone? That question started the original Linux-based project.</p><a href="contribute/">Read the original essay →</a></section>
+</main>
+<footer class="wrap">quartz <a href="https://github.com/quartz-system/quartz/issues">Report an issue ↗</a></footer>
+</body></html>
