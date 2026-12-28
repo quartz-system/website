@@ -30,8 +30,10 @@
 <div><small>03 &nbsp; / &nbsp; Desktop</small><h3>opal</h3><p>Open Files, Text Editor or Terminal in the graphical session. Each application draws into its own surface.</p><a href="https://github.com/quartz-system/opal">Desktop source ↗</a></div>
 </div></section>
 <section class="wrap" id="gems">
-<h2>Gems distribute applications. Toolchains manage libraries. quartz runs applications.</h2>
-<p>A gem carries the libraries its application needs. If two apps use different versions of the same library, each keeps its own copy. You can update one app or roll it back without changing the other.</p>
+<h2>Each application stands on its own</h2>
+<p>Updating your browser shouldn’t change how your text editor works. In quartz, each application ships as a gem with its own copy of the libraries it needs, even when another app uses the exact same version.</p>
+<p>That costs some disk space. In return, you can roll back the browser without touching the editor. Developers choose their dependencies with the tools they already use, and quartz provides the system interfaces their apps rely on.</p>
+<p><strong>Gems distribute applications. Toolchains manage libraries. quartz runs applications.</strong></p>
 </section>
 <section class="wrap" id="boot"><h2>Boot the prototype</h2>
 <p>On Linux, install stable Rust with rustup, a native linker, QEMU with GTK and OVMF firmware. Use a virtual machine for testing.</p>
