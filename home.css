@@ -70,6 +70,9 @@ details[open],details:hover{border-color:#ac95d5}
 details p,details pre{margin:0 1rem 1rem;font-size:.9rem}
 details pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem}
 .notice{border-left:3px solid #9773d7;padding-left:1rem;font-size:.92rem}
+.downloads{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.downloads a{background:#eee7fa;border-radius:.55rem;padding:.6rem .9rem}
+#try h3{margin-top:1.8rem}
 #try pre{max-width:47rem;white-space:pre-wrap;overflow-wrap:anywhere}
 section{scroll-margin-top:1rem}
 @media(max-width:850px){.formats{grid-template-columns:minmax(0,1fr)}nav{flex-wrap:wrap;gap:1rem}.actions{flex-wrap:wrap}}

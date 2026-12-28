@@ -38,10 +38,20 @@
   <section class="wrap" id="try">
     <small>Linux preview</small>
     <h2>Try a gem</h2>
-    <p>Keep your current Linux desktop and try slate, a terminal text editor. A gem is a quartz app packaged with its libraries. We’ve run slate and the tasks process monitor on Fedora using the same gems that run on native quartz.</p>
-    <p>You’ll need the x86-64 Linux framework preview and a local copy of <code>slate.gem</code>. Public downloads are still pending.</p>
+    <p>Download a single <code>.gem</code> from an app’s publisher, copy it from a USB drive or get it through a repository. The same file works offline. It carries the app and its private libraries, so there’s no list of packages to install first.</p>
+    <p>On Linux you need the quartz framework once. With it, you can run a gem straight from Downloads. Installing the app is optional.</p>
+    <h3>Developer preview 1 · x86-64 Linux</h3>
+    <p class="notice"><strong>Only run gems you trust.</strong> These downloads are unsigned. Apps run native code with your account’s permissions. This preview has no sandbox.</p>
+    <p>Choose one framework package. We’ve tested the preview on Fedora.</p>
+    <div class="downloads">
+      <a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/quartz-framework-0.1.0-1.x86_64.rpm">Fedora · RPM</a>
+      <a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/quartz-framework_0.1.0-1_amd64.deb">Debian &amp; Ubuntu · DEB</a>
+      <a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/quartz-framework-0.1.0-1-x86_64.pkg.tar.zst">Arch · PKG</a>
+      <a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/quartz-framework-0.1.0-linux-x86_64.tar.gz">Generic Linux · TAR.GZ</a>
+    </div>
+    <p><a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/source.tar.gz">Framework source</a> · <a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/SHA256SUMS">SHA-256 checksums</a></p>
     <details class="route" id="linux">
-      <summary>Install the framework from a local package</summary>
+      <summary>How to install the framework</summary>
       <div class="formats">
 <details name="packages"><summary><small>DEB</small>Debian &amp; Ubuntu</summary>
 <p>From the folder containing the preview package, run</p><pre><code>sudo apt install ./quartz-framework_0.1.0-1_amd64.deb</code></pre></details>
@@ -54,17 +64,22 @@
 tar -xzf quartz-framework-0.1.0-linux-x86_64.tar.gz -C ~/.local --strip-components=1 usr/bin/quartz</code></pre><p>Use <code>~/.local/bin/quartz</code> if that directory is outside your PATH.</p></details>
 </div>
     </details>
-    <pre><code>quartz gem install ./slate.gem
-quartz run slate example.txt</code></pre>
-    <p>Press <kbd>Ctrl+O</kbd> to save and <kbd>Ctrl+X</kbd> to exit.</p>
-    <p class="notice"><strong>Only run trusted gems.</strong> This preview gives apps the same access as your Linux account. It has no sandbox yet.</p>
+    <h3>Download a standalone gem</h3>
+    <p><a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/tasks.gem">tasks.gem</a> shows the hosted process only. Press <kbd>q</kbd> to quit.<br>
+    <a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/slate.gem">slate.gem</a> opens a terminal editor. Use a disposable file and press <kbd>Ctrl+X</kbd> to exit.</p>
+    <p>From your downloads folder, run either command.</p>
+    <pre><code>quartz run ./tasks.gem
+quartz run ./slate.gem example.txt</code></pre>
+    <p>To keep tasks and launch it by name, use <code>quartz gem install ./tasks.gem</code> followed by <code>quartz run tasks</code>.</p>
+    <h3>Flagship goal · Ladybird</h3>
+    <p>We want to ship the Ladybird browser as one gem you can carry between desktops. It isn’t ready yet. The Linux framework still needs graphics, networking and process isolation.</p>
   </section>
   <section class="wrap explain" id="system">
     <div>
       <small>The idea</small>
-      <h2>Upgrade Linux.<br>Keep your editor.</h2>
-      <p>Imagine your favorite text editor depends on a library that disappears in the next Linux release. The editor still does everything you need, but nobody maintains it anymore.</p>
-      <p>Developers can use their language’s tools to pick the libraries that work with the editor and ship them with it.</p>
+      <h2>Upgrade Linux.<br>Keep your apps.</h2>
+      <p>Imagine a drawing app you rely on depends on a library that disappears in the next Linux release. You still have years of drawings in its file format.</p>
+      <p>Developers can use their language’s tools to pick the libraries that work with the app and ship them with it.</p>
       <p><strong>Gems distribute applications. Toolchains manage libraries. quartz runs applications.</strong></p>
     </div>
     <ol class="stack" id="gems">
