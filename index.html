@@ -1,48 +1,112 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>quartz · An experimental operating system</title>
-<meta name="description" content="Explore quartz, an experimental operating system built in Rust. Boot the desktop or the mica shell in QEMU.">
-<link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="home.css">
-<script src="legacy.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>quartz · A Fedora-based Linux desktop</title>
+  <meta name="description" content="quartz is a Linux desktop in development, built on Fedora with the quartz framework and gem manager included. Learn how one app can survive a system upgrade.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="home.css">
+  <script src="legacy.js"></script>
 </head>
 <body>
-<header><nav class="wrap" aria-label="Main">
-<a class="brand" href="./"><img src="mark.svg" width="26" height="30" alt="">quartz</a>
-<a href="#system">System</a><a href="https://github.com/quartz-system/depot">Repositories</a><a href="https://github.com/quartz-system/quartz/tree/main/docs">Docs</a><a href="contribute/">Contribute</a><a href="https://github.com/quartz-system">GitHub ↗</a>
-</nav></header>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="./"><img src="mark.svg" width="26" height="30" alt="">quartz</a>
+    <a href="#system">How it works</a>
+    <a href="#try">Try a gem</a>
+    <a href="contribute/">Contribute</a>
+    <a href="https://github.com/quartz-system">GitHub ↗</a>
+  </nav>
+</header>
 <main>
-<div class="hero"><div class="wrap split">
-<div><div class="tag"><i></i> Experimental · x86_64</div>
-<h1>quartz</h1>
-<p>An operating system built in Rust, with its own microkernel and a programmable shell called mica.</p>
-<div class="actions"><a class="button" href="#boot">Run in QEMU <span>↓</span></a><a href="https://github.com/quartz-system/quartz">Browse source ↗</a></div></div>
-<img class="art" src="layers.svg" alt="">
-</div></div>
-<section class="wrap" id="system">
-<h2>Inside the system</h2>
-<div class="columns">
-<div><small>01 &nbsp; / &nbsp; Kernel</small><h3>lattice</h3><p>The microkernel gives each process its own address space. Programs share resources through explicit grants.</p><a href="https://github.com/quartz-system/quartz/tree/main/lattice">Kernel source ↗</a></div>
-<div><small>02 &nbsp; / &nbsp; Shell</small><h3>mica</h3><p>Type a short command or write a Lisp program. The same language drives the quartz build.</p><a href="https://github.com/quartz-system/mica">Explore mica ↗</a></div>
-<div><small>03 &nbsp; / &nbsp; Desktop</small><h3>opal</h3><p>Open Files, Text Editor or Terminal in the graphical session. Each application draws into its own surface.</p><a href="https://github.com/quartz-system/opal">Desktop source ↗</a></div>
-</div></section>
-<section class="wrap" id="gems">
-<h2>Each application stands on its own</h2>
-<p>Updating your browser shouldn’t change how your text editor works. In quartz, each application ships as a gem with its own copy of the libraries it needs, even when another app uses the exact same version.</p>
-<p>That costs some disk space. In return, you can roll back the browser without touching the editor. Developers choose their dependencies with the tools they already use, and quartz provides the system interfaces their apps rely on.</p>
-<p><strong>Gems distribute applications. Toolchains manage libraries. quartz runs applications.</strong></p>
-</section>
-<section class="wrap" id="boot"><h2>Boot the prototype</h2>
-<p>On Linux, install stable Rust with rustup, a native linker, QEMU with GTK and OVMF firmware. Use a virtual machine for testing.</p>
+  <div class="hero">
+    <div class="wrap split">
+      <div>
+        <div class="tag"><i></i> Linux distribution in development</div>
+        <h1>quartz</h1>
+        <p>A Fedora-based Linux desktop designed to keep your apps working when you upgrade.</p>
+        <p class="sub">The quartz framework and gem manager will come preinstalled. You’ll be able to install a quartz app, update it or roll it back independently of the system.</p>
+        <div class="actions"><a class="button" href="#start">Why Fedora? <span>↓</span></a><a href="#try">Try a gem →</a></div>
+      </div>
+      <figure>
+        <img class="art" src="layers.svg" width="480" height="396" alt="Application gems above the quartz framework and Fedora Linux">
+        <figcaption>Applications <b> / </b> quartz framework <b> / </b> Fedora Linux</figcaption>
+      </figure>
+    </div>
+  </div>
+  <section class="wrap" id="try">
+    <small>Linux preview</small>
+    <h2>Try a gem</h2>
+    <p>Keep your current Linux desktop and try slate, a terminal text editor. A gem is a quartz app packaged with its libraries. We’ve run slate and the tasks process monitor on Fedora using the same gems that run on native quartz.</p>
+    <p>You’ll need the x86-64 Linux framework preview and a local copy of <code>slate.gem</code>. Public downloads are still pending.</p>
+    <details class="route" id="linux">
+      <summary>Install the framework from a local package</summary>
+      <div class="formats">
+<details name="packages"><summary><small>DEB</small>Debian &amp; Ubuntu</summary>
+<p>From the folder containing the preview package, run</p><pre><code>sudo apt install ./quartz-framework_0.1.0-1_amd64.deb</code></pre></details>
+<details name="packages"><summary><small>RPM</small>Fedora</summary>
+<p>From the folder containing the preview package, run</p><pre><code>sudo dnf install ./quartz-framework-0.1.0-1.x86_64.rpm</code></pre></details>
+<details name="packages"><summary><small>PKG</small>Arch Linux</summary>
+<p>From the folder containing the preview package, run</p><pre><code>sudo pacman -U ./quartz-framework-0.1.0-1-x86_64.pkg.tar.zst</code></pre></details>
+<details name="packages"><summary><small>TAR.GZ</small>Other Linux</summary>
+<p>From the folder containing the preview package, run</p><pre><code>mkdir -p ~/.local
+tar -xzf quartz-framework-0.1.0-linux-x86_64.tar.gz -C ~/.local --strip-components=1 usr/bin/quartz</code></pre><p>Use <code>~/.local/bin/quartz</code> if that directory is outside your PATH.</p></details>
+</div>
+    </details>
+    <pre><code>quartz gem install ./slate.gem
+quartz run slate example.txt</code></pre>
+    <p>Press <kbd>Ctrl+O</kbd> to save and <kbd>Ctrl+X</kbd> to exit.</p>
+    <p class="notice"><strong>Only run trusted gems.</strong> This preview gives apps the same access as your Linux account. It has no sandbox yet.</p>
+  </section>
+  <section class="wrap explain" id="system">
+    <div>
+      <small>The idea</small>
+      <h2>Upgrade Linux.<br>Keep your editor.</h2>
+      <p>Imagine your favorite text editor depends on a library that disappears in the next Linux release. The editor still does everything you need, but nobody maintains it anymore.</p>
+      <p>Developers can use their language’s tools to pick the libraries that work with the editor and ship them with it.</p>
+      <p><strong>Gems distribute applications. Toolchains manage libraries. quartz runs applications.</strong></p>
+    </div>
+    <ol class="stack" id="gems">
+      <li><h3>The app travels as a gem</h3><p>A <code>.gem</code> file packages a quartz app with the private libraries it needs. Two apps can keep different versions of the same library. That costs some disk space and lets you update each app separately.</p></li>
+      <li><h3>The framework runs it</h3><p>Apps ask the framework for things like opening a document or writing to a terminal. Our goal is to keep that interface stable as Linux changes underneath.</p></li>
+      <li><h3>Fedora supplies the desktop base</h3><p>Fedora will provide the Linux kernel, hardware support and system packages. You’ll still be able to use regular Linux software alongside quartz gems.</p></li>
+    </ol>
+  </section>
+  <section class="wrap status" id="start">
+    <small>Flagship desktop · In development</small>
+    <h2>Why Fedora?</h2>
+    <p>We want recent desktop software on a predictable release schedule. Fedora also gives us a community that already builds entire desktops with container tools.</p>
+    <p>We’re evaluating <a href="https://github.com/bootc-dev/bootc">bootc</a> to deliver system updates as bootable images. Your gems would update separately.</p>
+    <p>There’s no installer yet. If you’ve worked on Fedora Atomic Desktops or Bluefin, we’d love your help testing the first image. Can we roll back the desktop and keep a newly installed gem?</p>
+    <a href="contribute/">Help build the first release →</a>
+  </section>
+  <section class="wrap" id="experiments">
+    <small>For developers</small>
+    <h2>Native quartz</h2>
+    <details class="route" id="boot">
+      <summary>Boot native quartz in QEMU</summary>
+      <p>This separate research OS runs on the lattice microkernel. It gives us a place to develop the app interfaces shared with Linux. Its opal desktop and mica shell run inside the VM. These commands build the native prototype.</p>
+      <p>On Linux, install stable Rust with rustup, a native linker, QEMU with GTK and OVMF firmware. Use a virtual machine for testing.</p>
 <pre><code>git clone https://github.com/quartz-system/quartz.git
 cd quartz
 rustup target add x86_64-unknown-none x86_64-unknown-uefi
 cargo quartz</code></pre>
-<a href="https://github.com/quartz-system/quartz/blob/main/docs/guides/build.md">Full build guide ↗</a></section>
-<section class="wrap" id="story"><h2>Help me build quartz</h2><p>What happens to an application when its developer disappears and the libraries it needs are gone? That question started the original Linux-based project.</p><a href="contribute/">Read the original essay →</a></section>
+<a href="https://github.com/quartz-system/quartz/blob/main/docs/guides/build.md">Full build guide ↗</a>
+    </details>
+  </section>
+  <section class="wrap" id="story">
+    <small>Project origins</small>
+    <h2>Why build another distribution?</h2>
+    <p>The project started with a question about what happens to software after its developer moves on. The original essay explains the compatibility problem and where you can help.</p>
+    <a href="contribute/">Read “Help me build quartz” →</a>
+  </section>
 </main>
-<footer class="wrap">quartz <a href="https://github.com/quartz-system/quartz/issues">Report an issue ↗</a></footer>
-</body></html>
+<footer class="wrap">
+  <strong>quartz</strong>
+  <a href="https://github.com/quartz-system/quartz/tree/main/docs">Documentation ↗</a>
+  <a href="https://github.com/quartz-system/depot">Gem repositories ↗</a>
+  <a href="https://github.com/quartz-system/quartz/issues">Report an issue ↗</a>
+</footer>
+</body>
+</html>
