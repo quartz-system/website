@@ -1,0 +1,18 @@
+@font-face {
+  font-family: "Silica Sans";
+  src: url("fonts/SilicaSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Silica Sans";
+  src: url("fonts/SilicaSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Silica Mono";
+  src: url("fonts/SilicaMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
