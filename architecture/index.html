@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How quartz works · Architecture</title>
+  <meta name="description" content="A short guide to the quartz desktop, Linux framework and native OS, from starting the machine to saving a file.">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="../home.css">
+  <style>
+    main { max-width: 39rem; margin: 3rem auto; line-height: 1.65 }
+    h1 { font-size: clamp(2.4rem, 7vw, 3.6rem) }
+    h2 { margin: 2.3rem 0 .8rem; font-size: 1.65rem; scroll-margin-top: 1rem }
+    p { color: #38383e }
+    h1 + p { font-size: 1.16rem }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .92rem }
+    nav, pre { padding: 1rem; background: white; border: 1px solid var(--line);
+      border-radius: .8rem; box-shadow: 0 2px 4px #22223b0a }
+    pre { font-size: clamp(.72rem, 2.3vw, .9rem) }
+    @media print { header, nav, footer { display: none } h2 { break-after: avoid } }
+  </style>
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="../"><img src="../mark.svg" width="25" height="29" alt="">quartz</a>
+  <a href="../#try">Downloads</a>
+  <a href="../contribute/">Contribute</a>
+  <a href="https://github.com/quartz-system">GitHub</a>
+</header>
+<main>
+  <small>Architecture draft 0.1</small>
+  <h1>How quartz works</h1>
+  <p>quartz is a way to build an operating system from small parts. The idea is
+simple. Choose what runs on the machine. Then choose what each program
+can use. A desktop can have internet access while a text editor can only
+open the file you give it.</p>
+  <nav aria-label="In this guide">
+    <a href="#platforms">Platforms</a>
+    <a href="#composition">Composition</a>
+    <a href="#boot">Boot</a>
+    <a href="#document">Documents</a>
+    <a href="#updates">Updates</a>
+  </nav>
+
+  <h2 id="platforms">Where quartz runs</h2>
+  <p>Our main project is a Fedora desktop with the quartz framework built in.
+If you already use Linux, you can install the framework on its own.
+It lets Linux run quartz applications, which we package as gems.</p>
+  <p>We also build a native OS with our own kernel. It lets us test the same
+ideas all the way down to the hardware. The goal is to run the same gem
+on either system without recompiling it for the same processor and ABI.</p>
+  <p>Today the Linux preview runs trusted terminal gems without a sandbox.
+The Fedora desktop has no installer yet. The native prototype boots in
+QEMU. The rest of this guide describes the design we are working toward.</p>
+
+  <h2 id="composition">What goes into a system</h2>
+  <p>A composition is a description of the parts to include and how they
+connect. A subsystem is a part you can select as a unit. It can itself
+be a composition. A service is a running process. Some subsystems are
+just libraries and need no process of their own.</p>
+  <p>Consider the shell. It needs a terminal. On a machine without a desktop,
+a console service supplies one. On a desktop, a graphical app does.</p>
+  <pre><code>Console     stria  -&gt; shell
+Desktop     glint  -&gt; Terminal app -&gt; shell</code></pre>
+  <p>Each arrow means the part on the left must be ready first. The shell
+uses the same terminal interface in both cases. An interface defines
+what a program can ask for. The composition picks who answers.</p>
+  <p>The shell speaks mica, our Lisp language. Short commands translate to
+mica. The agate subsystem supplies familiar tools like ls and tree.
+A machine built to run a single application can leave out the shell.</p>
+
+  <h2 id="boot">From a plan to a running machine</h2>
+  <p>We write system code in Rust and describe the machine in mica.
+The builder checks the plan before boot. It rejects missing or ambiguous
+providers, circular startup requirements and requests for excess access.</p>
+  <pre><code>Machine plan  -&gt; fixed system image + boot plan
+Native boot   -&gt; prism loads lattice
+              -&gt; lattice starts seed
+              -&gt; seed starts services in order</code></pre>
+  <p>prism is the bootloader. lattice is the microkernel. It isolates processes
+and lets them exchange messages. seed starts and supervises services.
+For example, chert manages files and tide provides networking.</p>
+  <p>The build records the exact inputs, including the toolchain. Each system
+version, called a generation, ships with matching source and qdoc manuals.
+Booting it requires no network connection or build tools.</p>
+
+  <h2 id="document">Open a document</h2>
+  <p>On the native desktop, signing in unlocks your encrypted home and starts
+a session with your resources. The last logout locks it. A recovery key
+kept offline can reopen it. An administrator resetting your password
+cannot do that alone. On Linux the host manages login and home storage.</p>
+  <p>You choose a file in Files. The security subsystem, aegis, checks what
+the editor may do. The launcher hands it a capability for that file.
+Think of it as an open document with specific rights, such as reading
+and saving. It gives the editor no access to the next file in the folder.</p>
+  <p>libquartz connects the program to the interfaces it was given. Its
+binary interface, or ABI, defines how compiled programs call them.
+The program sees the same operations whether Linux or native quartz
+does the work. Extra interfaces such as POSIX are optional.</p>
+  <p>Each process gets its own grants. Passing access on requires permission
+and can only preserve or reduce it. The kernel and services enforce those
+limits. If a requested sandbox cannot be enforced, the launch must fail.</p>
+  <p>The editor draws its controls with enamel. glint puts the window on
+screen. opal decides where it belongs in your workspace. Changing the
+desktop leaves the editor's document access alone.</p>
+  <p>When you save, chert checks the file version you opened. If another
+program saved first, you get a conflict. Otherwise the complete new
+file replaces the old one in a single step.</p>
+
+  <h2 id="updates">Install an app or roll back the OS</h2>
+  <p>A gem carries the application's private libraries. You can run a
+downloaded gem directly, install it for yourself or share it across
+the machine. A repository offers another way to find and obtain gems.</p>
+  <p>Installation selects a complete release without running installer scripts.
+An update changes that selection only if it still matches the version
+you started with. Open apps keep using their current release. The previous
+release stays available for rollback. A new publisher cannot take over
+your data or permissions by reusing an app's name.</p>
+  <p>The OS follows the same rule. Try a new generation before accepting it.
+If it fails to start a usable session, return to the last working one
+offline. Check data compatibility before switching. Your documents and
+installed gems stay in place, including apps that came with the desktop.</p>
+</main>
+<footer>
+  <strong>quartz</strong>
+  <a href="#top">Back to top ↑</a>
+  <a href="https://github.com/quartz-system/quartz/tree/main/docs/libquartz">ABI reference ↗</a>
+</footer>
+</body>
+</html>
