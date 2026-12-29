@@ -20,6 +20,11 @@ ol { padding-left: 1.4rem; margin: 0 }
 li { padding: .38rem .35rem }
 li::marker { color: var(--muted); font-variant-numeric: tabular-nums }
 pre { background: #ebedf6; padding: 1rem; overflow: auto; white-space: pre }
+.comparison { overflow-x: auto; margin: 1.4rem 0 }
+.comparison table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.4 }
+.comparison :is(th,td) { text-align: left; padding: .65rem .45rem; border-bottom: 1px solid var(--line) }
+.comparison th { font-weight: 600 }
+.comparison thead { background: #ebedf6 }
 article > a { font-size: .88rem }
 @media print { header, footer, article > a { display: none } article { break-before: page } h3 { break-after: avoid } }
 </style>
@@ -61,6 +66,19 @@ cat ~/Projects/groceries
 <p>If you know UNIX, think about the difference between a path and an open file descriptor. A path tells someone where to look. Once you have an open descriptor, you can often get on with the work without looking up the path again.</p>
 <p>quartz takes that second idea and uses it for much more than files. A program can be handed a window to draw into or a connection to talk over. We call the thing it works with a resource. The reference that lets it perform particular operations is a capability.</p>
 <p>Keep one question in mind as you read. Who gave this program access to that resource?</p>
+<h3>UNIX, Lisp and quartz at a glance</h3>
+<p>UNIX gives us a way to connect programs. Lisp gives us a way to think about names and what they mean inside an expression. In quartz, the bindings we give a program also determine what it can do.</p>
+<div class="comparison" tabindex="0"><table><thead><tr><th scope="col">Concept</th><th scope="col">UNIX</th><th scope="col">Lisp</th><th scope="col">quartz</th></tr></thead><tbody>
+<tr><th scope="row">Basic unit</th><td>File</td><td>Value</td><td>Resource</td></tr>
+<tr><th scope="row">Naming</th><td>Path</td><td>Symbol</td><td>Local binding</td></tr>
+<tr><th scope="row">Context</th><td>Process</td><td>Lexical scope</td><td>Resource scope</td></tr>
+<tr><th scope="row">Interaction</th><td>System call</td><td>Function call</td><td>Interface operation</td></tr>
+<tr><th scope="row">Composition</th><td>Pipeline</td><td>Expression</td><td>Scoped composition</td></tr>
+<tr><th scope="row">Authority</th><td>IDs, descriptors</td><td>Varies by Lisp</td><td>Capabilities</td></tr>
+<tr><th scope="row">Execution</th><td>Run a program</td><td>Evaluate a form</td><td>Run within a scope</td></tr>
+</tbody></table></div>
+<p>Try the last two columns together. Imagine calling a function with the shopping list as its only argument. Now give the editor a capability to read that list. Even if it guesses the letter's name, the capability only works on the list.</p>
+<p>That's where the analogy ends. Lexical scope tells you what a name means. A capability lets the system enforce what a program may do.</p>
 <h3>Reading offline</h3>
 <p>Each chapter is a plain text file. To continue from the mica prompt, read the second chapter. The navigation file lists the chapters in order. Add .md to the first word of a row to get its filename.</p>
 <pre><code>cat /docs/book/navigation
@@ -133,6 +151,7 @@ After save       groceries  -&gt;  8   green apples
 <p>Next, try taking the desktop away. Read /docs/book/system.md.</p>
 <a href="#">Back to contents</a></article>
 <article id="system"><small>Chapter 5</small><h2>Who supplies the terminal?</h2>
+<p>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</p>
 <p>You've just saved a file. Which parts of the system could you remove and still do that?</p>
 <p>The wallpaper can go. So can the mouse. What about every window, including the one that held your terminal?</p>
 <h3>Two ways to get a prompt</h3>

@@ -20,6 +20,11 @@ ol { padding-left: 1.4rem; margin: 0 }
 li { padding: .38rem .35rem }
 li::marker { color: var(--muted); font-variant-numeric: tabular-nums }
 pre { background: #ebedf6; padding: 1rem; overflow: auto; white-space: pre }
+.comparison { overflow-x: auto; margin: 1.4rem 0 }
+.comparison table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.4 }
+.comparison :is(th,td) { text-align: left; padding: .65rem .45rem; border-bottom: 1px solid var(--line) }
+.comparison th { font-weight: 600 }
+.comparison thead { background: #ebedf6 }
 article > a { font-size: .88rem }
 @media print { header, footer, article > a { display: none } article { break-before: page } h3 { break-after: avoid } }
 </style>
@@ -54,6 +59,7 @@ article > a { font-size: .88rem }
 </ol></nav>
 <article id="overview"><small>Page 1</small><h2>libquartz 0.1</h2>
 <h3>libquartz 0.1 draft</h3>
+<p>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</p>
 <p>A document viewer needs to read the file you chose. It can do that without permission to list the other files in the same directory. This draft starts with a smaller program that copies one granted file to an output stream. It needs no path, working directory or global root.</p>
 <p>The launcher supplies an input grant and an output grant. The reader finds quartz.io through the bootstrap table, copies bytes until EOF and exits with a status. The same executable can read a different document on the next launch. Only the grants change.</p>
 <h3>A Rust application</h3>

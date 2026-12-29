@@ -20,6 +20,11 @@ ol { padding-left: 1.4rem; margin: 0 }
 li { padding: .38rem .35rem }
 li::marker { color: var(--muted); font-variant-numeric: tabular-nums }
 pre { background: #ebedf6; padding: 1rem; overflow: auto; white-space: pre }
+.comparison { overflow-x: auto; margin: 1.4rem 0 }
+.comparison table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.4 }
+.comparison :is(th,td) { text-align: left; padding: .65rem .45rem; border-bottom: 1px solid var(--line) }
+.comparison th { font-weight: 600 }
+.comparison thead { background: #ebedf6 }
 article > a { font-size: .88rem }
 @media print { header, footer, article > a { display: none } article { break-before: page } h3 { break-after: avoid } }
 </style>
@@ -107,7 +112,8 @@ article > a { font-size: .88rem }
 <a href="#">Back to contents</a></article>
 <article id="architecture"><small>Page 3</small><h2>How quartz works</h2>
 <p>Architecture draft 0.1</p>
-<p>quartz is a way to build an operating system from small parts. The idea is simple. Choose what runs on the machine. Then choose what each program can use. A desktop can have internet access while a text editor can only open the file you give it.</p>
+<p>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</p>
+<p>The contract defines what a program can ask the system to do. On native quartz or Linux, the program uses the same interfaces. Choose what runs on the machine. Then choose what each program can use. A desktop can have internet access while a text editor can only open the file you give it.</p>
 <h3>Philosophy</h3>
 <p>Write for a competent programmer opening this file for the first time. When several solutions meet the same requirements, choose the one that takes the least effort to understand. A few extra lines are cheap if they save the reader a trip through three other files.</p>
 <p>One person should be able to hold quartz in their head. That person won't remember every line of a disk driver. They should be able to follow a file save from the editor to the disk and know where to look if the power goes out halfway through.</p>

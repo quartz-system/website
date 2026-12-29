@@ -20,6 +20,11 @@ ol { padding-left: 1.4rem; margin: 0 }
 li { padding: .38rem .35rem }
 li::marker { color: var(--muted); font-variant-numeric: tabular-nums }
 pre { background: #ebedf6; padding: 1rem; overflow: auto; white-space: pre }
+.comparison { overflow-x: auto; margin: 1.4rem 0 }
+.comparison table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.4 }
+.comparison :is(th,td) { text-align: left; padding: .65rem .45rem; border-bottom: 1px solid var(--line) }
+.comparison th { font-weight: 600 }
+.comparison thead { background: #ebedf6 }
 article > a { font-size: .88rem }
 @media print { header, footer, article > a { display: none } article { break-before: page } h3 { break-after: avoid } }
 </style>
