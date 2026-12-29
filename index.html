@@ -82,11 +82,9 @@ tar -xzf quartz-framework-0.1.0-linux-x86_64.tar.gz -C ~/.local --strip-componen
     <p>Our goal is to keep apps working after their maintainers move on.</p>
     <script defer src="comparison.js"></script>
     <noscript><ul>
-      <li><strong>Linux packages.</strong> Gems carry private libraries, so two apps can use different versions without changing the base OS.</li>
-      <li><strong>Flatpak.</strong> Gems target versioned quartz interfaces instead of a shared runtime release. The framework team takes on compatibility work.</li>
-      <li><strong>AppImage.</strong> You still get a single file. The framework defines which services apps can rely on across distributions.</li>
-      <li><strong>Docker.</strong> A gem calls the framework directly, without starting a container.</li>
-      <li><strong>Bluefin.</strong> We share the goal of separate OS and app updates. You can also add the quartz framework to your current distribution.</li>
+      <li>The framework runs standalone gems on Linux.</li>
+      <li>Our planned Fedora desktop includes the framework and keeps app updates separate from the base, much like Bluefin.</li>
+      <li>Native quartz declares its services in mica, a Lisp. Compare NixOS and Guix System in the full comparison below.</li>
     </ul></noscript>
     <a href="why/">Read the full comparison and how permissions work ↗</a>
   </section>

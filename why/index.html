@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Why quartz? · Keeping apps working across upgrades</title>
-  <meta name="description" content="What a gem carries, what the quartz framework provides, and how that differs from Flatpak, AppImage, Docker and Bluefin.">
+  <meta name="description" content="What a gem carries, what the quartz framework provides, and how that differs from other app formats. Compare the Fedora desktop with Bluefin and native quartz with NixOS and Guix.">
   <link rel="icon" href="../mark.svg">
   <link rel="stylesheet" href="../fonts.css">
   <link rel="stylesheet" href="../home.css">
@@ -45,10 +45,21 @@
   <p><strong>Flatpak.</strong> A <a href="https://docs.flatpak.org/en/latest/basic-concepts.html">Flatpak app targets a shared runtime</a> and can bundle additional libraries. That gives developers a common base across distributions. When a runtime branch stops receiving fixes, someone still has to move the app forward. With quartz, the shared maintenance work goes into supporting older system interfaces. Each app brings the libraries it needs beyond those interfaces.</p>
   <p><strong>AppImage.</strong> Both let you keep a file and run it directly. An <a href="https://docs.appimage.org/reference/best-practices.html">AppImage publisher decides what the target systems can supply</a> and bundles the rest. A gem publisher can target a documented quartz interface instead of estimating what different distributions have in common. The tradeoff is that you need the framework installed. Package size depends on the app.</p>
   <p><strong>Docker.</strong> A <a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/">container image</a> lets you reproduce an application’s environment. A gem calls into the current system through quartz. You don’t need to ship a Linux filesystem or start a container to open your drawing.</p>
-  <p><strong>Bluefin.</strong> We share <a href="https://docs.projectbluefin.io/introduction/">Bluefin’s goal of updating the base separately from apps</a>. Bluefin uses Flatpak for graphical applications and Homebrew for command-line tools. Our Fedora-based desktop will ship the same framework you can install on another distribution.</p>
+  <h2>Why build a Fedora desktop?</h2>
+  <p>We share <a href="https://docs.projectbluefin.io/introduction/">Bluefin’s goal of updating the base separately from apps</a>. Bluefin uses Flatpak for graphical applications and Homebrew for command-line tools. Our Fedora-based desktop will ship the same framework you can install on another distribution.</p>
 
-  <h2>How to read the comparison</h2>
-  <p>Each column describes the usual way to run an app once the platform is installed. For Bluefin we compare its graphical apps, which use Flatpak. A dash means the project leaves that decision to another layer. A diamond marks a quartz design goal.</p>
+  <p>Like <a href="https://docs.fedoraproject.org/en-US/fedora-silverblue/">Fedora Silverblue</a>, we want you to be able to roll back a base update independently of your apps. On our planned desktop, you’ll get the gem manager with the system. You can keep your current distribution if all you want is to run a gem.</p>
+
+  <h2>What makes native quartz declarative?</h2>
+  <p>Suppose you want a terminal-only machine and a desktop. In <a href="https://github.com/quartz-system/quartz/blob/main/compositions/quartz.mica">quartz.mica</a>, both profiles share a service declaration. Each service names what it needs and what it can access. The build turns the selected profile into a boot plan.</p>
+  <p><a href="https://nixos.org/guides/how-nix-works/">NixOS</a> uses Nix to describe a system. <a href="https://guix.gnu.org/manual/en/html_node/Using-the-Configuration-System.html">Guix System</a> uses Guile Scheme, a general-purpose Lisp. Both let you return to an earlier generation. Native quartz shares that idea, though its declarations currently cover a narrower part of the machine.</p>
+  <p>Guix and quartz have something else in common. You can write programs in the language you use to describe your system. In quartz that language is mica, and it also runs the shell. Try these two lines in one session.</p>
+  <pre><code>def n 8
+(* n n)</code></pre>
+  <p>The first line uses the shell’s Bash-like shorthand. The second reads the same variable in Lisp and returns <code>64</code>. Both forms use one evaluator. The shorthand preserves familiar command syntax, with no promise that an existing Bash script will run unchanged.</p>
+
+  <h2>How to read the tables</h2>
+  <p>The first table assumes the platform is installed. The second compares the default desktop experience. The third covers native operating systems. A dash means another layer makes that decision. A diamond marks a quartz design goal.</p>
   <p>Portability and file delivery are separate questions. You can <a href="https://docs.flatpak.org/en/latest/single-file-bundles.html">distribute a Flatpak as one file</a>, but its dependencies travel separately. A gem can run directly from a file once the framework is present. The framework supplies the system interfaces across distributions. It also implements the same binary interface as native quartz for the small apps we’ve tested.</p>
   <p>Sharing that interface means an app can call system services without carrying its own Linux base image. It doesn’t guarantee a smaller download. Two gems might each ship a large private copy of the same library.</p>
 
