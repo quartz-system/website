@@ -36,6 +36,10 @@
   </div>
   <p>Developers call the binary form of that promise an ABI. If the host changes how it opens files, quartz can adapt the implementation once. Our aim is for the original program to keep using the interface it was built against, without a rebuild.</p>
 
+  <h2>Why keep it simple?</h2>
+  <p>We follow the KISS principle (Keep It Simple, Stupid). We want one person to understand how quartz fits together and a small team to maintain it. Before adding a new mechanism, we ask what the system can already do.</p>
+  <p>Take a gem you download directly. Now imagine getting the same release from a repository. The repository helps you find the file, but once you have it, quartz can launch it the same way. An app developer can leave a repository and keep distributing the same file.</p>
+
   <h2>Who keeps an old app working?</h2>
   <p>An unmaintained AppImage, Flatpak or distribution package can still work today. The question is who can fix a compatibility break tomorrow. If a hundred old apps use the same quartz interface, the framework team can preserve that interface for all of them, even if nobody is left to publish new builds.</p>
   <p>That commitment has limits. We can keep the file-opening interface working. We can’t fix a bug in the drawing program’s private file decoder without updating the program or its bundled library.</p>
