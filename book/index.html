@@ -1,0 +1,183 @@
+<!doctype html>
+<!-- Generated from docs/book by qdoc. See the website README. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The quartz Book · qdoc</title>
+<meta name="description" content="Follow a shopping list from the mica shell to disk. Learn how quartz gives applications access to resources and how the system fits together.">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../home.css">
+<style>
+body > main { max-width: 39rem; margin: 3.2rem auto; line-height: 1.68 }
+h1 { font-size: clamp(2.3rem,7vw,3.6rem) }
+h2 { margin: .5rem 0 1.3rem; font-size: clamp(1.75rem,5vw,2.3rem) }
+h3 { margin: 2rem 0 .6rem; font-size: 1.28rem }
+article { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.7rem }
+p { color: #36363e; overflow-wrap: anywhere }
+nav { background: white; padding: .8rem 1.5rem; border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 3px 6px #20234809 }
+ol { padding-left: 1.4rem; margin: 0 }
+li { padding: .38rem .35rem }
+li::marker { color: var(--muted); font-variant-numeric: tabular-nums }
+pre { background: #ebedf6; padding: 1rem; overflow: auto; white-space: pre }
+article > a { font-size: .88rem }
+@media print { header, footer, article > a { display: none } article { break-before: page } h3 { break-after: avoid } }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><img src="../mark.svg" width="25" height="29" alt="">quartz</a>
+  <a href="../architecture/">Architecture</a>
+  <a href="https://github.com/quartz-system/quartz/tree/main/docs/book">Source</a>
+</header>
+<main>
+<small>qdoc · First edition · Draft</small>
+<h1>The quartz Book</h1>
+<nav aria-label="Chapters"><ol>
+<li><a href="#start">Who opens the file?</a></li>
+<li><a href="#shell">Two ways to talk to mica</a></li>
+<li><a href="#access">What can the editor do?</a></li>
+<li><a href="#save">What happens when you save?</a></li>
+<li><a href="#system">Who supplies the terminal?</a></li>
+<li><a href="#gems">What travels with an app?</a></li>
+</ol></nav>
+<article id="start"><small>Chapter 1</small><h2>Who opens the file?</h2>
+<p>Imagine you have two files in the same folder. One is a shopping list. The other is a letter you aren't ready to share. You open the shopping list in a text editor.</p>
+<p>Should the editor be able to read the letter?</p>
+<p>If your first thought was "Why would it need to?", you already have a feel for how we want quartz to work.</p>
+<h3>Start with the shopping list</h3>
+<p>We'll follow one little note through the system. Along the way we'll meet the shell, find out who decides what the editor can do and see what happens if someone else saves the note while we're typing.</p>
+<p>You can read the whole book without installing anything. To follow along, use the mica prompt on native quartz. On the desktop, press F7 to bring up Terminal. If you built quartz from source, you can also run cargo quartz run --composition headless from the project directory on your development machine.</p>
+<p>First, take a look around.</p>
+<pre><code>ls ~/Projects
+</code></pre>
+<p>We'll use a file called groceries. If that name is taken, pick another one for the examples. The next command writes to the path you give it.</p>
+<pre><code>echo apples &gt; ~/Projects/groceries
+cat ~/Projects/groceries
+</code></pre>
+<p>You should see apples. If you're reading this on Linux, keep in mind that these examples use the native quartz shell. The Linux framework runs a subset of quartz applications on your existing system.</p>
+<h3>A small change in perspective</h3>
+<p>If you know UNIX, think about the difference between a path and an open file descriptor. A path tells someone where to look. Once you have an open descriptor, you can often get on with the work without looking up the path again.</p>
+<p>quartz takes that second idea and uses it for much more than files. A program can be handed a window to draw into or a connection to talk over. We call the thing it works with a resource. The reference that lets it perform particular operations is a capability.</p>
+<p>Keep one question in mind as you read. Who gave this program access to that resource?</p>
+<h3>Reading offline</h3>
+<p>Each chapter is a plain text file. To continue from the mica prompt, read the second chapter. The navigation file lists the chapters in order. Add .md to the first word of a row to get its filename.</p>
+<pre><code>cat /docs/book/navigation
+cat /docs/book/shell.md
+</code></pre>
+<a href="#">Back to contents</a></article>
+<article id="shell"><small>Chapter 2</small><h2>Two ways to talk to mica</h2>
+<p>Before we open the editor, let's spend a minute at the prompt. Try these two lines in the same session.</p>
+<pre><code>def fruit 6
+(+ fruit 2)
+</code></pre>
+<p>The second line gives you 8. The interesting part is that it knew what fruit meant. You defined a name in the shell and used it in a Lisp expression without switching languages.</p>
+<h3>Read from the inside out</h3>
+<p>In mica, the first item inside parentheses tells you what to do. The other items tell you what to do it with. Suppose you want two bags of six apples and three more for the walk home.</p>
+<pre><code>(+ (* 2 fruit) 3)
+</code></pre>
+<p>Start with the inner parentheses. Twice six is twelve. Now the outer expression adds three. If you got 15, you've read your first nested mica expression.</p>
+<p>Let's go in the other direction. Give that result a name in Lisp, then print it with shell shorthand.</p>
+<pre><code>(def total (+ (* 2 fruit) 3))
+echo buy $total apples
+</code></pre>
+<p>The dollar sign asks the shorthand reader for the value of total. Inside the Lisp expression you used the name directly. Both readers work with the same definitions.</p>
+<h3>Where do commands come from?</h3>
+<p>mica reads what you type. A collection of commands called agate supplies tools such as ls and cat. You can use them together.</p>
+<pre><code>ls ~/Projects | grep groceries
+</code></pre>
+<p>Here grep searches the text printed by ls. Seeing the word groceries in that output doesn't give grep a way to edit the file. The pipe carried text. That distinction will matter when we hand a document to an application.</p>
+<p>The shorthand borrows familiar shell conventions. A Bash script can depend on quite different quoting and expansion rules. Try help to see what this shell understands.</p>
+<p>For a longer tour, read /docs/mica/native.md. Our next chapter is /docs/book/access.md.</p>
+<a href="#">Back to contents</a></article>
+<article id="access"><small>Chapter 3</small><h2>What can the editor do?</h2>
+<p>Open the note from the first chapter in slate, the terminal editor.</p>
+<pre><code>slate ~/Projects/groceries
+</code></pre>
+<p>You should see apples. Leave the note open for a moment. Let's work out how that word got onto the screen.</p>
+<h3>Follow the handoff</h3>
+<p>You gave the shell a path. The launcher and the storage service, chert, use it to find the document. When the editor starts, it gets access to the selected document. The editor can ask for its contents without walking through your home directory.</p>
+<p>There are three ideas here that are easy to mix up.</p>
+<p>The resource is the thing we're working on. In this case it's the shopping list.</p>
+<p>The interface describes the operations a program knows how to ask for. A document interface can describe a snapshot and let an editor submit a replacement.</p>
+<p>The capability is the reference the program holds, with authority to perform particular operations. Two programs can hold different rights to the same resource.</p>
+<pre><code>Viewer  ---- read ------------+
+                              +---- groceries
+Editor  ---- read and save ---+
+</code></pre>
+<p>Suppose you wrote the viewer yourself. You add a Save button and teach the program how to request a replacement. What happens if you give it only read access?</p>
+<p>The request must fail. Knowing how to ask for an operation doesn't give the caller permission to perform it. The kernel and the service that owns the resource have to enforce that distinction.</p>
+<h3>What about the letter?</h3>
+<p>A grant for groceries alone gives the editor no way to open its neighbor. A grant for the whole folder would be a different decision. That's why choosing a file and choosing a folder can have very different consequences.</p>
+<p>This is the native design we're working toward. Some built-in apps still get special treatment. The Linux preview runs trusted code and doesn't prevent it from using ordinary Linux system calls. Use only apps you trust there.</p>
+<p>If you're at the prompt again, reopen the note. Next we'll save it in /docs/book/save.md.</p>
+<a href="#">Back to contents</a></article>
+<article id="save"><small>Chapter 4</small><h2>What happens when you save?</h2>
+<p>In slate, move to the beginning of the first line. Type green and a space before apples. Press Ctrl+O to save. Once you see Saved, press Ctrl+X to leave the editor. Back at the shell, check your work.</p>
+<pre><code>cat ~/Projects/groceries
+</code></pre>
+<p>If the line says green apples, you just replaced a document. Why call it a replacement? Think about what you'd like to happen if the machine stopped halfway through a save.</p>
+<h3>The old copy has a job to do</h3>
+<p>While you type, the editor keeps a draft. chert remembers which revision the editor opened. A revision identifies one version of the contents. For this example, let's call it revision 7.</p>
+<p>The editor can send a long replacement in pieces. Until it finishes, someone opening the document should still get the old contents. Once the replacement is ready, chert checks that the current revision is still 7. If it is, chert makes the new contents current in one step. That's what we mean by atomic replacement.</p>
+<pre><code>Before save      groceries  -&gt;  7   apples
+While writing    groceries  -&gt;  7   apples
+After save       groceries  -&gt;  8   green apples
+</code></pre>
+<h3>Two people remembered different things</h3>
+<p>Suppose you and a friend both opened revision 7. You added green. Your friend added bread and saved first. The document is now at revision 8. Should your copy still be allowed to replace revision 7?</p>
+<p>If the answer were yes, bread would disappear. Both of you had permission to edit the list. The problem is that your draft was based on an older copy. chert refuses the stale replacement.</p>
+<p>If a save fails, keep your draft open. Preserve your changes before reloading the current copy and combining the edits. The prototype doesn't merge them for you.</p>
+<p>A capability answers "May I save?" A revision answers "Am I still editing the copy I opened?" You need both answers.</p>
+<p>Next, try taking the desktop away. Read /docs/book/system.md.</p>
+<a href="#">Back to contents</a></article>
+<article id="system"><small>Chapter 5</small><h2>Who supplies the terminal?</h2>
+<p>You've just saved a file. Which parts of the system could you remove and still do that?</p>
+<p>The wallpaper can go. So can the mouse. What about every window, including the one that held your terminal?</p>
+<h3>Two ways to get a prompt</h3>
+<p>The shell needs a way to receive keystrokes and send text back. On the desktop, Terminal gives it one. On a headless machine, a console service named stria does the same job.</p>
+<pre><code>Desktop     glint  -&gt;  Terminal  -&gt;  mica shell
+Headless               stria     -&gt;  mica shell
+</code></pre>
+<p>Read each arrow as "must be ready before". glint handles the display on the desktop. The shell asks for the terminal role in both setups. Picking a program to fill that role is a job for the composition.</p>
+<p>A composition describes which parts to include and how to connect them. A subsystem is a part you can use through the interfaces it provides. A process is a running instance of a program. You can draw the wiring on paper before a single process has started.</p>
+<h3>From the plan to a running machine</h3>
+<p>The build reads the description in compositions/quartz.mica and checks that the required providers are there. Try asking for the shell without any terminal provider and the plan will fail validation. It's a useful mistake to catch before boot.</p>
+<p>On native quartz, the kernel, lattice, provides the machinery to run programs in separate address spaces and let them communicate. The first program, seed, starts and supervises the services in the plan. Both of our examples include chert, so the note has somewhere to live.</p>
+<p>The desktop adds another decision. Where should the editor window appear? That's a question for opal, the desktop environment. It has nothing to do with whether your shopping list is up to date.</p>
+<h3>Try changing one thing</h3>
+<p>Imagine a kitchen display that only shows the list. What can you leave out? It needs a display and a way to get the list. It can do without an editor. What rights should you give it?</p>
+<p>Read access to the list would do. That's the difference between choosing what runs on the machine and choosing what a particular program can use. The kitchen display is a design exercise. The current build offers a fixed selection of profiles and providers.</p>
+<p>Next we'll take the app to another system in /docs/book/gems.md.</p>
+<a href="#">Back to contents</a></article>
+<article id="gems"><small>Chapter 6</small><h2>What travels with an app?</h2>
+<p>Suppose a friend wants your editor. You'd like to send them the program without sending them your shopping list. What belongs in the download?</p>
+<p>A gem is a package for one application. It can carry the executable and the private libraries that particular build needs. Your note stays in your home directory. The decision to let the editor open it belongs to the session where you run it.</p>
+<h3>Running and installing</h3>
+<p>On native quartz, try asking which release of slate is selected, then read the documentation that goes with it.</p>
+<pre><code>gem version slate
+docs slate
+</code></pre>
+<p>You can also run a compatible standalone gem from a file. Installing a gem makes a release available by name, so you don't have to remember where you downloaded it. A repository is another way to obtain that release. The package still has to work with the system underneath it.</p>
+<h3>What does the system owe the application?</h3>
+<p>Imagine upgrading the OS a year from now. The new storage service may organize the disk differently. The editor should still be able to ask for a document in the way it learned a year ago.</p>
+<p>To make that possible, we have to agree on more than the spelling of a function. A compiled editor expects its arguments in particular places and its results in a particular format. Those agreements make up its application binary interface, usually called an ABI.</p>
+<p>libquartz helps the app find a version of an interface it understands. On native quartz, the request reaches native services. On Linux, the quartz framework implements a subset of these interfaces using the host system. A Fedora desktop with the framework preinstalled is the flagship plan. It uses the Linux kernel. Native quartz uses lattice.</p>
+<p>Running the same compiled app across those systems and future releases is the compatibility goal. The ABI is still a draft. An app that needs an interface missing from the Linux preview may not run there.</p>
+<h3>Back to the letter</h3>
+<p>Your friend installs the very same editor. Can it read your letter?</p>
+<p>Sending them the app didn't give them the letter or a capability to open it. The package tells you what code arrived. To understand what it can do, look at the resources available where it runs.</p>
+<p>That's a useful way to explore any part of quartz. Pick a program. Ask what it needs, who provides it and how much access is enough.</p>
+<p>For more detail, open /docs/quartz/architecture.md. For the interface contracts, start with /docs/libquartz/navigation.</p>
+<a href="#">Back to contents</a></article>
+
+</main>
+<footer>
+  <strong>quartz</strong>
+  <a href="../architecture/">Architecture</a>
+  <a href="https://github.com/quartz-system/quartz/tree/main/docs/libquartz">ABI reference</a>
+  <a href="../contribute/">Contribute</a>
+</footer>
+</body>
+</html>
