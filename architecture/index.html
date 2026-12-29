@@ -87,12 +87,11 @@ version, called a generation, ships with matching source and qdoc manuals.
 Booting it requires no network connection or build tools.</p>
 
   <h2 id="document">Open a document</h2>
-  <p>On the native desktop, signing in unlocks your encrypted home and starts
-a session with your resources. The last logout locks it. A recovery key
-kept offline can reopen it. An administrator resetting your password
-cannot do that alone. On Linux the host manages login and home storage.</p>
-  <p>You choose a file in Files. The security subsystem, aegis, checks what
-the editor may do. The launcher hands it a capability for that file.
+  <p>The native design calls for encrypted home directories and an offline
+recovery key. These features and the aegis authorization service are
+planned. On Linux the host manages login and home storage.</p>
+  <p>You choose a file in Files. On native quartz the launcher hands the
+editor a capability for that file.
 Think of it as an open document with specific rights, such as reading
 and saving. It gives the editor no access to the next file in the folder.</p>
   <p>libquartz connects the program to the interfaces it was given. Its

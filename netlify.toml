@@ -1,2 +1,8 @@
 [build]
   publish = "."
+
+[[redirects]]
+  from = "https://docs.quartz-os.org/"
+  to = "/docs/index.html"
+  status = 200
+  force = true
