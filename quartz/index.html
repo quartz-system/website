@@ -19,6 +19,9 @@ nav { background: white; padding: .8rem 1.5rem; border: 1px solid var(--line); b
 ol { padding-left: 1.4rem; margin: 0 }
 li { padding: .38rem .35rem }
 li::marker { color: var(--muted); font-variant-numeric: tabular-nums }
+nav li span { display: block; font-size: .91rem; color: var(--muted) }
+article { scroll-margin-top: 1rem }
+article .next { display: inline-block; margin-left: 1.5rem }
 pre { background: #ebedf6; padding: 1rem; overflow: auto; white-space: pre }
 .comparison { overflow-x: auto; margin: 1.4rem 0 }
 .comparison table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.4 }
@@ -43,6 +46,7 @@ article > a { font-size: .88rem }
 <li><a href="#q35">Native Q35 profile</a></li>
 <li><a href="#graphics">Graphical preview</a></li>
 <li><a href="#architecture">How quartz works</a></li>
+<li><a href="#scopes">Scoped composition</a></li>
 </ol></nav>
 <article id="q35"><small>Page 1</small><h2>Native Q35 profile</h2>
 <p>The quartz maintainers own this virtual machine profile. The reference run uses QEMU 11.1.3 with TCG, one qemu64 CPU and 256 MiB of RAM. The launcher selects q35 and disables automatic peripheral creation. No network adapter or graphics card is required. The q35 alias follows the installed QEMU version. Record that version when reporting failures.</p>
@@ -155,6 +159,33 @@ Native boot   -&gt; prism loads lattice
 <p>A gem carries the application's private libraries. You can run a downloaded gem directly, install it for yourself or share it across the machine. A repository offers another way to find and obtain gems.</p>
 <p>Installation selects a complete release without running installer scripts. An update changes that selection only if it still matches the version you started with. Open apps keep using their current release. The previous release stays available for rollback. A new publisher cannot take over your data or permissions by reusing an app's name.</p>
 <p>The OS follows the same rule. Try a new generation before accepting it. If it fails to start a usable session, return to the last working one offline. Check data compatibility before switching. Your documents and installed gems stay in place, including apps that came with the desktop.</p>
+<a href="#">Back to contents</a></article>
+<article id="scopes"><small>Page 4</small><h2>Scoped composition</h2>
+<p>These are the design rules for quartz. The current launchers implement a subset. The freeze covers semantics. Wire layouts can still change.</p>
+<p>A composition describes how to give a program its world. A scope is the result. It binds local names to values or capabilities. A value carries information. A capability gives its holder authority to use a particular resource through an interface.</p>
+<h3>1. Bindings</h3>
+<p>An import asks for a binding. An export offers one. The composition chooses which offer satisfies each request. Names are local, so the two ends can use different names. Never search a global registry for something that happens to fit.</p>
+<p>Match values by type. For a resource, check its interface identity, a supported revision and the requested rights. A newer revision alone does not prove compatibility. Grant only the requested rights allowed by both the source and policy. Fail if required rights are missing. An optional import may be absent. Reject duplicate local names and invalid explicit connections, even for optional imports.</p>
+<p>Keep the contract in the plan. The running program needs only the resolved bindings. ABI tables describe operations. Handles identify grants. A language library can pair them in a single typed value.</p>
+<h3>2. Ownership and revocation</h3>
+<p>Every grant has an owner. A call borrows a grant unless documented otherwise. Copying handle bits makes an alias. Closing a grant invalidates its aliases. Duplication creates an independent grant with equal or narrower rights. Transfer requires explicit authority and installs a grant in the recipient's scope.</p>
+<p>On exit, release owned grants and pending transfers. Closing a grant does not destroy the underlying file or cancel independent grants. For revocable access, keep control at a provider that can invalidate the grant and any derivatives covered by the same authorization. If the host cannot enforce this, refuse that guarantee. Revocation cannot retrieve bytes already read.</p>
+<p>A scope can itself be exposed through a capability. Permission to inspect its bindings conveys no permission to use them. A child gets only explicitly supplied bindings. Tasks sharing one capability space share its authority.</p>
+<h3>3. State and publication</h3>
+<p>Keep launch bindings fixed. Later grants arrive through authorized operations, such as a chooser returning a document. No startup record needs rewriting. A fixed binding can still expire. Buffers, queues and other live state can change in place.</p>
+<p>For a durable change that needs atomic replacement, prepare a new revision and publish it by switching one reference. If an expected revision was supplied, compare and publish as one operation. Report a conflict if it changed. A host that cannot provide that operation must report the limitation. A check followed by rename is weaker.</p>
+<p>Rolling back an app selects earlier code. It leaves user data alone. Changing a saved composition affects future launches. Revoking live authority is a separate operation.</p>
+<h3>4. Failure and recovery</h3>
+<p>A lost provider wakes affected waiters and returns DISCONNECTED on the old session. A replacement gets a fresh identity. Old handles never acquire access to it. A supervisor may restart the service within its declared retry budget. The client must acquire a fresh binding through an authorized route or launch again.</p>
+<p>If the editor loses its connection just after submitting a save, the result may be unknown. Keep the draft. Inspect the published revision before deciding whether to retry. Never replay a write automatically.</p>
+<h3>5. From declaration to execution</h3>
+<p>The native boot path supplies seed with initial authority. On Linux, the launcher starts with authority available from the host. Neither path lets a declaration create privileges.</p>
+<p>Resolve names and validate requirements before starting dependent code. Reject cycles of mandatory startup dependencies. Start needed providers in dependency order and wait for readiness. Check actual grants against policy, install isolation and bindings, then enter the program. If preparation fails, release provisional grants and stop only providers started exclusively for that failed launch. Leave shared services running.</p>
+<p>Mica can produce the plan. Downloaded manifests are inert data. A launcher can consume a checked plan without evaluating Lisp.</p>
+<h3>6. Boundaries</h3>
+<p>The foundation defines contracts, scoped authority, execution and failure rules. A subsystem is a composition with exports. Standard distributions supply policy, composition tools, gem management and qdoc. A small appliance can omit services it never imports.</p>
+<p>Extensions preserve external contracts such as POSIX and OpenGL. Gems carry applications and private libraries. Toolkits and desktops remain optional. Only explicitly composed providers supply system interfaces.</p>
+<p>Share userspace across native quartz and the Linux framework. Each subsystem owns its host dependencies. Only native code uses facet to reach lattice. A supported gem must run unchanged on both hosts for the same CPU architecture when its requirements are met.</p>
 <a href="#">Back to contents</a></article>
 
 </main>

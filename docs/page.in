@@ -19,6 +19,9 @@ nav { background: white; padding: .8rem 1.5rem; border: 1px solid var(--line); b
 ol { padding-left: 1.4rem; margin: 0 }
 li { padding: .38rem .35rem }
 li::marker { color: var(--muted); font-variant-numeric: tabular-nums }
+nav li span { display: block; font-size: .91rem; color: var(--muted) }
+article { scroll-margin-top: 1rem }
+article .next { display: inline-block; margin-left: 1.5rem }
 pre { background: #ebedf6; padding: 1rem; overflow: auto; white-space: pre }
 .comparison { overflow-x: auto; margin: 1.4rem 0 }
 .comparison table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.4 }
