@@ -36,7 +36,7 @@
 <section class="story" id="framework">
   <h2>What stays with<br>the application?</h2>
   <div>
-    <p>A quartz application can travel as a single file called a <a href="guide.html#gems">gem</a>. The gem contains the program and its libraries. The framework provides the system interfaces the program uses to open a document or display output.</p>
+    <p>A <a href="guide.html#gems">gem</a> is one uncompressed <code>.gem</code> file. Inside are the application, its private libraries and its assets. The framework provides the system interfaces the program uses to open a document or display output.</p>
     <p>Take a game with custom maps and textures. You can unpack the gem, add your files and repack it. The next time you copy the game, your maps go with it.</p>
     <p>When a distribution changes, quartz can adapt those interfaces in one place. The aim is to spare each application author a separate rebuild for every supported distribution.</p>
     <a href="why/">Compare quartz with AppImage and Flatpak →</a>
@@ -52,7 +52,7 @@
     </a>
     <a href="guide.html#gems">
       <div><img src="gem.svg" alt=""><h3>Linux framework</h3></div>
-      <p>The Linux prototype runs test gems on an existing distribution. The runner is private, and there is no public installer yet.</p>
+      <p>The same single-file test gem runs on Linux and native quartz. The runner is private, and there is no public installer yet.</p>
       <strong>Inside a gem →</strong>
     </a>
     <a href="guide.html#native">
@@ -64,7 +64,7 @@
 </section>
 <section class="story">
   <h2>Application updates</h2>
-  <div><p>A standalone gem works independently of a repository. Attach a repository to receive updates, pin a version to keep it in place, or detach it and continue using the installed copy.</p>
+  <div><p>You can keep a standalone gem offline. A repository is an optional source of updates. The earlier directory-based prototype supports pinning a release, rolling back and detaching from a repository. Moving that workflow to single files is in progress.</p>
   <p>Keeping an older release also means keeping its bundled libraries. Security fixes to those copies require an application update.</p>
   <a href="guide.html#gems">Read about installation and verification →</a></div>
 </section>

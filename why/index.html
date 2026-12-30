@@ -28,7 +28,7 @@
 <h1>Why <em>quartz?</em></h1>
 <p>A Linux application can stop working after an upgrade when the distribution replaces a library the program expects. Who should maintain compatibility with the older binary?</p>
 <h2>The application and the framework</h2>
-<p>With quartz, developers choose which libraries to package with each app. Two gems can use different versions of a library, and each can link to its copy dynamically.</p>
+<p>A gem carries one application in a single uncompressed file. Developers choose which libraries to package with each app. Two gems can use different versions of a library, and each can link to its copy dynamically.</p>
 <p>The framework is responsible for preserving the system interfaces those programs call. The prototype demonstrates portability between two hosts. Compatibility across years of upgrades remains a design goal.</p>
 <p><strong>Gems distribute applications. Toolchains manage libraries. quartz runs applications.</strong></p>
 <table>
