@@ -156,13 +156,20 @@ Try to save against 7    bread, coffee   bread, milk
 <a href="#">Back to contents</a><a class="next" href="#gems">Next · What travels with an app? →</a></article>
 <article id="gems"><small>Chapter 5</small><h2>What travels with an app?</h2>
 <p>Send a friend the editor you used to write the shopping list. They should get your exact build. They should get neither your groceries nor permission to open them.</p>
-<p>A gem packages one application. It can include private libraries alongside its executable, source and documentation. You can get a gem directly from the author or through a repository.</p>
+<p>A gem packages one application. You can get it directly from the author or through a repository.</p>
 <div class="comparison" tabindex="0"><table><thead><tr><th scope="col">Question</th><th scope="col">Who answers it?</th></tr></thead><tbody>
 <tr><th scope="row">Which code runs?</th><td>The selected gem release</td></tr>
 <tr><th scope="row">How do I open a file?</th><td>The document interface</td></tr>
 <tr><th scope="row">Which file may I use?</th><td>The grant supplied for this session</td></tr>
 <tr><th scope="row">Where are its bytes?</th><td>The storage provider</td></tr>
 </tbody></table></div>
+<h3>What happens to my custom maps?</h3>
+<p>Suppose you make a map for a game and replace a few textures. Unpack a copy of the gem, add the map and textures under the paths the game expects, then repack it. Copy that one file to another compatible machine and the map travels with the game. Your saves and personal settings stay behind. Keep the original if you want to verify the publisher’s release later.</p>
+<h3>Can a self-contained game use dynamic linking?</h3>
+<p><strong>Self-contained describes what travels with an application. Static or dynamic linking describes how its parts fit together.</strong></p>
+<p>Imagine a game that comes with its own physics library. If the game loads that library dynamically, you could copy the game and replace the library with a compatible mod in the copy. The original game and every other game would keep their own physics. With static linking, changing the physics code usually means rebuilding the game.</p>
+<p>The goal is to let developers choose either approach. The gem brings its private libraries. The host provides the quartz interfaces it declares. The preview loader handles one executable image today. Loading private shared libraries is still planned.</p>
+<p>A mod runs with the game's access. Keep the signed original so you can verify it and go back to it. The publisher's signature won't cover your edits.</p>
 <h3>Running, installing and updating</h3>
 <p>In the Linux preview you can run a trusted gem from a file. Installing it gives you a convenient name for a selected release. A repository helps you find a release, but it doesn't have to be present each time you run the program.</p>
 <p>Imagine two apps that need different versions of the same library. Each can carry its own copy. You spend some extra disk space and gain the freedom to update one app without changing the other. The publisher is responsible for fixing vulnerable bundled copies. Being able to run an old binary doesn't make it safe.</p>
