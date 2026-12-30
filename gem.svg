@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="paint" x2=".65" y2="1"><stop stop-color="#e4cfff"/><stop offset="1" stop-color="#8250f2"/></linearGradient>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#66728b"/><stop offset=".85" stop-color="#b7c8e1"/><stop offset="1" stop-color="#74819a"/></linearGradient>
+</defs>
+<path d="M3 23 16 8H48L61 23 32 56Z" fill="url(#paint)"/><path d="M3 23H61L32 56Z" fill="#7343dc"/><path d="M18 23 32 56 46 23Z" fill="url(#paint)"/><path d="M18 23 32 8 46 23Z" fill="#eff0ff"/><path d="M3 23 16 8 18 23Z" fill="#baa4ff"/><path d="M46 23 48 8 61 23Z" fill="#936aff"/><path d="M3 23H61M16 8 18 23 32 56 46 23 48 8" stroke="white" opacity=".65" fill="none"/></svg>

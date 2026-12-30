@@ -3,132 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>quartz · An operating system architecture</title>
-  <meta name="description" content="quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.">
+  <title>A longer life for Linux software · quartz</title>
+  <meta name="description" content="quartz is an experiment in keeping Linux applications running across system updates. Follow the work on the framework, Fedora desktop and native OS.">
+  <meta property="og:title" content="A longer life for Linux software · quartz">
+  <meta property="og:description" content="quartz is an experiment in keeping Linux applications running across system updates. Follow the work on the framework, Fedora desktop and native OS.">
+  <meta property="og:type" content="website">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="home.css">
-  <script src="legacy.js"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="notice" role="note">
-  <strong>quartz is experimental and isn’t ready for daily use.</strong>
-  <span><a href="contribute/">Contribute</a> · <a href="contribute/#donations">Donate (coming soon)</a></span>
-</div>
+<a class="skip" href="#main">Skip to content</a>
+<aside><span aria-hidden="true">✳</span> Early development. <a href="index.html#help">Contributions welcome →</a></aside>
 <header>
-  <a class="brand" href="./"><img src="mark.svg" width="25" height="29" alt="">quartz</a>
-  <a href="#try">Downloads</a>
-  <a href="docs/">Documentation</a>
-  <a href="architecture/">Architecture</a>
-  <a href="contribute/">Contribute</a>
-  <a href="https://github.com/quartz-system">GitHub</a>
+  <a class="brand" href="index.html"><img width="34" height="40" src="mark.svg" alt="">quartz</a>
+  <nav aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="why/">Why quartz?</a>
+    <a href="guide.html">Field guide</a>
+  </nav>
+  <a class="github" href="https://github.com/quartz-system/quartz"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.4 4.9 18.4 5.2 18.4 5.2c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .5"/></svg>GitHub <span>↗</span></a>
 </header>
-<main>
-  <section id="start">
-    <div>
-      <small>Fedora-based desktop · In development</small>
-      <h1>Upgrade Linux.<br>Keep your apps.</h1>
-      <p>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</p>
-      <p>Our planned Fedora desktop will include the framework. You can already try quartz apps, called gems, on your Linux distribution.</p>
-      <a class="primary" href="#try">Try a gem</a>
-      <a href="architecture/">How it works</a>
-    </div>
-    <img src="layers.svg" width="480" height="396" alt="">
+<main id="main">
+<div class="hero">
+  <section>
+    <h1>A longer life for<br><em>Linux software.</em></h1>
+    <p>I want to be able to put an app on a drive, come back to it years later and run it on a different Linux distribution.</p>
+    <p>That’s why I started quartz. The idea is to give apps one interface they can rely on, even as the Linux system underneath them changes.</p>
+    <div class="buttons"><a class="primary" href="guide.html">How quartz works <span>→</span></a><a href="#project">Project status ↓</a></div>
   </section>
-  <section id="try">
-    <h2>Try a gem on Linux</h2>
-    <p>Developer preview 1 · x86-64 · Tested on Fedora</p>
-    <aside><strong>Only run trusted gems.</strong> This preview is unsigned. Apps run without a sandbox and have your account’s permissions.</aside>
-    <div class="panel">
-      <div id="linux">
-        <h3>1. Get the framework</h3>
-        <p>Install once on your current distribution.</p>
-        <div class="packages">
-          <a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/quartz-framework-0.1.0-1.x86_64.rpm">Fedora · RPM</a>
-          <a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/quartz-framework_0.1.0-1_amd64.deb">Debian &amp; Ubuntu · DEB</a>
-          <a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/quartz-framework-0.1.0-1-x86_64.pkg.tar.zst">Arch · PKG</a>
-          <a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/quartz-framework-0.1.0-linux-x86_64.tar.gz">Generic Linux · TAR.GZ</a>
-        </div>
-        <details>
-          <summary>Installation commands</summary>
-          <div class="formats">
-<details name="packages"><summary><small>DEB</small>Debian &amp; Ubuntu</summary>
-<p>From the folder containing the preview package, run</p><pre><code>sudo apt install ./quartz-framework_0.1.0-1_amd64.deb</code></pre></details>
-<details name="packages"><summary><small>RPM</small>Fedora</summary>
-<p>From the folder containing the preview package, run</p><pre><code>sudo dnf install ./quartz-framework-0.1.0-1.x86_64.rpm</code></pre></details>
-<details name="packages"><summary><small>PKG</small>Arch Linux</summary>
-<p>From the folder containing the preview package, run</p><pre><code>sudo pacman -U ./quartz-framework-0.1.0-1-x86_64.pkg.tar.zst</code></pre></details>
-<details name="packages"><summary><small>TAR.GZ</small>Other Linux</summary>
-<p>From the folder containing the preview package, run</p><pre><code>mkdir -p ~/.local
-tar -xzf quartz-framework-0.1.0-linux-x86_64.tar.gz -C ~/.local --strip-components=1 usr/bin/quartz</code></pre><p>Use <code>~/.local/bin/quartz</code> if that directory is outside your PATH.</p></details>
+  <figure><img class="art" src="crystal.svg" width="600" height="500" alt="Blue ink illustration of intergrown quartz crystals"><figcaption>Fig. 1 &nbsp; <i>Rock crystal</i> &nbsp; · &nbsp; SiO₂</figcaption></figure>
 </div>
-        </details>
-      </div>
-      <div id="gems">
-        <h3>2. Download a gem</h3>
-        <p>Download a standalone file and run it directly.</p>
-        <div class="apps"><a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/tasks.gem">tasks.gem</a> <a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/slate.gem">slate.gem</a></div>
-        <pre><code>quartz run ./tasks.gem</code></pre>
-        <details>
-          <summary>Using tasks and slate</summary>
-          <p>tasks shows the hosted process. Press q to quit. To keep a copy, run <code>quartz gem install ./tasks.gem</code>.</p>
-          <p>Try the slate editor with a disposable file. Press Ctrl+X to exit.</p>
-          <pre><code>quartz run ./slate.gem example.txt</code></pre>
-        </details>
-        <div class="or">or</div>
-        <h3>Install from a repository</h3>
-        <p>On native quartz, install by name from a <a href="https://github.com/quartz-system/quartz/blob/main/docs/guides/usage.md">configured repository</a>. The Linux preview supports local files only.</p>
-        <pre><code>gem install irc</code></pre>
-      </div>
-    </div>
-    <div class="sources"><a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/source.tar.gz">Framework source</a> <a href="https://github.com/quartz-os-releases/preview/releases/download/preview-1/SHA256SUMS">SHA-256 checksums</a></div>
-  </section>
-  <section id="why">
-    <h2>Why use quartz?</h2>
-    <p>Our goal is to keep apps working after their maintainers move on.</p>
-    <p>We follow the KISS principle (Keep It Simple, Stupid). One person should be able to understand how the system fits together. The shell is one example. Familiar commands and Lisp expressions run through the same evaluator.</p>
-    <script defer src="comparison.js"></script>
-    <noscript><ul>
-      <li>The framework runs standalone gems on Linux.</li>
-      <li>Our planned Fedora desktop includes the framework and keeps app updates separate from the base, much like Bluefin.</li>
-      <li>Native quartz declares its services in mica, a Lisp. Compare NixOS and Guix System in the full comparison below.</li>
-    </ul></noscript>
-    <a href="why/">Read the full comparison and how permissions work ↗</a>
-  </section>
-  <section id="system">
-    <h2>About quartz</h2>
-    <p>New to quartz? <a href="book/">Read The quartz Book</a> to see how one application can run on two systems and why opening a file needn’t expose the whole folder.</p>
-    <details>
-      <summary>How do gems work?</summary>
-      <p>Developers bundle the libraries they choose with their app. You can download the file from its publisher, copy it over USB or use a repository. The framework connects the app to services like the terminal.</p>
-      <p>Gems distribute applications. Toolchains manage libraries. quartz runs applications.</p>
-      <p>Our flagship goal is to run the Ladybird browser from a single gem. That port is still in development.</p>
-    </details>
-    <details id="story">
-      <summary>When can I install the desktop?</summary>
-      <p>The Fedora-based desktop will include the framework and gem manager. There’s no installer yet. We chose Fedora for its regular releases and its community building bootable desktop images.</p>
-      <a href="contribute/">Help build quartz</a>
-    </details>
-    <details class="route" id="boot">
-      <summary>Boot native quartz in QEMU</summary>
-      <p>This separate research OS runs on the lattice microkernel. It gives us a place to develop the app interfaces shared with Linux. Its opal desktop and mica shell run inside the VM. These commands build the native prototype.</p>
-      <p>On Linux, install stable Rust with rustup, a native linker, QEMU with GTK and OVMF firmware. Use a virtual machine for testing.</p>
-<pre><code>git clone https://github.com/quartz-system/quartz.git
-cd quartz
-rustup target add x86_64-unknown-none x86_64-unknown-uefi
-cargo quartz</code></pre>
-<a href="https://github.com/quartz-system/quartz/blob/main/docs/guides/build.md">Full build guide ↗</a>
-    </details>
-  </section>
-</main>
-<footer>
-  <strong>quartz</strong>
-  <a href="https://github.com/quartz-system/quartz/tree/main/docs">Documentation ↗</a>
-  <a href="https://github.com/quartz-system/depot">Gem repositories ↗</a>
-  <a href="https://github.com/quartz-system/quartz/issues">Report a bug ↗</a>
-  <a href="mailto:security@quartz-os.org">Report a vulnerability</a>
-  <a href="mailto:sponsor@quartz-os.org">Sponsorship</a>
-  <a href="mailto:hello@quartz-os.org">Contact us</a>
-</footer>
+<section id="project">
+  <h2>The project</h2>
+  <div class="ways">
+    <a href="guide.html#desktop">
+      <div><img src="desktop.svg" alt=""><h3>quartz on Fedora</h3></div>
+      <p>The desktop we plan to ship, with KDE Plasma by default and the quartz framework installed. There’s no installer yet.</p>
+      <strong>The desktop plan →</strong>
+    </a>
+    <a href="guide.html#gems">
+      <div><img src="gem.svg" alt=""><h3>Gems on Linux</h3></div>
+      <p>Keep your distribution. The framework runs quartz apps, called gems. The current Linux runner is a private prototype.</p>
+      <strong>Inside a gem →</strong>
+    </a>
+    <a href="guide.html#native">
+      <div><img src="chip.svg" alt=""><h3>Native quartz</h3></div>
+      <p>A small OS with its own Rust microkernel. This is where we test the same apps without Linux. You can boot it in QEMU.</p>
+      <strong>Run the demo →</strong>
+    </a>
+  </div>
+</section>
+<section class="story">
+  <h2>Why bother?</h2>
+  <div><p>One missing library can keep an old program from opening. Even if the source is available, you may need an old compiler and a spare afternoon to get it running again.</p>
+  <p>A gem carries the libraries its author chose. The job of keeping the system interface compatible belongs to quartz. We’ve run identical x86-64 binaries on Linux and our own kernel. Keeping those binaries running for years is the part we still have to prove.</p>
+  <a href="why/">How this compares with AppImage and Flatpak →</a></div>
+</section>
+<section id="help" class="story">
+  <h2>Help build quartz</h2>
+  <div><p>Have an old Linux program you can no longer run? Tell us what broke at <a href="mailto:hello@quartz-os.org">hello@quartz-os.org</a>. A specific failure makes a good compatibility test.</p>
+  <p>Developers can <a href="https://github.com/quartz-system/quartz/issues">report a bug</a> or try the <a href="guide.html#native">native demo</a>. For sponsorship, write to <a href="mailto:sponsor@quartz-os.org">sponsor@quartz-os.org</a>. Online donations aren’t open yet.</p></div>
+</section></main>
+<footer><a class="brand" href="index.html"><img width="26" height="32" src="mark.svg" alt="">quartz</a>
+<a href="index.html#help">Contribute</a><a href="mailto:security@quartz-os.org">Security</a><a href="mailto:hello@quartz-os.org">Contact</a></footer>
 </body>
 </html>

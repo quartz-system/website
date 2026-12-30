@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The quartz field guide · quartz</title>
+  <meta name="description" content="Follow a document through a quartz application and see what runs on Linux and the native microkernel.">
+  <meta property="og:title" content="The quartz field guide · quartz">
+  <meta property="og:description" content="Follow a document through a quartz application and see what runs on Linux and the native microkernel.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside><span aria-hidden="true">✳</span> Early development. <a href="index.html#help">Contributions welcome →</a></aside>
+<header>
+  <a class="brand" href="index.html"><img width="34" height="40" src="mark.svg" alt="">quartz</a>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="why/">Why quartz?</a>
+    <a href="guide.html" aria-current="page">Field guide</a>
+  </nav>
+  <a class="github" href="https://github.com/quartz-system/quartz"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.4 4.9 18.4 5.2 18.4 5.2c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .5"/></svg>GitHub <span>↗</span></a>
+</header>
+<main id="main">
+<article>
+<h1>The quartz <em>field guide</em></h1>
+<p>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</p>
+<p>Suppose you write a program that displays a text file. What does it actually need? A document to read and somewhere to print the answer. It can do the whole job without knowing your username, the name of your home directory or even whether the document lives on a disk.</p>
+<h2>One document and a console</h2>
+<p>Our sample viewer asks for an optional input and a place to print text. Open its imports file and you’ll see these two lines.</p>
+<pre><code>input document 1 read optional
+display terminal 1 write required</code></pre>
+<p>The first word is a name the app chose. The number is the interface revision. At launch, a small plan matches those names to actual resources.</p>
+<pre><code>display console
+input 1</code></pre>
+<p>Here, <code>1</code> means the first document supplied by the launcher. The viewer receives a handle that lets it read that document. It can’t use that handle to save changes or open the file next door. Leave out the input line and it will print “no document”.</p>
+<p>That set of bindings is the app’s <em>scope</em>. The act of putting them together is <em>composition</em>. We use the same idea to connect parts of the OS.</p>
+<h2 id="gems">What goes in a gem?</h2>
+<p>A gem is an application folder. Our signed sample includes the executable, its imports, a sample document, source, documentation and a manifest that lists each file’s digest.</p>
+<pre><code>Book.gem/
+    main
+    assets/
+    docs/
+    source/
+    LICENSE
+    manifest
+    manifest.sig</code></pre>
+<p>Start with a standalone copy. You can inspect its files, move the folder or keep it offline. Local edits change what the original signature can vouch for. A verified launch checks the signed contents before running them.</p>
+<p>Or attach a repository to track updates. The client checks that the repository recognizes the exact release you have. You can pin a release, roll back or detach again without losing the app.</p>
+<p><em>An application belongs to its owner. A repository is an optional source of updates.</em></p>
+<p>The Linux runner is currently a private prototype. There is no public framework installer. The current tests use trusted sample apps. Please don’t run untrusted gems.</p>
+<h2 id="desktop">The Fedora desktop</h2>
+<p>The planned distribution will include the framework and command-line gem manager. KDE Plasma is the default we’ve picked. We want the installer to let you choose another desktop without changing how your apps are packaged.</p>
+<p>Fedora will manage the host and its updates. If you already have a distribution you like, the standalone framework is meant to leave your desktop alone.</p>
+<h2 id="native">Boot the native demo</h2>
+<p>Native quartz boots its own kernel in QEMU. It gives us a second place to test the same executable. If an app accidentally relies on a detail of the Linux host, this is where we’re likely to find out.</p>
+<p>Use x86-64 Linux with stable Rust, QEMU for x86-64, GNU objcopy, timeout, OpenSSH with signing support and Bubblewrap with user and network namespaces enabled. Put the <a href="https://github.com/parallel-minds0/depth">Depth</a> and <a href="https://github.com/quartz-system/quartz">quartz</a> checkouts side by side. Run these commands from the quartz checkout.</p>
+<pre><code>rustup target add x86_64-unknown-none
+cargo run --offline -- demo</code></pre>
+<p>In the current development tree, one gem joins two documents and a second gem reads the result. Look for <code>Hello from two quartz gems.</code> The Linux comparison requires the separate framework checkout.</p>
+<p>For implementation details, see the <a href="https://github.com/quartz-system/quartz/blob/main/docs/reference/launch.md">launch reference</a>. The public checkout may lag the development tree.</p>
+</article></main>
+<footer><a class="brand" href="index.html"><img width="26" height="32" src="mark.svg" alt="">quartz</a>
+<a href="index.html#help">Contribute</a><a href="mailto:security@quartz-os.org">Security</a><a href="mailto:hello@quartz-os.org">Contact</a></footer>
+</body>
+</html>

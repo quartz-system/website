@@ -3,80 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Why quartz? · Keeping apps working across upgrades</title>
-  <meta name="description" content="What a gem carries, what the quartz framework provides, and how that differs from other app formats. Compare the Fedora desktop with Bluefin and native quartz with NixOS and Guix.">
+  <title>Why quartz? · quartz</title>
+  <meta name="description" content="What a stable application interface could change for Linux software, and what it still leaves to maintainers.">
+  <meta property="og:title" content="Why quartz? · quartz">
+  <meta property="og:description" content="What a stable application interface could change for Linux software, and what it still leaves to maintainers.">
+  <meta property="og:type" content="website">
   <link rel="icon" href="../mark.svg">
-  <link rel="stylesheet" href="../fonts.css">
-  <link rel="stylesheet" href="../home.css">
-  <style>
-    main { max-width: 39rem; margin: 3rem auto; line-height: 1.65 }
-    h1 { font-size: clamp(2.2rem, 6vw, 3.4rem) }
-    h2 { margin: 2rem 0 .8rem; font-size: 1.55rem }
-    p { color: #38383e }
-    h1 + p { font-size: 1.16rem }
-    .panel { display: block; padding: 1.1rem 1.3rem }
-    .panel p:last-child { margin-bottom: 0 }
-  </style>
+  <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<aside><span aria-hidden="true">✳</span> Early development. <a href="../index.html#help">Contributions welcome →</a></aside>
 <header>
-  <a class="brand" href="../"><img src="../mark.svg" width="25" height="29" alt="">quartz</a>
-  <a href="../#try">Downloads</a>
-  <a href="../architecture/">Architecture</a>
-  <a href="../contribute/">Contribute</a>
+  <a class="brand" href="../index.html"><img width="34" height="40" src="../mark.svg" alt="">quartz</a>
+  <nav aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="../why/" aria-current="page">Why quartz?</a>
+    <a href="../guide.html">Field guide</a>
+  </nav>
+  <a class="github" href="https://github.com/quartz-system/quartz"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.4 4.9 18.4 5.2 18.4 5.2c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .5"/></svg>GitHub <span>↗</span></a>
 </header>
-<main>
-  <small>Why quartz?</small>
-  <h1>What happens after the last release?</h1>
-  <p>You have ten years of drawings in a format only one program understands. The developer has moved on. You saved the installer. Will it still open your work on your next computer?</p>
-  <p>That depends on what the program expects the computer to provide. If it expects a particular version of a library your distribution dropped, keeping the installer may buy you very little.</p>
-  <p>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</p>
-  <div class="panel">
-    <p><strong>The gem carries what the developer chose.</strong> In the drawing program, that might include the library that reads your old files. A newer app can bring a different version.</p>
-    <p><strong>The framework supplies what the system promises.</strong> The program asks quartz to open a document through a versioned interface. On Linux, the framework translates that request into operations the host understands.</p>
-  </div>
-  <p>Developers call the binary form of that promise an ABI. If the host changes how it opens files, quartz can adapt the implementation once. Our aim is for the original program to keep using the interface it was built against, without a rebuild.</p>
-
-  <h2>Why keep it simple?</h2>
-  <p>We follow the KISS principle (Keep It Simple, Stupid). We want one person to understand how quartz fits together and a small team to maintain it. Before adding a new mechanism, we ask what the system can already do.</p>
-  <p>Take a gem you download directly. Now imagine getting the same release from a repository. The repository helps you find the file, but once you have it, quartz can launch it the same way. An app developer can leave a repository and keep distributing the same file.</p>
-
-  <h2>Who keeps an old app working?</h2>
-  <p>An unmaintained AppImage, Flatpak or distribution package can still work today. The question is who can fix a compatibility break tomorrow. If a hundred old apps use the same quartz interface, the framework team can preserve that interface for all of them, even if nobody is left to publish new builds.</p>
-  <p>That commitment has limits. We can keep the file-opening interface working. We can’t fix a bug in the drawing program’s private file decoder without updating the program or its bundled library.</p>
-
-  <h2>How does that compare?</h2>
-  <p><strong>Distribution packages.</strong> A distribution can patch a shared library once for many apps. It also decides which versions to keep available. Gems let publishers keep private versions, at the cost of duplicate files and responsibility for security updates.</p>
-  <p><strong>Flatpak.</strong> A <a href="https://docs.flatpak.org/en/latest/basic-concepts.html">Flatpak app targets a shared runtime</a> and can bundle additional libraries. That gives developers a common base across distributions. When a runtime branch stops receiving fixes, someone still has to move the app forward. With quartz, the shared maintenance work goes into supporting older system interfaces. Each app brings the libraries it needs beyond those interfaces.</p>
-  <p><strong>AppImage.</strong> Both let you keep a file and run it directly. An <a href="https://docs.appimage.org/reference/best-practices.html">AppImage publisher decides what the target systems can supply</a> and bundles the rest. A gem publisher can target a documented quartz interface instead of estimating what different distributions have in common. The tradeoff is that you need the framework installed. Package size depends on the app.</p>
-  <p><strong>Docker.</strong> A <a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/">container image</a> lets you reproduce an application’s environment. A gem calls into the current system through quartz. You don’t need to ship a Linux filesystem or start a container to open your drawing.</p>
-  <h2>Why build a Fedora desktop?</h2>
-  <p>We share <a href="https://docs.projectbluefin.io/introduction/">Bluefin’s goal of updating the base separately from apps</a>. Bluefin uses Flatpak for graphical applications and Homebrew for command-line tools. Our Fedora-based desktop will ship the same framework you can install on another distribution.</p>
-
-  <p>Like <a href="https://docs.fedoraproject.org/en-US/fedora-silverblue/">Fedora Silverblue</a>, we want you to be able to roll back a base update independently of your apps. On our planned desktop, you’ll get the gem manager with the system. You can keep your current distribution if all you want is to run a gem.</p>
-
-  <h2>What makes native quartz declarative?</h2>
-  <p>Suppose you want a terminal-only machine and a desktop. In <a href="https://github.com/quartz-system/quartz/blob/main/compositions/quartz.mica">quartz.mica</a>, both profiles share a service declaration. Each service names what it needs and what it can access. The build turns the selected profile into a boot plan.</p>
-  <p><a href="https://nixos.org/guides/how-nix-works/">NixOS</a> uses Nix to describe a system. <a href="https://guix.gnu.org/manual/en/html_node/Using-the-Configuration-System.html">Guix System</a> uses Guile Scheme, a general-purpose Lisp. Both let you return to an earlier generation. Native quartz shares that idea, though its declarations currently cover a narrower part of the machine.</p>
-  <p>Guix and quartz have something else in common. You can write programs in the language you use to describe your system. In quartz that language is mica, and it also runs the shell. Try these two lines in one session.</p>
-  <pre><code>def n 8
-(* n n)</code></pre>
-  <p>The first line uses the shell’s Bash-like shorthand. The second reads the same variable in Lisp and returns <code>64</code>. Both forms use one evaluator. The shorthand preserves familiar command syntax, with no promise that an existing Bash script will run unchanged.</p>
-
-  <h2>How to read the tables</h2>
-  <p>The first table assumes the platform is installed. The second compares the default desktop experience. The third covers native operating systems. A dash means another layer makes that decision. A diamond marks a quartz design goal.</p>
-  <p>Portability and file delivery are separate questions. You can <a href="https://docs.flatpak.org/en/latest/single-file-bundles.html">distribute a Flatpak as one file</a>, but its dependencies travel separately. A gem can run directly from a file once the framework is present. The framework supplies the system interfaces across distributions. It also implements the same binary interface as native quartz for the small apps we’ve tested.</p>
-  <p>Sharing that interface means an app can call system services without carrying its own Linux base image. It doesn’t guarantee a smaller download. Two gems might each ship a large private copy of the same library.</p>
-
-  <h2>What about the desktop itself?</h2>
-  <p>A desktop needs to know which windows are open. It shouldn’t need to know how a particular display server tracks them. The quartz design lets the desktop ask for a window interface and lets the system choose the provider. That gives desktop developers a specific boundary to port when the underlying system changes.</p>
-  <p>Security follows the same principle. A gem can declare that it needs a document. A separate security subsystem can grant access to the drawing you chose while keeping the rest of your folder private. Copying the gem to another machine shouldn’t copy your permission decisions with it.</p>
-
-  <h2>What works today?</h2>
-  <p>We’ve run the same small x86-64 gems on Linux and native quartz. That demonstrates portability across two systems. Years of backward compatibility will take years to prove.</p>
-  <p>The Linux preview runs trusted local files without a sandbox. Keeping an old binary runnable doesn’t make it safe to open untrusted files.</p>
-  <a class="primary" href="../#try">Try a gem</a>
-  <a href="../architecture/">Read the architecture</a>
-</main>
+<main id="main">
+<article>
+<h1>Why <em>quartz?</em></h1>
+<p>Imagine finding the exact version of a drawing program you used ten years ago. You still have the executable. Can you open your work?</p>
+<p>A package manager can find the latest version. That helps until a feature disappears, a file format changes or the project shuts down. I’d like keeping the old program to be a reasonable choice.</p>
+<h2>What the app brings along</h2>
+<p>When a developer builds a gem, they decide which libraries to include. Two apps can carry different versions of the same library. A library can still be dynamically linked inside a gem. The framework takes responsibility for keeping the system interfaces those binaries call available.</p>
+<p><strong>Gems distribute applications. Toolchains manage libraries. quartz runs applications.</strong></p>
+<table>
+<thead><tr><th>Approach</th><th>What the app expects</th></tr></thead>
+<tbody>
+<tr><td><a href="https://docs.appimage.org/introduction/concepts.html">AppImage</a></td><td>A Linux host with the components the author left outside the bundle.</td></tr>
+<tr><td><a href="https://docs.flatpak.org/en/latest/basic-concepts.html">Flatpak</a></td><td>A particular runtime, plus any libraries the app bundles itself.</td></tr>
+<tr><td><a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/">Docker</a></td><td>A container runtime and a compatible kernel. The image supplies the application’s filesystem.</td></tr>
+<tr><td>quartz</td><td>A compatible CPU and the quartz interfaces the app declares. The launcher supplies access to specific resources.</td></tr>
+</tbody></table>
+<h2>What it costs</h2>
+<p>Bundling can use more storage. Separate copies can also use more memory. If a bundled library needs a security fix, updating the base OS won’t fix that private copy. Someone has to replace it and test the result.</p>
+<p>Scopes help limit what an old app can reach. An offline viewer might only need one document. An old web browser faces a very different risk. Being able to start a binary says little about whether it’s safe to use.</p>
+<h2>What the desktop adds</h2>
+<p>The framework should be enough for people who already run Linux. The planned Fedora system gives us one complete desktop to test from installation through upgrades.</p>
+<table>
+<thead><tr><th>Desktop</th><th>Where applications fit</th></tr></thead>
+<tbody>
+<tr><td><a href="https://docs.projectbluefin.io/">Bluefin</a></td><td>An image-based Linux desktop with Flatpak for graphical apps.</td></tr>
+<tr><td>quartz on Fedora</td><td>Fedora updates the host. Gems can follow a repository or remain independent. KDE Plasma is the intended default.</td></tr>
+</tbody></table>
+<h2>Why build a separate OS?</h2>
+<p>Running an app on a second kernel forces us to say exactly what the framework promises. It also lets us try a different way to assemble a system.</p>
+<table>
+<thead><tr><th>System</th><th>What you describe</th></tr></thead>
+<tbody>
+<tr><td><a href="https://nixos.org/">NixOS</a></td><td>The desired system configuration in Nix.</td></tr>
+<tr><td><a href="https://guix.gnu.org/cookbook/en/guix-cookbook.pdf">GNU Guix</a></td><td>Operating system definitions in Guile Scheme.</td></tr>
+<tr><td>Native quartz</td><td>Which resources each component receives and which interfaces it offers. Today the demo uses small text plans.</td></tr>
+</tbody></table>
+<p>The longer-term plan is to write compositions in mica, our Lisp dialect. A familiar shell shorthand would translate to the same language. Bash compatibility isn’t promised.</p>
+<h2>Keeping it small</h2>
+<p>We want one person to be able to follow an app from its launch plan to the kernel and back. Our working limit is 50,000 nonblank lines of first-party code, including tests and tools. We count the separate hardware project, Depth, independently.</p>
+<p><a href="../guide.html">Follow a document through quartz →</a></p>
+</article></main>
+<footer><a class="brand" href="../index.html"><img width="26" height="32" src="../mark.svg" alt="">quartz</a>
+<a href="../index.html#help">Contribute</a><a href="mailto:security@quartz-os.org">Security</a><a href="mailto:hello@quartz-os.org">Contact</a></footer>
 </body>
 </html>
