@@ -168,10 +168,10 @@ Try to save against 7    bread, coffee   bread, milk
 <h3>Can a self-contained game use dynamic linking?</h3>
 <p><strong>Self-contained describes what travels with an application. Static or dynamic linking describes how its parts fit together.</strong></p>
 <p>Imagine a game that comes with its own physics library. If the game loads that library dynamically, you could copy the game and replace the library with a compatible mod in the copy. The original game and every other game would keep their own physics. With static linking, changing the physics code usually means rebuilding the game.</p>
-<p>The goal is to let developers choose either approach. The gem brings its private libraries. The host provides the quartz interfaces it declares. The preview loader handles one executable image today. Loading private shared libraries is still planned.</p>
+<p>The goal is to let developers choose either approach. The gem brings its private libraries. The host provides the quartz interfaces it declares. The preview runs a test application with a replaceable private library on Linux and native quartz.</p>
 <p>A mod runs with the game's access. Keep the signed original so you can verify it and go back to it. The publisher's signature won't cover your edits.</p>
 <h3>Running, installing and updating</h3>
-<p>In the Linux preview you can run a trusted gem from a file. Installing it gives you a convenient name for a selected release. A repository helps you find a release, but it doesn't have to be present each time you run the program.</p>
+<p>In the Linux preview you can run a trusted gem from a file. If you attach it to a repository, the subscription stays beside the gem on your machine. Copy the gem and the subscription stays behind. A repository helps you find a release, but it doesn't have to be present each time you run the program.</p>
 <p>Imagine two apps that need different versions of the same library. Each can carry its own copy. You spend some extra disk space and gain the freedom to update one app without changing the other. The publisher is responsible for fixing vulnerable bundled copies. Being able to run an old binary doesn't make it safe.</p>
 <p>Changing the selected release changes the code you launch next. It doesn't restore yesterday's shopping list. Back up your files separately, especially before an app changes how it stores them.</p>
 <h3>What stays the same across machines?</h3>
