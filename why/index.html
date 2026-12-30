@@ -26,10 +26,10 @@
 <main id="main">
 <article>
 <h1>Why <em>quartz?</em></h1>
-<p>Imagine finding the exact version of a drawing program you used ten years ago. You still have the executable. Can you open your work?</p>
-<p>A package manager can find the latest version. That helps until a feature disappears, a file format changes or the project shuts down. I’d like keeping the old program to be a reasonable choice.</p>
-<h2>What the app brings along</h2>
-<p>When a developer builds a gem, they decide which libraries to include. Two apps can carry different versions of the same library. A library can still be dynamically linked inside a gem. The framework takes responsibility for keeping the system interfaces those binaries call available.</p>
+<p>A Linux application can stop working after an upgrade when the distribution replaces a library the program expects. Who should maintain compatibility with the older binary?</p>
+<h2>The application and the framework</h2>
+<p>With quartz, developers choose which libraries to package with each app. Two gems can use different versions of a library, and each can link to its copy dynamically.</p>
+<p>The framework is responsible for preserving the system interfaces those programs call. The prototype demonstrates portability between two hosts. Compatibility across years of upgrades remains a design goal.</p>
 <p><strong>Gems distribute applications. Toolchains manage libraries. quartz runs applications.</strong></p>
 <table>
 <thead><tr><th>Approach</th><th>What the app expects</th></tr></thead>
@@ -39,19 +39,19 @@
 <tr><td><a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/">Docker</a></td><td>A container runtime and a compatible kernel. The image supplies the application’s filesystem.</td></tr>
 <tr><td>quartz</td><td>A compatible CPU and the quartz interfaces the app declares. The launcher supplies access to specific resources.</td></tr>
 </tbody></table>
-<h2>What it costs</h2>
-<p>Bundling can use more storage. Separate copies can also use more memory. If a bundled library needs a security fix, updating the base OS won’t fix that private copy. Someone has to replace it and test the result.</p>
-<p>Scopes help limit what an old app can reach. An offline viewer might only need one document. An old web browser faces a very different risk. Being able to start a binary says little about whether it’s safe to use.</p>
-<h2>What the desktop adds</h2>
-<p>The framework should be enough for people who already run Linux. The planned Fedora system gives us one complete desktop to test from installation through upgrades.</p>
+<h2>Storage and security</h2>
+<p>Private libraries can increase disk and memory use. Updating a system library leaves the copies inside gems unchanged. Each affected gem needs a tested fix.</p>
+<p>Resource permissions address a different problem. A document viewer can receive read access to a single file. That limits its access to other data, but a flaw in its file parser still needs a patch.</p>
+<h2>The Fedora desktop</h2>
+<p>The standalone framework targets existing Linux installations. The Fedora edition brings the framework and gem manager into a single system that can be tested through installation and upgrades.</p>
 <table>
 <thead><tr><th>Desktop</th><th>Where applications fit</th></tr></thead>
 <tbody>
 <tr><td><a href="https://docs.projectbluefin.io/">Bluefin</a></td><td>An image-based Linux desktop with Flatpak for graphical apps.</td></tr>
 <tr><td>quartz on Fedora</td><td>Fedora updates the host. Gems can follow a repository or remain independent. KDE Plasma is the intended default.</td></tr>
 </tbody></table>
-<h2>Why build a separate OS?</h2>
-<p>Running an app on a second kernel forces us to say exactly what the framework promises. It also lets us try a different way to assemble a system.</p>
+<h2>Native quartz and declarative systems</h2>
+<p>Running the same binary on a separate kernel helps identify dependencies on Linux that the application interface leaves unspecified. Native quartz also uses declarations to connect system components.</p>
 <table>
 <thead><tr><th>System</th><th>What you describe</th></tr></thead>
 <tbody>
@@ -59,9 +59,9 @@
 <tr><td><a href="https://guix.gnu.org/cookbook/en/guix-cookbook.pdf">GNU Guix</a></td><td>Operating system definitions in Guile Scheme.</td></tr>
 <tr><td>Native quartz</td><td>Which resources each component receives and which interfaces it offers. Today the demo uses small text plans.</td></tr>
 </tbody></table>
-<p>The longer-term plan is to write compositions in mica, our Lisp dialect. A familiar shell shorthand would translate to the same language. Bash compatibility isn’t promised.</p>
-<h2>Keeping it small</h2>
-<p>We want one person to be able to follow an app from its launch plan to the kernel and back. Our working limit is 50,000 nonblank lines of first-party code, including tests and tools. We count the separate hardware project, Depth, independently.</p>
+<p>The planned configuration language is mica, a Lisp dialect. Its shell shorthand would translate commands into mica expressions. Bash compatibility is outside the current scope.</p>
+<h2>Design constraints</h2>
+<p>The project limits first-party code to 50,000 nonblank lines, including tests and tools. The aim is for one developer to be able to trace an application launch from its declaration to the kernel. The independent hardware project, Depth, has a separate budget.</p>
 <p><a href="../guide.html">Follow a document through quartz →</a></p>
 </article></main>
 <footer><a class="brand" href="../index.html"><img width="26" height="32" src="../mark.svg" alt="">quartz</a>

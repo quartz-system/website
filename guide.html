@@ -27,18 +27,24 @@
 <article>
 <h1>The quartz <em>field guide</em></h1>
 <p>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</p>
-<p>Suppose you write a program that displays a text file. What does it actually need? A document to read and somewhere to print the answer. It can do the whole job without knowing your username, the name of your home directory or even whether the document lives on a disk.</p>
-<h2>One document and a console</h2>
-<p>Our sample viewer asks for an optional input and a place to print text. Open its imports file and you’ll see these two lines.</p>
+<h2 id="native">Boot the native demo</h2>
+<p>The public demo boots the native quartz kernel in QEMU. It runs on an x86-64 Linux host without installing the Linux framework.</p>
+<p>Use x86-64 Linux with stable Rust, QEMU for x86-64, GNU objcopy, timeout, OpenSSH with signing support and Bubblewrap with user and network namespaces enabled. Put the <a href="https://github.com/parallel-minds0/depth">Depth</a> and <a href="https://github.com/quartz-system/quartz">quartz</a> checkouts side by side. Run these commands from the quartz checkout.</p>
+<pre><code>rustup target add x86_64-unknown-none
+cargo run --offline -- demo</code></pre>
+<p>In the current development tree, one gem joins two documents and a second gem reads the result. Look for <code>Hello from two quartz gems.</code> The Linux comparison requires the separate framework checkout.</p>
+<p>For implementation details, see the <a href="https://github.com/quartz-system/quartz/blob/main/docs/reference/launch.md">launch reference</a>. The public checkout may lag the development tree.</p>
+<h2 id="scope">How an application gets access</h2>
+<p>The sample document viewer declares two resources in its imports file. It can start without a document, but it always needs a terminal for output.</p>
 <pre><code>input document 1 read optional
 display terminal 1 write required</code></pre>
-<p>The first word is a name the app chose. The number is the interface revision. At launch, a small plan matches those names to actual resources.</p>
+<p>Each line gives a local name, the interface and its revision, the requested operation and whether the resource is required. A launch plan binds each name to a resource.</p>
 <pre><code>display console
 input 1</code></pre>
-<p>Here, <code>1</code> means the first document supplied by the launcher. The viewer receives a handle that lets it read that document. It can’t use that handle to save changes or open the file next door. Leave out the input line and it will print “no document”.</p>
-<p>That set of bindings is the app’s <em>scope</em>. The act of putting them together is <em>composition</em>. We use the same idea to connect parts of the OS.</p>
-<h2 id="gems">What goes in a gem?</h2>
-<p>A gem is an application folder. Our signed sample includes the executable, its imports, a sample document, source, documentation and a manifest that lists each file’s digest.</p>
+<p>Here, <code>1</code> means the first document supplied by the launcher. The viewer receives a handle that lets it read that document. That handle grants no access to other files or permission to save changes. Leave out the input line and it will print “no document”.</p>
+<p>That set of bindings is the app’s <em>scope</em>. The act of putting them together is <em>composition</em>. The same mechanism connects operating system components.</p>
+<h2 id="gems">Gem installation and verification</h2>
+<p>A gem is an application folder. The signed sample includes the executable, its imports, a sample document, source, documentation and a manifest that lists each file’s digest.</p>
 <pre><code>Book.gem/
     main
     assets/
@@ -47,20 +53,13 @@ input 1</code></pre>
     LICENSE
     manifest
     manifest.sig</code></pre>
-<p>Start with a standalone copy. You can inspect its files, move the folder or keep it offline. Local edits change what the original signature can vouch for. A verified launch checks the signed contents before running them.</p>
-<p>Or attach a repository to track updates. The client checks that the repository recognizes the exact release you have. You can pin a release, roll back or detach again without losing the app.</p>
+<p>A standalone gem can be inspected, moved or stored offline. A verified launch checks the contents against the signed manifest. Editing a listed file invalidates that check.</p>
+<p>To track updates, attach a repository. The client checks that the repository recognizes the exact release you have. You can pin a release, roll back or detach again without losing the app.</p>
 <p><em>An application belongs to its owner. A repository is an optional source of updates.</em></p>
-<p>The Linux runner is currently a private prototype. There is no public framework installer. The current tests use trusted sample apps. Please don’t run untrusted gems.</p>
+<p>The Linux runner is currently a private prototype. There is no public framework installer. The current tests use trusted sample apps. Use only trusted test gems.</p>
 <h2 id="desktop">The Fedora desktop</h2>
-<p>The planned distribution will include the framework and command-line gem manager. KDE Plasma is the default we’ve picked. We want the installer to let you choose another desktop without changing how your apps are packaged.</p>
-<p>Fedora will manage the host and its updates. If you already have a distribution you like, the standalone framework is meant to leave your desktop alone.</p>
-<h2 id="native">Boot the native demo</h2>
-<p>Native quartz boots its own kernel in QEMU. It gives us a second place to test the same executable. If an app accidentally relies on a detail of the Linux host, this is where we’re likely to find out.</p>
-<p>Use x86-64 Linux with stable Rust, QEMU for x86-64, GNU objcopy, timeout, OpenSSH with signing support and Bubblewrap with user and network namespaces enabled. Put the <a href="https://github.com/parallel-minds0/depth">Depth</a> and <a href="https://github.com/quartz-system/quartz">quartz</a> checkouts side by side. Run these commands from the quartz checkout.</p>
-<pre><code>rustup target add x86_64-unknown-none
-cargo run --offline -- demo</code></pre>
-<p>In the current development tree, one gem joins two documents and a second gem reads the result. Look for <code>Hello from two quartz gems.</code> The Linux comparison requires the separate framework checkout.</p>
-<p>For implementation details, see the <a href="https://github.com/quartz-system/quartz/blob/main/docs/reference/launch.md">launch reference</a>. The public checkout may lag the development tree.</p>
+<p>The planned distribution will include the framework and command-line gem manager. The installer design offers KDE Plasma by default and allows a different desktop selection.</p>
+<p>Fedora will manage the host and its updates. On existing distributions, the standalone framework is designed to preserve the current desktop.</p>
 </article></main>
 <footer><a class="brand" href="index.html"><img width="26" height="32" src="mark.svg" alt="">quartz</a>
 <a href="index.html#help">Contribute</a><a href="mailto:security@quartz-os.org">Security</a><a href="mailto:hello@quartz-os.org">Contact</a></footer>

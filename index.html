@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>A longer life for Linux software · quartz</title>
-  <meta name="description" content="quartz is an experiment in keeping Linux applications running across system updates. Follow the work on the framework, Fedora desktop and native OS.">
+  <meta name="description" content="quartz is an experimental compatibility framework for Linux. Its goal is to run the same application binary across distributions and system upgrades.">
   <meta property="og:title" content="A longer life for Linux software · quartz">
-  <meta property="og:description" content="quartz is an experiment in keeping Linux applications running across system updates. Follow the work on the framework, Fedora desktop and native OS.">
+  <meta property="og:description" content="quartz is an experimental compatibility framework for Linux. Its goal is to run the same application binary across distributions and system upgrades.">
   <meta property="og:type" content="website">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css">
@@ -27,42 +27,51 @@
 <div class="hero">
   <section>
     <h1>A longer life for<br><em>Linux software.</em></h1>
-    <p>I want to be able to put an app on a drive, come back to it years later and run it on a different Linux distribution.</p>
-    <p>That’s why I started quartz. The idea is to give apps one interface they can rely on, even as the Linux system underneath them changes.</p>
-    <div class="buttons"><a class="primary" href="guide.html">How quartz works <span>→</span></a><a href="#project">Project status ↓</a></div>
+    <p>quartz is an experimental compatibility framework for Linux. Its goal is to keep the same application binary running across distributions and system upgrades.</p>
+    <p>The current prototype runs the same x86-64 programs on Linux and on native quartz, a separate operating system with its own kernel.</p>
+    <div class="buttons"><a class="primary" href="#framework">How it works <span>↓</span></a><a href="guide.html#native">Run the native demo →</a></div>
   </section>
   <figure><img class="art" src="crystal.svg" width="600" height="500" alt="Blue ink illustration of intergrown quartz crystals"><figcaption>Fig. 1 &nbsp; <i>Rock crystal</i> &nbsp; · &nbsp; SiO₂</figcaption></figure>
 </div>
+<section class="story" id="framework">
+  <h2>What stays with<br>the application?</h2>
+  <div>
+    <p>A quartz application ships in a folder called a <a href="guide.html#gems">gem</a>. The gem contains the program and its libraries. The framework provides the system interfaces the program uses to open a document or display output.</p>
+    <p>When a distribution changes, quartz can adapt those interfaces in one place. The aim is to spare each application author a separate rebuild for every supported distribution.</p>
+    <a href="why/">Compare quartz with AppImage and Flatpak →</a>
+  </div>
+</section>
 <section id="project">
-  <h2>The project</h2>
+  <h2>Development status</h2>
   <div class="ways">
     <a href="guide.html#desktop">
       <div><img src="desktop.svg" alt=""><h3>quartz on Fedora</h3></div>
-      <p>The desktop we plan to ship, with KDE Plasma by default and the quartz framework installed. There’s no installer yet.</p>
+      <p>The planned Fedora desktop includes the framework and gem manager, with KDE Plasma as the default. No image is available yet.</p>
       <strong>The desktop plan →</strong>
     </a>
     <a href="guide.html#gems">
-      <div><img src="gem.svg" alt=""><h3>Gems on Linux</h3></div>
-      <p>Keep your distribution. The framework runs quartz apps, called gems. The current Linux runner is a private prototype.</p>
+      <div><img src="gem.svg" alt=""><h3>Linux framework</h3></div>
+      <p>The Linux prototype runs test gems on an existing distribution. The runner is private, and there is no public installer yet.</p>
       <strong>Inside a gem →</strong>
     </a>
     <a href="guide.html#native">
       <div><img src="chip.svg" alt=""><h3>Native quartz</h3></div>
-      <p>A small OS with its own Rust microkernel. This is where we test the same apps without Linux. You can boot it in QEMU.</p>
+      <p>The public developer preview boots in QEMU. Its demo shows how two applications exchange data with limited access to documents.</p>
       <strong>Run the demo →</strong>
     </a>
   </div>
 </section>
 <section class="story">
-  <h2>Why bother?</h2>
-  <div><p>One missing library can keep an old program from opening. Even if the source is available, you may need an old compiler and a spare afternoon to get it running again.</p>
-  <p>A gem carries the libraries its author chose. The job of keeping the system interface compatible belongs to quartz. We’ve run identical x86-64 binaries on Linux and our own kernel. Keeping those binaries running for years is the part we still have to prove.</p>
-  <a href="why/">How this compares with AppImage and Flatpak →</a></div>
+  <h2>Application updates</h2>
+  <div><p>A standalone gem works independently of a repository. Attach a repository to receive updates, pin a version to keep it in place, or detach it and continue using the installed copy.</p>
+  <p>Keeping an older release also means keeping its bundled libraries. Security fixes to those copies require an application update.</p>
+  <a href="guide.html#gems">Read about installation and verification →</a></div>
 </section>
 <section id="help" class="story">
-  <h2>Help build quartz</h2>
-  <div><p>Have an old Linux program you can no longer run? Tell us what broke at <a href="mailto:hello@quartz-os.org">hello@quartz-os.org</a>. A specific failure makes a good compatibility test.</p>
-  <p>Developers can <a href="https://github.com/quartz-system/quartz/issues">report a bug</a> or try the <a href="guide.html#native">native demo</a>. For sponsorship, write to <a href="mailto:sponsor@quartz-os.org">sponsor@quartz-os.org</a>. Online donations aren’t open yet.</p></div>
+  <h2>Contribute</h2>
+  <div><p>Run the <a href="guide.html#native">native demo</a> and <a href="https://github.com/quartz-system/quartz/issues">report a reproducible issue</a>. Include your host distribution, the command you ran and its output.</p>
+  <p>Send general questions to <a href="mailto:hello@quartz-os.org">hello@quartz-os.org</a> and private security reports to <a href="mailto:security@quartz-os.org">security@quartz-os.org</a>.</p>
+  <p>For sponsorship inquiries, contact <a href="mailto:sponsor@quartz-os.org">sponsor@quartz-os.org</a>. Online donations are not yet available.</p></div>
 </section></main>
 <footer><a class="brand" href="index.html"><img width="26" height="32" src="mark.svg" alt="">quartz</a>
 <a href="index.html#help">Contribute</a><a href="mailto:security@quartz-os.org">Security</a><a href="mailto:hello@quartz-os.org">Contact</a></footer>
