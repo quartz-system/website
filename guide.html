@@ -54,7 +54,8 @@ main</code></pre>
 <p>Imagine a game with a custom map. Unpack a copy, put the map where the game looks for it, then repack the directory into a new gem. You can edit those files with ordinary tools. The current Linux preview uses the command line for packing and inspection. Browsing directly in GNOME Files or Dolphin is a goal.</p>
 <p><a href="book/#gems">Read about game mods and private libraries in the Book →</a></p>
 <h3>Updates and signatures</h3>
-<p>The earlier repository prototype manages unpacked releases. It checks a signed inventory, supports rollback and lets you detach from updates. The single-file preview is still catching up. Repacking an app does not give the edited copy the publisher’s endorsement.</p>
+<p>The development preview can install a single-file gem, update it and roll back one release. The rollback copy stays on the machine. A verified launch checks the publisher and the files listed in the signed release. Adding a map changes what you have, so the modified copy no longer passes that check.</p>
+<p>Repository attachment and automatic selection of updates still use the earlier directory layout.</p>
 <p><em>An application belongs to its owner. A repository is an optional source of updates.</em></p>
 <p>The Linux runner is currently a private prototype. There is no public framework installer. The current tests use trusted sample apps. Use only trusted test gems.</p>
 <h2 id="desktop">The Fedora desktop</h2>
