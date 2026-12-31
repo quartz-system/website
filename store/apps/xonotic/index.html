@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xonotic · quartz store</title>
+<meta name="description" content="Download Xonotic 0.8.6 as a single quartz gem or install it from the repository on Linux x86-64.">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="../../../style.css"><link rel="stylesheet" href="../../store.css">
+</head>
+<body>
+<header><a class="brand" href="../../"><img src="../../../mark.svg" width="30" alt="">quartz <i>store</i></a>
+<nav aria-label="Main"><a href="../../">Browse gems</a><a href="/linux-preview-1/">Get the framework</a></nav></header>
+<main>
+<div class="identity"><img src="icon.png" width="112" height="112" alt=""><div><h1>Xonotic</h1><a href="https://xonotic.org/">Team Xonotic ↗</a> · Unofficial quartz port</div></div>
+<div class="facts"><span>Games · Arena shooter</span><span>0.8.6</span><span>Linux x86-64</span><span>2.06 GB</span><span>GPL 3.0 or later</span></div>
+<div class="product">
+<section>
+<div class="maps"><figure><img src="stormkeep.jpg" alt="The suspended walkways above lava in Stormkeep"><figcaption>Stormkeep</figcaption></figure><figure><img src="fuse.jpg" alt="The Fuse arena"><figcaption>Fuse</figcaption></figure></div>
+<h2>About the game</h2>
+<p>Xonotic is a free first-person shooter built on DarkPlaces. Learn the maps against bots, then take your movement and aim online.</p>
+<h3>Playing on quartz</h3>
+<p>Append <code>--match</code> to either run command for a practice match. Use <code>--online</code> to contact public servers as a guest. Queried servers can see your IP address. Signed player identities are unavailable.</p>
+<p>Press Alt+Enter for fullscreen. Quit through the menu to save your settings. This preview uses the host OpenGL driver and was tested on Fedora with AMD graphics.</p>
+<details><summary>Files and permissions</summary><p>Profiles live under <code>~/.local/share/quartz/xonotic</code> by default. The game uses graphics, input, sound and its own writable profile. Additional map downloads require an approved catalog. Run trusted gems only.</p></details>
+</section>
+<section class="install">
+<h2>Get Xonotic</h2>
+<p>First <a href="/linux-preview-1/">install the framework</a>. If RubyGems is present, use <code>quartz-gem</code> below.</p>
+<p id="pending">Check the <a href="/linux-preview-1/">release page</a> for download availability.</p>
+<div id="options" hidden>
+<a class="get" href="/linux-preview-1/Xonotic.gem" download>Download Xonotic.gem ↓</a>
+<pre><code>gem run ./Xonotic.gem</code></pre>
+<div class="either">or</div>
+<h3>Install from the repository</h3>
+<pre><code>gem install xonotic
+gem run xonotic</code></pre>
+<p>Repository installs check both files against pinned hashes. For a direct download, compare the game with the checksums below.</p>
+</div>
+<details><summary>Offline launcher</summary><p>Extract the <a href="/linux-preview-1/xonotic-launcher.tar">launcher</a> beside the gem and run <code>./run-linux.sh</code>.</p></details>
+</section>
+</div></main>
+<footer><a href="/linux-preview-1/preview-source.tar.gz">Source and licenses</a><a href="/linux-preview-1/SHA256SUMS">Checksums</a><a href="mailto:hello@quartz-os.org">Report an issue</a></footer>
+<script>
+fetch('/linux-preview-1/Xonotic.gem', {method: 'HEAD', cache: 'no-store'}).then(response => {
+  if (response.ok && response.headers.get('content-length') === '2055886207') {
+    document.querySelector('#options').hidden = false
+    document.querySelector('#pending').hidden = true
+  } else if (response.status === 404) {
+    document.querySelector('#pending').textContent = 'The game is uploading. Downloads open after verification.'
+  }
+}).catch(() => {})
+</script>
+</body></html>

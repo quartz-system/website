@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>quartz store · Gems for Linux</title>
+<meta name="description" content="Browse Linux games and applications packaged as portable quartz gems. Download a file or install it by name.">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="store.css">
+</head>
+<body>
+<header><a class="brand" href="./"><img src="../mark.svg" width="30" alt="">quartz <i>store</i></a>
+<nav aria-label="Main"><a href="https://quartz-os.org/">About quartz</a><a href="/linux-preview-1/">Get the framework</a></nav></header>
+<main>
+<div class="browse"><h1>Explore gems</h1><input id="search" type="search" aria-label="Search gems" placeholder="Search games and apps" autocomplete="off"></div>
+<a class="feature" href="apps/xonotic/" data-tags="xonotic game games fps arena shooter linux multiplayer single player bots darkplaces action">
+<div><small>Featured game</small><h2>Xonotic</h2>
+<p>Race across the lava pits of Stormkeep. Practise against bots or join a public match in this fast-paced arena shooter.</p>
+<strong>View game →</strong></div>
+</a>
+<p hidden id="empty" role="status">No gems found. <button type="button">Clear search</button></p>
+<section class="intro"><div><h2>New to quartz?</h2><p>Install the framework once on x86-64 Linux. Choose a standalone file or use the command line to install by name.</p></div>
+<a class="get" href="/linux-preview-1/quartz-install">Download quartz-install ↓</a></section>
+</main>
+<footer><a href="/linux-preview-1/">Installation guide</a><a href="/linux-preview-1/SHA256SUMS">Checksums</a><a href="mailto:hello@quartz-os.org">Contact</a></footer>
+<script>
+const search = document.querySelector('#search')
+const empty = document.querySelector('#empty')
+function filter() {
+  const words = search.value.toLowerCase().trim().split(/\s+/)
+  let count = 0
+  for (const gem of document.querySelectorAll('[data-tags]')) {
+    gem.hidden = !words.every(word => gem.dataset.tags.includes(word))
+    if (!gem.hidden) count++
+  }
+  empty.hidden = count > 0
+}
+search.addEventListener('input', filter)
+empty.querySelector('button').onclick = () => { search.value = ''; filter(); search.focus() }
+filter()
+</script>
+</body></html>
