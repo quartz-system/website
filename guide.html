@@ -27,6 +27,21 @@
 <article>
 <h1>The quartz <em>field guide</em></h1>
 <p>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</p>
+<h2 id="linux">The Linux preview</h2>
+<p><a href="index.html#download">Install the framework</a> on x86-64 Linux. We tested Fedora with AMD graphics. The preview needs a recent glibc, Bash, curl, sha256sum, tar, flock and Python 3. For Xonotic, use X11 or XWayland, EGL, OpenGL 3.2 or later and PulseAudio or PipeWire with PulseAudio support.</p>
+<p>The installer writes to <code>~/.local/lib/quartz</code> and links the CLI in <code>~/.local/bin</code>. Add that directory to your shell’s PATH for future sessions. If the installer detects RubyGems or another <code>gem</code> command, it gives you <code>quartz-gem</code>. It refuses to overwrite an existing framework.</p>
+<h3 id="xonotic">Xonotic 0.8.6</h3>
+<p><a href="index.html#xonotic">Choose a standalone download or repository install.</a> For a direct download, keep the name <code>Xonotic.gem</code> and check its SHA-256 against the <a href="https://store.quartz-os.org/linux-preview-1/SHA256SUMS">release checksums</a>. The CLI checks repository downloads against hashes built into the installer. This release has no automatic updates.</p>
+<p>Use these commands after a repository install. For a standalone copy, replace <code>xonotic</code> with <code>./Xonotic.gem</code> in the directory containing your file.</p>
+<pre><code>gem run xonotic --match
+gem run xonotic --online</code></pre>
+<p>The first starts Stormkeep with two bots and a temporary profile. The second contacts public servers and shares your IP address with them. Choose a guest server running a bundled map. Signed player identities are unavailable. Automatic map downloads require a separate list of approved URLs and hashes.</p>
+<p>Press Alt+Enter to toggle fullscreen. Resize the window to change the rendering resolution. Quit from the game menu to save settings. The menu and online sessions use separate profiles under <code>~/.local/share/quartz/xonotic</code> or your configured XDG data directory.</p>
+<h3>Take a copy offline</h3>
+<p>The CLI caches the launcher. To start on an offline machine with the framework installed, take the gem and <a href="https://store.quartz-os.org/linux-preview-1/xonotic-launcher.tar">launcher archive</a> together. Extract in a fresh directory containing the game.</p>
+<pre><code>tar xf xonotic-launcher.tar
+./run-linux.sh</code></pre>
+<p>This game port targets Linux. Smaller test gems have also run unchanged on native quartz.</p>
 <h2 id="native">Boot the native demo</h2>
 <p>The public demo boots the native quartz kernel in QEMU. It runs on an x86-64 Linux host without installing the Linux framework.</p>
 <p>Use x86-64 Linux with stable Rust, QEMU for x86-64, GNU objcopy, timeout, OpenSSH with signing support and Bubblewrap with user and network namespaces enabled. Put the <a href="https://github.com/parallel-minds0/depth">Depth</a> and <a href="https://github.com/quartz-system/quartz">quartz</a> checkouts side by side. Run these commands from the quartz checkout.</p>
@@ -57,7 +72,7 @@ main</code></pre>
 <p>The development preview can install a single-file gem, update it and roll back one release. The rollback copy stays on the machine. A verified launch checks the publisher and the files listed in the signed release. Adding a map changes what you have, so the modified copy no longer passes that check.</p>
 <p>Attach a signed gem to a repository and quartz checks that the channel recognizes your copy. Sync when you want the next compatible release, or pin this one. The subscription stays on your machine. You can detach offline. If you repack a gem with a custom map, sync leaves the edited file alone.</p>
 <p><em>An application belongs to its owner. A repository is an optional source of updates.</em></p>
-<p>The Linux runner is currently a private prototype. There is no public framework installer. The current tests use trusted sample apps. Use only trusted test gems.</p>
+<p>These signed repository operations are separate from the fixed Xonotic preview. Run only gems you trust.</p>
 <h2 id="desktop">The Fedora desktop</h2>
 <p>The planned distribution will include the framework and command-line gem manager. The installer design offers KDE Plasma by default and allows a different desktop selection.</p>
 <p>Fedora will manage the host and its updates. On existing distributions, the standalone framework is designed to preserve the current desktop.</p>

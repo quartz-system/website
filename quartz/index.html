@@ -129,9 +129,9 @@ article > a { font-size: .88rem }
 <p>Write the entire core in stable Rust. A C ABI describes how programs call quartz. Rust can implement that ABI directly. Keep C adapters such as POSIX on the application side. Keep C++ out of first-party code.</p>
 <p>Keep quartz self-contained, with no external crates. Use the standard library where available and reuse the code we already maintain. Adopt a new language feature only when it solves a concrete problem more clearly than the familiar approach. A fashion change alone is a poor reason to rewrite working code.</p>
 <h3>Where quartz runs</h3>
-<p>Our main project is a Fedora desktop with the quartz framework built in. If you already use Linux, you can install the framework on its own. It lets Linux run quartz applications, which we package as gems.</p>
+<p>The Linux framework runs quartz applications, packaged as gems, on an existing distribution. A separate Fedora desktop with KDE Plasma is planned.</p>
 <p>We also build a native OS with our own kernel. It lets us test the same ideas all the way down to the hardware. The goal is to run the same gem on either system without recompiling it for the same processor and ABI.</p>
-<p>Today the Linux preview runs trusted terminal gems without a sandbox. The Fedora desktop has no installer yet. The native prototype boots in QEMU. The rest of this guide describes the design we are working toward.</p>
+<p>The Linux preview runs terminal applications and a graphical port of Xonotic. Use trusted gems only. The Fedora desktop has no installer yet. The native prototype boots in QEMU. The rest of this guide describes the design we are working toward.</p>
 <h3>What goes into a system</h3>
 <p>A composition is a description of the parts to include and how they connect. A subsystem is a part you can select as a unit. It can itself be a composition. A service is a running process. Some subsystems are just libraries and need no process of their own.</p>
 <p>Consider the shell. It needs a terminal. On a machine without a desktop, a console service supplies one. On a desktop, a graphical app does.</p>
