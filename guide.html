@@ -31,7 +31,7 @@
 <p><a href="index.html#download">Install the framework</a> on x86-64 Linux. We tested Fedora with AMD graphics. The preview needs a recent glibc, Bash, curl, sha256sum, tar, flock and Python 3. For Xonotic, use X11 or XWayland, EGL, OpenGL 3.2 or later and PulseAudio or PipeWire with PulseAudio support.</p>
 <p>The installer writes to <code>~/.local/lib/quartz</code> and links the CLI in <code>~/.local/bin</code>. Add that directory to your shell’s PATH for future sessions. If the installer detects RubyGems or another <code>gem</code> command, it gives you <code>quartz-gem</code>. It refuses to overwrite an existing framework.</p>
 <h3 id="xonotic">Xonotic 0.8.6</h3>
-<p><a href="index.html#xonotic">Choose a standalone download or repository install.</a> For a direct download, keep the name <code>Xonotic.gem</code> and check its SHA-256 against the <a href="https://store.quartz-os.org/linux-preview-1/SHA256SUMS">release checksums</a>. The CLI checks repository downloads against hashes built into the installer. This release has no automatic updates.</p>
+<p><a href="index.html#xonotic">Check availability before downloading the game.</a> For a direct download, keep the name <code>Xonotic.gem</code> and check its SHA-256 against the <a href="https://store.quartz-os.org/linux-preview-1/SHA256SUMS">release checksums</a>. The CLI checks repository downloads against hashes built into the installer. This release has no automatic updates.</p>
 <p>Use these commands after a repository install. For a standalone copy, replace <code>xonotic</code> with <code>./Xonotic.gem</code> in the directory containing your file.</p>
 <pre><code>gem run xonotic --match
 gem run xonotic --online</code></pre>
