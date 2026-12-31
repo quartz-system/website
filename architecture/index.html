@@ -6,45 +6,40 @@
   <title>How quartz works · Architecture</title>
   <meta name="description" content="A short guide to the quartz desktop, Linux framework and native OS, from starting the machine to saving a file.">
   <link rel="icon" href="../mark.svg">
-  <link rel="stylesheet" href="../fonts.css">
-  <link rel="stylesheet" href="../home.css">
-  <style>
-    main { max-width: 39rem; margin: 3rem auto; line-height: 1.65 }
-    h1 { font-size: clamp(2.4rem, 7vw, 3.6rem) }
-    h2 { margin: 2.3rem 0 .8rem; font-size: 1.65rem; scroll-margin-top: 1rem }
-    p { color: #38383e }
-    h1 + p { font-size: 1.16rem }
-    nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .92rem }
-    nav, pre { padding: 1rem; background: white; border: 1px solid var(--line);
-      border-radius: .8rem; box-shadow: 0 2px 4px #22223b0a }
-    pre { font-size: clamp(.72rem, 2.3vw, .9rem) }
-    @media print { header, nav, footer { display: none } h2 { break-after: avoid } }
-  </style>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../mast.css">
+<link rel="stylesheet" href="../publication.css">
+<link rel="stylesheet" href="../docs/reading.css">
 </head>
 <body id="top">
-<header>
-  <a class="brand" href="../"><img src="../mark.svg" width="25" height="29" alt="">quartz</a>
-  <a href="../guide.html#native">Downloads</a>
-  <a href="../book/">Book</a>
-  <a href="../contribute/">Contribute</a>
-  <a href="https://github.com/quartz-system">GitHub</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="wordmark" href="https://quartz-os.org/"><img src="../mark.svg" width="30" height="37" alt="">quartz</a>
+  <nav aria-label="Main">
+    <details><summary aria-controls="destinations">Menu</summary></details>
+    <div id="destinations">
+      <a href="https://quartz-os.org/">Overview</a>
+      <a href="https://store.quartz-os.org/">Applications</a>
+      <a href="https://docs.quartz-os.org/" aria-current="page">Documentation</a>
+      <a href="https://quartz-os.org/journal.html">Journal</a>
+      <a href="https://quartz-os.org/project.html">Project</a>
+      <a href="https://quartz-os.org/download.html">Download</a>
+    </div>
+  </nav>
 </header>
-<main>
-  <small>Architecture draft 0.1</small>
-  <h1>How quartz works</h1>
-<p>Earlier project notes. See the <a href="/guide.html">field guide</a> for the current preview.</p>
+<main id="main">
+<div class="qnav"><a href="../docs/index.html">qdoc</a> / Earlier manuals</div>
+<div class="reader">
+<nav id="contents" aria-label="Contents"><strong>Contents</strong><details><summary aria-controls="chapters-list">Contents</summary></details><ol id="chapters-list"><li><a href="#platforms">Platforms</a></li><li><a href="#composition">Composition</a></li><li><a href="#boot">Boot</a></li><li><a href="#document">Documents</a></li><li><a href="#updates">Updates</a></li></ol></nav>
+<div class="chapters">
+<h1>How quartz works</h1>
+<p class="note">Archived edition. See the <a href="../guide.html">field guide</a> for the current preview.</p>
   <p>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</p>
   <p>quartz is a way to build an operating system from small parts. The idea is
 simple. Choose what runs on the machine. Then choose what each program
 can use. A desktop can have internet access while a text editor can only
 open the file you give it.</p>
-  <nav aria-label="In this guide">
-    <a href="#platforms">Platforms</a>
-    <a href="#composition">Composition</a>
-    <a href="#boot">Boot</a>
-    <a href="#document">Documents</a>
-    <a href="#updates">Updates</a>
-  </nav>
+
 
   <h2 id="platforms">Where quartz runs</h2>
   <p>The Linux framework runs quartz applications, packaged as gems, on an existing distribution. A separate Fedora desktop with KDE Plasma is planned.</p>
@@ -62,7 +57,7 @@ be a composition. A service is a running process. Some subsystems are
 just libraries and need no process of their own.</p>
   <p>Consider the shell. It needs a terminal. On a machine without a desktop,
 a console service supplies one. On a desktop, a graphical app does.</p>
-  <pre><code>Console     stria  -&gt; shell
+  <pre tabindex="0"><code>Console     stria  -&gt; shell
 Desktop     glint  -&gt; Terminal app -&gt; shell</code></pre>
   <p>Each arrow means the part on the left must be ready first. The shell
 uses the same terminal interface in both cases. An interface defines
@@ -75,7 +70,7 @@ A machine built to run a single application can leave out the shell.</p>
   <p>We write system code in Rust and describe the machine in mica.
 The builder checks the plan before boot. It rejects missing or ambiguous
 providers, circular startup requirements and requests for excess access.</p>
-  <pre><code>Machine plan  -&gt; fixed system image + boot plan
+  <pre tabindex="0"><code>Machine plan  -&gt; fixed system image + boot plan
 Native boot   -&gt; prism loads lattice
               -&gt; lattice starts seed
               -&gt; seed starts services in order</code></pre>
@@ -121,11 +116,8 @@ your data or permissions by reusing an app's name.</p>
 If it fails to start a usable session, return to the last working one
 offline. Check data compatibility before switching. Your documents and
 installed gems stay in place, including apps that came with the desktop.</p>
+
+</div></div>
 </main>
-<footer>
-  <strong>quartz</strong>
-  <a href="#top">Back to top ↑</a>
-  <a href="https://github.com/quartz-system/quartz/tree/main/docs/libquartz">ABI reference ↗</a>
-</footer>
-</body>
-</html>
+<footer><strong>qdoc</strong><a href="../docs/index.html">Library</a><a href="../docs/design.html">Design Manual</a><a href="https://github.com/quartz-system/quartz/tree/main/docs">Source</a><a href="#main">Back to top ↑</a></footer>
+</body></html>

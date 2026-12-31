@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>quartz Design Manual · qdoc</title>
+<style>
+:root{color-scheme:light dark;--paper:#FBFCFF;--surface:#FFFFFF;--ink:#151D2E;--muted:#526178;--action:#174CC2;--accent:#6741AC;--success:#006950;--warning:#955000;--error:#B12440;--journal:#923456}
+@media screen and (prefers-color-scheme:dark){
+:root{--paper:#0D1421;--surface:#172335;--ink:#F2F6FF;--muted:#B1C2D9;--action:#97BCFF;--accent:#C9ADFF;--success:#65DBB1;--warning:#FFC378;--error:#FF99AA;--journal:#FFAACC}}
+body{margin:auto;padding:1.5rem 5% 4rem;max-width:62rem;background:var(--paper);color:var(--ink);font:1.125rem/1.58 "quartz Serif",Georgia,serif;overflow-wrap:anywhere}
+header,nav,figcaption,dt,footer,th,td{font: .96rem/1.5 "quartz Sans","Adwaita Sans",system-ui,sans-serif}
+header,footer{display:flex;align-items:center;gap:.75rem;border-bottom:2px solid var(--action);padding:.75rem 0}
+header strong,footer a{margin-left:auto}
+h1,h2{font-weight:400;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7vw,5rem);margin:.6em 0}
+h2{font-size:2rem;margin:0 0 .6em}
+a,h1 em,dt,header{color:var(--action)}
+a{text-underline-offset:.18em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+main{display:grid;grid-template-columns:12rem 1fr;gap:3rem}
+nav ol{padding-left:1.4rem;margin:0}
+nav a{display:block;padding:.34rem 0}
+article{min-width:0;max-width:65ch}
+section{border-top:1px solid var(--muted);padding:1.5rem 0;scroll-margin:1rem}
+dt,th{font-weight:650}
+dd{margin:0 0 .8em}
+figure{margin:1.5rem 0}
+figure svg{vertical-align:middle;display:inline-block;max-width:100%;height:auto}
+figcaption,footer{color:var(--muted)}
+code{font: .9em "quartz Mono","DejaVu Sans Mono",monospace}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:.4rem .2rem;border-bottom:1px solid var(--muted)}
+td{font-family:monospace;white-space:nowrap}
+i{display:inline-block;background:var(--c);width:1em;height:1em;vertical-align:middle;border:1px solid var(--muted);border-radius:50%;margin-right:.5em}
+blockquote{margin:1.3rem 0;padding:.8rem 1rem;background:var(--surface);border-left:4px solid var(--action)}
+@media(max-width:48rem){main{display:block}nav{margin-bottom:2rem}td,th{font-size:.82rem}}
+@media print{main{display:block}body{font-size:11pt}article{max-width:none}figure,table,blockquote{break-inside:avoid}h2,dt{break-after:avoid}nav,footer{display:none}}
+</style>
+<header id="top">
+<svg aria-hidden="true" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>quartz</title>
+<path fill="#15349a" d="M32 2 54 20V43L32 62 10 43V20Z"/>
+<path fill="#b1d9ff" d="M10 20 32 2 21 26Z"/>
+<path fill="#77b7ff" d="M10 20 21 26V47L10 43Z"/>
+<path fill="#4682fa" d="M32 2 54 20 43 26 21 26Z"/>
+<path fill="#2751c8" d="M32 2 54 20 43 26Z"/>
+<path fill="#2059da" d="M21 26H43V47H21Z"/>
+<path fill="#183aa7" d="M21 47H43L32 62Z"/>
+<path fill="#437cf0" d="M10 43 21 47 32 62Z"/>
+<path fill="#102779" d="M54 43 43 47 32 62Z"/>
+</svg>
+
+
+qdoc <strong>Design · Edition 1.1</strong></header>
+<h1><em>quartz</em> Design Manual</h1>
+<main>
+<nav aria-label="Chapters"><ol>
+<li><a href="#identity">Identity</a></li>
+<li><a href="#family">Product family</a></li>
+<li><a href="#type">Typography</a></li>
+<li><a href="#color">Color</a></li>
+<li><a href="#icons">Icons and depth</a></li>
+<li><a href="#navigation">Navigation</a></li>
+<li><a href="#words">Writing and terms</a></li>
+<li><a href="#access">Accessibility</a></li>
+<li><a href="#practice">Implementation</a></li>
+</ol></nav>
+<article>
+<section id="identity"><h2>1. Identity</h2>
+<p>Suppose you find a copy of a game you played ten years ago. Can you tell what you have, open it and keep your changes? Design the file icon, the store page and the manual so that each helps answer one of those questions.</p>
+<blockquote>An application belongs to its owner. A repository is an optional source of updates.</blockquote>
+<p>Borrow the clear hierarchy of UNIX manuals, the precision of Bell Labs papers and the playful illustrations of Plan 9. Follow Adwaita’s approachable proportions and the care Apple gives to materials. Give a working example more room than a slogan.</p>
+<p>Set <strong>quartz</strong> in lowercase. Keep the single upright prism centered. Its vertical edges stay parallel, with light falling from the upper left. Leave half a crystal’s width clear around it. The wordmark can stand alone.</p>
+<figure><svg aria-hidden="true" width="148" height="148" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>quartz</title>
+<defs>
+  <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#294fc9"/><stop offset="1" stop-color="#102876"/></linearGradient>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ddf3ff"/><stop offset="1" stop-color="#afd9ff"/></linearGradient>
+  <linearGradient id="lit" x2="0" y2="1"><stop stop-color="#b4dfff"/><stop offset="1" stop-color="#578ff3"/></linearGradient>
+  <linearGradient id="top" x2="0" y2="1"><stop stop-color="#88c1ff"/><stop offset="1" stop-color="#4d8af6"/></linearGradient>
+  <linearGradient id="east" x2="0" y2="1"><stop stop-color="#467aed"/><stop offset="1" stop-color="#254ac4"/></linearGradient>
+  <linearGradient id="front" x2="0" y2="1"><stop stop-color="#366ffa"/><stop offset="1" stop-color="#1848cb"/></linearGradient>
+  <linearGradient id="foot" x2="0" y2="1"><stop stop-color="#17389b"/><stop offset="1" stop-color="#2652be"/></linearGradient>
+  <linearGradient id="west" x2="0" y2="1"><stop stop-color="#3974df"/><stop offset="1" stop-color="#6497ff"/></linearGradient>
+  <linearGradient id="heel" x2="0" y2="1"><stop stop-color="#18318b"/><stop offset="1" stop-color="#0e2068"/></linearGradient>
+</defs>
+<path fill="url(#shade)" d="M32 2 54 20V43L32 62 10 43V20Z"/>
+<path fill="url(#sky)" d="M10 20 32 2 21 26Z"/>
+<path fill="url(#lit)" d="M10 20 21 26V47L10 43Z"/>
+<path fill="url(#top)" d="M32 2 54 20 43 26 21 26Z"/>
+<path fill="url(#east)" d="M32 2 54 20 43 26Z"/>
+<path fill="url(#front)" d="M21 26H43V47H21Z"/>
+<path fill="url(#foot)" d="M21 47H43L32 62Z"/>
+<path fill="url(#west)" d="M10 43 21 47 32 62Z"/>
+<path fill="url(#heel)" d="M54 43 43 47 32 62Z"/>
+<path fill="none" stroke="#fff" stroke-linejoin="bevel" stroke-opacity=".48" stroke-width=".45" d="M10 20 21 26H43L54 20M21 26 32 2 43 26M21 26V47M43 26V47"/>
+</svg>
+<svg aria-hidden="true" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>quartz</title>
+<path fill="#15349a" d="M32 2 54 20V43L32 62 10 43V20Z"/>
+<path fill="#b1d9ff" d="M10 20 32 2 21 26Z"/>
+<path fill="#77b7ff" d="M10 20 21 26V47L10 43Z"/>
+<path fill="#4682fa" d="M32 2 54 20 43 26 21 26Z"/>
+<path fill="#2751c8" d="M32 2 54 20 43 26Z"/>
+<path fill="#2059da" d="M21 26H43V47H21Z"/>
+<path fill="#183aa7" d="M21 47H43L32 62Z"/>
+<path fill="#437cf0" d="M10 43 21 47 32 62Z"/>
+<path fill="#102779" d="M54 43 43 47 32 62Z"/>
+</svg>
+<svg aria-hidden="true" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>quartz</title>
+<path fill="currentColor" d="M32 2 54 20V43L32 62 10 43V20Z"/>
+</svg>
+<figcaption>From left to right, the dimensional icon for the desktop and installer, the flat mark for print and web, and the single-color symbol for controls. Draw the facets in cobalt with a pale upper-left edge.</figcaption></figure></section>
+<section id="family"><h2>2. One family, different tasks</h2>
+<p>Keep the same type, spacing, controls and focus treatment everywhere. A section accent belongs on a heading or illustration. Keep ordinary links cobalt.</p>
+<dl>
+<dt>Framework and installer · interlocking facets</dt><dd>Lead with Linux. Show a real application and a short path to trying it. Keep the installer compact, with a visible destination and a clear way back.</dd>
+<dt>quartz OS and Opal · crystal and opal</dt><dd>Use graphite and blue for system diagrams. Give Opal opaque Porcelain surfaces, soft shadows and room to rearrange windows on the plane. Reserve translucency for temporary overlays.</dd>
+<dt style="color:var(--accent)">Store · gemstones</dt><dd>Use amethyst sparingly. Give the application’s icon, name, publisher and screenshot priority. Show size, version, provenance and access requests before installation. Separate publisher information from community reviews.</dd>
+<dt>qdoc · bound handbook</dt><dd>Use ink blue, numbered chapters, captions and a local contents list. Keep examples and navigation usable offline. Give technical references denser layouts than the Book.</dd>
+<dt style="color:var(--journal)">Journal · editorial pages</dt><dd>Use burgundy, a serif headline, a byline and a date. Publish engineering accounts with measurements, mistakes and open questions.</dd>
+</dl></section>
+<section id="type"><h2>3. Typography</h2>
+<p>Develop the open type family in stages. Start with quartz Sans and the wordmark, then draw Serif and Mono. The samples below use local fallbacks until the faces are available.</p>
+<dl><dt>quartz Sans · controls and navigation</dt><dd style="font-family:'quartz Sans','Adwaita Sans',system-ui,sans-serif">Open containing folder</dd>
+<dt>quartz Serif · titles and reading</dt><dd>Where does the application keep my maps?</dd>
+<dt>quartz Mono · commands and paths</dt><dd><code>~/Applications/Xonotic.gem<br>0 O &nbsp; 1 l I &nbsp; rn m</code></dd></dl>
+<p>Fall back to Adwaita Sans, system UI and sans-serif for controls, Georgia and serif for reading, DejaVu Sans Mono and monospace for code. Honor user font choices. Test missing glyphs, accents and longer translations.</p>
+<p>Start at the user’s default size for controls and 1.125 times that for prose. Aim for 60–70 characters per line and 1.5–1.65 line spacing. Use size and space to separate headings. Reserve bold for emphasis.</p></section>
+<section id="color"><h2>4. Mineral colors</h2>
+<p>Choose colors by purpose. Each dot shows the current scheme. Use the first two rows as backgrounds and the remaining rows as foregrounds. For a filled primary button, put the paper color on the action color.</p>
+<table aria-label="Color roles and hexadecimal values"><thead><tr><th>Role</th><th>Light</th><th>Dark</th></tr></thead><tbody>
+<tr><th scope="row"><i style="--c:var(--paper)"></i>Porcelain · paper</th><td>#FBFCFF</td><td>#0D1421</td></tr>
+<tr><th scope="row"><i style="--c:var(--surface)"></i>Chalk · surface</th><td>#FFFFFF</td><td>#172335</td></tr>
+<tr><th scope="row"><i style="--c:var(--ink)"></i>Graphite · text</th><td>#151D2E</td><td>#F2F6FF</td></tr>
+<tr><th scope="row"><i style="--c:var(--muted)"></i>Slate · secondary</th><td>#526178</td><td>#B1C2D9</td></tr>
+<tr><th scope="row"><i style="--c:var(--action)"></i>Cobalt · action</th><td>#174CC2</td><td>#97BCFF</td></tr>
+<tr><th scope="row"><i style="--c:var(--accent)"></i>Amethyst · store</th><td>#6741AC</td><td>#C9ADFF</td></tr>
+<tr><th scope="row"><i style="--c:var(--success)"></i>Jade · success</th><td>#006950</td><td>#65DBB1</td></tr>
+<tr><th scope="row"><i style="--c:var(--warning)"></i>Amber · warning</th><td>#955000</td><td>#FFC378</td></tr>
+<tr><th scope="row"><i style="--c:var(--error)"></i>Vermilion · error</th><td>#B12440</td><td>#FF99AA</td></tr>
+<tr><th scope="row"><i style="--c:var(--journal)"></i>Burgundy · journal</th><td>#923456</td><td>#FFAACC</td></tr>
+</tbody></table>
+<p>Use solid text. Amber on porcelain measures 5.98:1, so even a little transparency can make a warning hard to read. Pair each state with words and a distinct shape.</p></section>
+<section id="icons"><h2>5. Icons and depth</h2>
+<figure>
+<svg viewBox="0 0 480 140" width="480" aria-hidden="true">
+<defs>
+<linearGradient id="satin" x2="0" y2="1"><stop stop-color="#789bee"/><stop offset=".06" stop-color="#436dd2"/><stop offset="1" stop-color="#203a93"/></linearGradient>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#dddfe7"/><stop offset=".09" stop-color="#767988"/><stop offset=".7" stop-color="#424552"/><stop offset=".73" stop-color="#e2e5eb"/><stop offset="1" stop-color="#9398a7"/></linearGradient>
+</defs>
+<g fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><path d="M30 99V43Q30 36 37 36H62L73 47H110Q117 47 117 54V99Z M30 60H117"/></g>
+<g transform="translate(173 15)">
+<path fill="#203A93" d="M0 88V20Q0 10 10 10H48L59 21H120Q130 21 130 31V88Z"/>
+<rect x="9" y="30" width="111" height="60" rx="4" fill="#fff9e4" transform="rotate(-3 60 50)"/>
+<rect y="44" width="130" height="64" rx="10" fill="#11225c"/><rect y="42" width="130" height="62" rx="10" fill="url(#satin)"/>
+<g transform="translate(87 62) scale(0.47)">
+<path fill="#c1dbff" d="M32 2 54 20V43L32 62 10 43V20Z"/>
+<path fill="#89a8eb" d="M10 20 32 2 21 26V47L10 43Z M43 26 32 2 54 20Z M21 47H43L32 62Z"/>
+</g></g>
+<g transform="translate(350 23)"><rect width="112" height="96" rx="16" fill="url(#metal)"/><rect x="8" y="9" width="96" height="60" rx="9" fill="#161623"/><path d="M24 25L39 36 24 47M45 48H62" fill="none" stroke="#fff" stroke-width="5"/><circle cx="91" cy="82" r="4" fill="#287563"/></g>
+</svg>
+<figcaption>Figure 1. A folder action needs only an outline. Files gets a satin cover and a sheet of paper. The terminal’s metal rim frames its dark screen.</figcaption>
+</figure>
+<p>Use minimalist skeuomorphism. Give each application a distinctive silhouette, light from the upper left, soft bevels and a shallow contact shadow. Use metal where the object suggests it. Avoid a common square backing. Draw Mica as layers, Chert as a stone and The Depth as a geological section.</p>
+<p>Draw interface symbols in monochrome SVG using the current text color. Check 16 and 24 pixel versions at actual size. At 32 pixels simplify app artwork until the silhouette reads clearly. Reserve fine detail for 64 pixels and above. Use labeled line drawings for explanations.</p></section>
+<section id="navigation"><h2>6. Navigation</h2>
+<p>The wordmark returns home. Keep the following order across public pages, mark the current location and collapse the links into a labeled Menu on narrow screens.</p>
+<blockquote>Overview · Applications · Documentation · Journal · Project · Download</blockquote>
+<p>Open with the Linux framework. Show how to download, move and run a gem, then illustrate what travels with it. Offer Xonotic as a worked example and finish with recent Journal entries. Keep quartz OS, Opal and The Depth under Project → Research.</p>
+<p>Applications leads to the store. Offer “Download Xonotic.gem” and “Install from repository” together. Explain which choice enables updates. Keep version history nearby. Download leads to the framework, with Fedora, Debian, Arch and generic Linux choices, upgrades, removal, signatures, checksums, source and previous releases.</p>
+<p>Documentation opens qdoc. Start with the Book, then offer user and developer guides, reference and architecture. In the Book, keep chapter navigation beside the text or above it on narrow screens. Preserve chapter names and anchors offline.</p></section>
+<section id="words"><h2>7. Writing and terms</h2>
+<p>Start with a familiar task. Introduce a term when the reader needs it. Give exact commands in the manual and explain tradeoffs in the Journal. Credit prior work. Label previews, tested configurations and future goals explicitly.</p>
+<blockquote>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</blockquote>
+<p>Use this definition in engineering material. On the homepage, start with what someone can try on Linux. Use lowercase quartz, quartz framework, quartz OS, gem and qdoc. Preserve Opal, Mica, The Depth and literal filenames.</p>
+<dl>
+<dt>Gem and profile</dt><dd>A gem is one uncompressed file that opens as a Chert directory. The game can carry private libraries and maps. The framework supplies shared system interfaces. A profile keeps settings and saves separate from the game.</dd>
+<dt>Repository and store</dt><dd>A repository offers updates. The store helps people find applications. “Detach” stops tracking a repository. “Move out of ~/Applications” removes desktop registration while keeping the file. Name the exact effect of each action.</dd>
+<dt>Resources and access</dt><dd>A resource might be a saved game. An interface describes operations such as reading. A capability grants authority to perform permitted operations. A scope gives resources local names. A composition declares how the pieces connect. Mica describes compositions and recipes.</dd>
+</dl>
+<p>When an update fails, state what happened, what remains safe and what to do next. If the old copy is intact, say “The update failed. Your installed version is unchanged. Check the available disk space and try again.”</p></section>
+<section id="access"><h2>8. Accessibility</h2>
+<p>Target <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 AA</a> for complete web workflows. Apply equivalent interaction goals to native software. The following house rules guide implementation. A conformance claim requires a separate audit.</p>
+<ul>
+<li>Keep text at 4.5:1 contrast or higher and essential control boundaries, icons and focus indicators at 3:1 or higher against adjacent colors. Underline inline links. Preserve system high contrast colors.</li>
+<li>Support keyboard-only use. Give focus a visible 3-pixel outline, keep it in view and return it to the opener when a dialog closes. Offer a menu or button for every drag action.</li>
+<li>Aim for 44 × 44 logical pixels for primary and touch controls. Keep standalone compact targets at least 24 × 24. Let inline links follow text size.</li>
+<li>At 200% text size and at 320 CSS pixels wide, keep labels and actions readable. Wrap long names. Confine necessary horizontal scrolling to code or diagrams.</li>
+<li>Use real headings, links, buttons and labels. Expose names, roles, states and changes to assistive technology. Describe meaningful images, hide decorative ones, caption speech and provide text equivalents for sound cues.</li>
+<li>Follow system appearance and reduced motion preferences. In Opal offer a searchable window list, keyboard movement and a way to reset zoom. With reduced motion, jump directly to the selected window.</li>
+</ul></section>
+<section id="practice"><h2>9. Implementation and review</h2>
+<p>Share role names and behavior. On the web use semantic HTML, CSS custom properties and local SVG. In Enamel use Rust theme values and accessible native controls. Keep the installer and Opal on the same theme. Leave third-party applications free to choose their toolkit.</p>
+<p>Use a 4-unit spacing step. Start with 8 between related controls, 16 inside panels and 32 between groups. Use an 8-unit corner radius on controls and 12 on panels. Scale with the user’s settings. Put important actions in reading order. Show focus, hover, pressed, disabled and error states without shifting the layout.</p>
+<p>Before merging a visible change, record the build, platform, steps and any failures. For an installation flow, run this review.</p>
+<ol>
+<li>Use only the keyboard to find the application, choose an installation method, cancel and return. Repeat with a screen reader and check the announced destination and result.</li>
+<li>Test both themes, forced colors, larger text, a narrow window and reduced motion. Measure actual rendered colors. Check icon recognition at small sizes.</li>
+<li>Try an interrupted download and an existing profile. Confirm the messages describe the files actually kept or changed.</li>
+<li>Open qdoc offline. Check that the same instructions, figures and chapter links work. Update this manual alongside any deliberate change to a shared rule.</li>
+</ol></section></article></main>
+<footer>quartz Design Manual <a href="#top">Back to top ↑</a></footer>
+</html>

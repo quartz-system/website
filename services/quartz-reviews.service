@@ -1,0 +1,16 @@
+[Unit]
+Description=Quartz store moderated feedback
+[Service]
+DynamicUser=yes
+StateDirectory=quartz-reviews
+WorkingDirectory=/var/lib/quartz-reviews
+ExecStart=/usr/bin/python3 -I /srv/quartz/services/reviews.py serve
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+MemoryMax=96M
+UMask=0077
+[Install]
+WantedBy=multi-user.target

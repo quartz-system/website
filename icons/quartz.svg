@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+<title>quartz</title>
+<defs>
+  <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#294fc9"/><stop offset="1" stop-color="#102876"/></linearGradient>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ddf3ff"/><stop offset="1" stop-color="#afd9ff"/></linearGradient>
+  <linearGradient id="lit" x2="0" y2="1"><stop stop-color="#b4dfff"/><stop offset="1" stop-color="#578ff3"/></linearGradient>
+  <linearGradient id="top" x2="0" y2="1"><stop stop-color="#88c1ff"/><stop offset="1" stop-color="#4d8af6"/></linearGradient>
+  <linearGradient id="east" x2="0" y2="1"><stop stop-color="#467aed"/><stop offset="1" stop-color="#254ac4"/></linearGradient>
+  <linearGradient id="front" x2="0" y2="1"><stop stop-color="#366ffa"/><stop offset="1" stop-color="#1848cb"/></linearGradient>
+  <linearGradient id="foot" x2="0" y2="1"><stop stop-color="#17389b"/><stop offset="1" stop-color="#2652be"/></linearGradient>
+  <linearGradient id="west" x2="0" y2="1"><stop stop-color="#3974df"/><stop offset="1" stop-color="#6497ff"/></linearGradient>
+  <linearGradient id="heel" x2="0" y2="1"><stop stop-color="#18318b"/><stop offset="1" stop-color="#0e2068"/></linearGradient>
+</defs>
+<path fill="url(#shade)" d="M32 2 54 20V43L32 62 10 43V20Z"/>
+<path fill="url(#sky)" d="M10 20 32 2 21 26Z"/>
+<path fill="url(#lit)" d="M10 20 21 26V47L10 43Z"/>
+<path fill="url(#top)" d="M32 2 54 20 43 26 21 26Z"/>
+<path fill="url(#east)" d="M32 2 54 20 43 26Z"/>
+<path fill="url(#front)" d="M21 26H43V47H21Z"/>
+<path fill="url(#foot)" d="M21 47H43L32 62Z"/>
+<path fill="url(#west)" d="M10 43 21 47 32 62Z"/>
+<path fill="url(#heel)" d="M54 43 43 47 32 62Z"/>
+<path fill="none" stroke="#fff" stroke-linejoin="bevel" stroke-opacity=".48" stroke-width=".45" d="M10 20 21 26H43L54 20M21 26 32 2 43 26M21 26V47M43 26V47"/>
+</svg>

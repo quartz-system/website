@@ -1,0 +1,21 @@
+#!/bin/bash
+set -euo pipefail
+tool=$(realpath "$(dirname "$0")/reviews.py")
+d=$(mktemp -d)
+cd "$d"
+python3 "$tool" serve &
+pid=$!
+trap 'kill "$pid" 2>/dev/null || true; rm -rf -- "$d"' EXIT
+sleep .3
+kill -0 "$pid"
+api=http://127.0.0.1:18731/reviews/xonotic
+post(){ curl -fsS -H 'Content-Type: application/json' -H 'Origin: https://store.quartz-os.org' -d "$1" "$api"; }
+post '{"rating":4,"comment":"local test <b>text</b>"}'
+post '{"rating":0,"comment":"comment only"}'
+test "$(curl -fsS "$api")" = '[]'
+python3 "$tool" pending | grep 'comment only'
+python3 "$tool" approve 1
+curl -fsS "$api" | python3 -c 'import json,sys; rows=json.load(sys.stdin); assert len(rows)==1 and rows[0]["rating"]==4 and rows[0]["comment"]=="local test <b>text</b>"'
+python3 "$tool" delete 1
+test "$(curl -fsS "$api")" = '[]'
+echo PASS

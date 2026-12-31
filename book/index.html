@@ -6,58 +6,49 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The quartz Book · qdoc</title>
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../fonts.css">
-<link rel="stylesheet" href="../home.css">
-<style>
-body > main { max-width: 39rem; margin: 3.2rem auto; line-height: 1.68 }
-h1 { font-size: clamp(2.3rem,7vw,3.6rem) }
-h2 { margin: .5rem 0 1.3rem; font-size: clamp(1.75rem,5vw,2.3rem) }
-h3 { margin: 2rem 0 .6rem; font-size: 1.28rem }
-article { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.7rem }
-p { color: #36363e; overflow-wrap: anywhere }
-nav { background: white; padding: .8rem 1.5rem; border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 3px 6px #20234809 }
-ol { padding-left: 1.4rem; margin: 0 }
-li { padding: .38rem .35rem }
-li::marker { color: var(--muted); font-variant-numeric: tabular-nums }
-nav li span { display: block; font-size: .91rem; color: var(--muted) }
-article { scroll-margin-top: 1rem }
-article .next { display: inline-block; margin-left: 1.5rem }
-pre { background: #ebedf6; padding: 1rem; overflow: auto; white-space: pre }
-.comparison { overflow-x: auto; margin: 1.4rem 0 }
-.comparison table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.4 }
-.comparison :is(th,td) { text-align: left; padding: .65rem .45rem; border-bottom: 1px solid var(--line) }
-.comparison th { font-weight: 600 }
-.comparison thead { background: #ebedf6 }
-article > a { font-size: .88rem }
-@media print { header, footer, article > a { display: none } article { break-before: page } h3 { break-after: avoid } }
-</style>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../mast.css">
+<link rel="stylesheet" href="../publication.css">
+<link rel="stylesheet" href="../docs/reading.css">
 </head>
 <body>
-<header>
-  <a class="brand" href="../docs/"><img src="../mark.svg" width="25" height="29" alt="">qdoc</a>
-  <a href="../book/">Book</a>
-  <a href="../docs/#reference">Reference</a>
-  <a href="https://github.com/quartz-system/quartz/tree/main/docs">Source</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="wordmark" href="https://quartz-os.org/"><img src="../mark.svg" width="30" height="37" alt="">quartz</a>
+  <nav aria-label="Main">
+    <details><summary aria-controls="destinations">Menu</summary></details>
+    <div id="destinations">
+      <a href="https://quartz-os.org/">Overview</a>
+      <a href="https://store.quartz-os.org/">Applications</a>
+      <a href="https://docs.quartz-os.org/" aria-current="page">Documentation</a>
+      <a href="https://quartz-os.org/journal.html">Journal</a>
+      <a href="https://quartz-os.org/project.html">Project</a>
+      <a href="https://quartz-os.org/download.html">Download</a>
+    </div>
+  </nav>
 </header>
-<main>
-<small>quartz documentation · Draft</small>
-<h1>The quartz Book</h1>
-<p>How quartz gives programs access to the resources they need.</p>
-<nav aria-label="Contents"><ol>
+<main id="main">
+<div class="qnav"><a href="../docs/index.html">qdoc</a> / Book · Draft</div>
+<div class="reader">
+<nav id="contents" aria-label="Contents"><strong>Contents</strong><details><summary aria-controls="chapters-list">Contents</summary></details><ol id="chapters-list">
 <li><a href="#start">What is quartz?</a><span>One app, two systems.</span></li>
 <li><a href="#system">How the pieces fit</a><span>Connect a program to a provider.</span></li>
 <li><a href="#access">Who gets the key?</a><span>Give two apps different rights.</span></li>
 <li><a href="#save">Two edits, one file</a><span>See why a save can fail.</span></li>
 <li><a href="#gems">What travels with an app?</a><span>Follow a gem to Linux.</span></li>
-<li><a href="#shell">Try it in mica</a><span>Run a short experiment.</span></li>
+<li><a href="#shell">Try it in Mica</a><span>Run a short experiment.</span></li>
 </ol></nav>
+<div class="chapters">
+<h1>The quartz Book</h1>
+<p>How quartz gives programs access to the resources they need.</p>
+<p class="note">The shell examples use an earlier build. See the <a href="../guide.html">field guide</a> for the Linux preview.</p>
 <article id="start"><small>Chapter 1</small><h2>What is quartz?</h2>
 <p>You wrote a text editor. Someone wants to run it on a machine you've never seen. What do the two of you have to agree on?</p>
 <p>The editor needs a way to read a document and put words on a screen. It shouldn't matter which disk holds the file or which program draws the window. You do care whether a successful save means the same thing on both machines.</p>
 <p>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</p>
 <p>That contract is the agreement between your editor and the machine. It covers what the editor can ask for, how the two sides exchange data and what happens when a request fails.</p>
 <h3>Where the editor runs</h3>
-<pre><code>                 One compiled editor
+<pre tabindex="0"><code>                 One compiled editor
                           |
                 quartz application ABI
                    /             \
@@ -81,11 +72,11 @@ article > a { font-size: .88rem }
 </tbody></table></div>
 <p>Think of an open file descriptor in UNIX. You can pass it to a program that never looked up the path. Now think of a Lisp function whose parameter gives a local name to a value supplied by its caller. In quartz that value can carry authority over a file.</p>
 <p>You can read the next four chapters without a running system. The last chapter is a short experiment at the native shell.</p>
-<a href="#">Back to contents</a><a class="next" href="#system">Next · How the pieces fit →</a></article>
+<a href="#main">Back to top</a><a class="next" href="#system">Next · How the pieces fit →</a></article>
 <article id="system"><small>Chapter 2</small><h2>How the pieces fit</h2>
 <p>Take away the desktop. Can you still edit the shopping list?</p>
 <p>The terminal editor, slate, needs somewhere to print text and a way to receive keystrokes. A window on your desktop can do that job. So can a console on a machine without a graphical desktop.</p>
-<pre><code>Desktop     Terminal window  --&gt;  slate
+<pre tabindex="0"><code>Desktop     Terminal window  --&gt;  slate
 Headless    Text console     --&gt;  slate
 </code></pre>
 <p>The arrow means "supplies a terminal to". From slate's point of view, the important thing is what it can do with that terminal.</p>
@@ -106,10 +97,10 @@ Headless    Text console     --&gt;  slate
 <h3>What happens at startup?</h3>
 <p>The native build checks the service plan. At boot, seed starts the services and waits for providers to be ready before starting the programs that depend on them. A missing terminal provider is a broken plan. A console that fails after boot is a different problem.</p>
 <p>The current build has a small set of profiles. The general rule we're working toward is that the same checks apply when you assemble a whole system or launch a single app.</p>
-<a href="#">Back to contents</a><a class="next" href="#access">Next · Who gets the key? →</a></article>
+<a href="#main">Back to top</a><a class="next" href="#access">Next · Who gets the key? →</a></article>
 <article id="access"><small>Chapter 3</small><h2>Who gets the key?</h2>
 <p>You open the shopping list in an editor. Across the room, a kitchen display shows the same list. You want the display to see changes, but a stray tap on it should never cross milk off the list.</p>
-<pre><code>Editor            read and replace  ----+
+<pre tabindex="0"><code>Editor            read and replace  ----+
                                         +---- shopping list
 Kitchen display   read only         ----+
 </code></pre>
@@ -132,13 +123,13 @@ Kitchen display   read only         ----+
 <h3>Later, you choose another file</h3>
 <p>A running editor could ask a file chooser for help. You select the letter. The chooser can hand the editor a new capability without giving it your whole home directory.</p>
 <p>Closing that grant ends the editor's use of that reference. It can't erase text the editor already read. That's why the most useful time to ask what an app needs is before you give it the key.</p>
-<a href="#">Back to contents</a><a class="next" href="#save">Next · Two edits, one file →</a></article>
+<a href="#main">Back to top</a><a class="next" href="#save">Next · Two edits, one file →</a></article>
 <article id="save"><small>Chapter 4</small><h2>Two edits, one file</h2>
 <p>You add coffee to the shopping list on your laptop. Before you save, someone in the kitchen notices you're out of milk and adds it from a second editor. They save first.</p>
 <p>Both editors have permission to write. Should your save succeed?</p>
 <h3>What a revision remembers</h3>
 <p>When you open a document, the storage service can give you a snapshot and a revision identifying the copy you read. Call yours revision 7. Your draft still starts from that copy, even after the other editor has published revision 8.</p>
-<pre><code>                         Your draft      Published list
+<pre tabindex="0"><code>                         Your draft      Published list
 Open revision 7          bread           bread
 Type coffee              bread, coffee   bread
 Other editor saves       bread, coffee   bread, milk
@@ -153,10 +144,10 @@ Try to save against 7    bread, coffee   bread, milk
 <p>Suppose the storage service stops just after switching the reference. Your editor never hears that the save succeeded. Sending the draft again could overwrite a later change.</p>
 <p>The rule in quartz is to treat the outcome as unknown. A restarted service gets a fresh identity. An old handle can't silently start referring to a new file. The editor needs a fresh grant and a look at the published contents before it can decide what to do next.</p>
 <p>In this case, finding coffee on the list might be good news.</p>
-<a href="#">Back to contents</a><a class="next" href="#gems">Next · What travels with an app? →</a></article>
+<a href="#main">Back to top</a><a class="next" href="#gems">Next · What travels with an app? →</a></article>
 <article id="gems"><small>Chapter 5</small><h2>What travels with an app?</h2>
 <p>Send a friend the editor you used to write the shopping list. They should get your exact build. They should get neither your groceries nor permission to open them.</p>
-<p>A gem packages one application in a single uncompressed <code>.gem</code> file. Its contents form a chert directory. You can inspect that directory without launching the program. The <a href="/guide.html#gems">field guide</a> shows what works today.</p>
+<p>A gem packages one application in a single uncompressed <code>.gem</code> file. Its contents form a chert directory. You can inspect that directory without launching the program. The <a href="../guide.html#gems">field guide</a> shows what works today.</p>
 <div class="comparison" tabindex="0"><table><thead><tr><th scope="col">Question</th><th scope="col">Who answers it?</th></tr></thead><tbody>
 <tr><th scope="row">Which code runs?</th><td>The selected gem release</td></tr>
 <tr><th scope="row">How do I open a file?</th><td>The document interface</td></tr>
@@ -180,44 +171,40 @@ Try to save against 7    bread, coffee   bread, milk
 <p>A gem built for x86-64 still needs that instruction set. It also needs the interfaces it imports. A graphical gem can't assume that a terminal-only host can create a window.</p>
 <h3>How to test the promise</h3>
 <p>Keep the original gem. Run it on both hosts against separate copies of the same document. Compare the saved contents. Then try a file the app may only read. Getting the same refusal matters just as much as getting the same successful save.</p>
-<a href="#">Back to contents</a><a class="next" href="#shell">Next · Try it in mica →</a></article>
-<article id="shell"><small>Chapter 6</small><h2>Try it in mica</h2>
+<a href="#main">Back to top</a><a class="next" href="#shell">Next · Try it in Mica →</a></article>
+<article id="shell"><small>Chapter 6</small><h2>Try it in Mica</h2>
 <p>This exercise uses the native quartz shell. On the desktop, press F7 to bring up Terminal. In the headless profile you can start at the mica prompt. The Linux framework on its own doesn't provide this shell.</p>
 <p>You'll make a small list, open it in slate and check what changed. Use a fresh filename so the exercise can't overwrite a note you wanted to keep.</p>
 <h3>One language, two ways to type it</h3>
 <p>Enter these lines in the same session.</p>
-<pre><code>(def bags 2)
+<pre tabindex="0"><code>(def bags 2)
 (def apples (* bags 6))
 echo buy $apples apples
 </code></pre>
 <p>Expect "buy 12 apples". In the first two lines you used Lisp syntax. The last line uses shell shorthand. The dollar sign asks for the value you called apples in the previous expression.</p>
 <p>Both forms use the same mica environment. The shorthand borrows familiar conventions from shells like Bash. Bash scripts can depend on different rules for quoting and expansion.</p>
 <h3>Send text down a pipe</h3>
-<pre><code>ls ~/Projects
+<pre tabindex="0"><code>ls ~/Projects
 </code></pre>
 <p>Check that the name market is free. If it already exists, substitute a new name in every command below.</p>
-<pre><code>echo bread &gt; ~/Projects/market
+<pre tabindex="0"><code>echo bread &gt; ~/Projects/market
 ls ~/Projects | grep market
 </code></pre>
 <p>The commands ls and grep come from agate. The pipe carries text. Seeing the name market in that text gives grep no authority to change the file.</p>
 <h3>Hand the document to an editor</h3>
-<pre><code>slate ~/Projects/market
+<pre tabindex="0"><code>slate ~/Projects/market
 </code></pre>
 <p>The shell and storage service resolve the path you typed. The editor gets a grant for the selected document. You should see bread.</p>
 <p>Add coffee on a new line. Press Ctrl+O to save. Wait for Saved before pressing Ctrl+X to leave. Then read the published copy.</p>
-<pre><code>cat ~/Projects/market
+<pre tabindex="0"><code>cat ~/Projects/market
 </code></pre>
 <p>If you see both items, try explaining the difference between the pipe and the editor launch. One carried a name as text. The other supplied the authority to change the thing it named.</p>
 <h3>Where to look next</h3>
 <p>Run docs slate to read the manual for the installed editor. Enter docs for the offline index. For a closer look at how the launcher checks a binding, read the design rules in /docs/quartz/scopes.md. The interface reference starts at /docs/libquartz/navigation.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 
+
+</div></div>
 </main>
-<footer>
-  <strong>quartz</strong>
-  <a href="../architecture/">Architecture</a>
-  <a href="../libquartz/">ABI reference</a>
-  <a href="../contribute/">Contribute</a>
-</footer>
-</body>
-</html>
+<footer><strong>qdoc</strong><a href="../docs/index.html">Library</a><a href="../docs/design.html">Design Manual</a><a href="https://github.com/quartz-system/quartz/tree/main/docs">Source</a><a href="#main">Back to top ↑</a></footer>
+</body></html>

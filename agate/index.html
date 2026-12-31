@@ -6,51 +6,50 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>agate commands · qdoc</title>
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../fonts.css">
-<link rel="stylesheet" href="../home.css">
-<style>
-body > main { max-width: 39rem; margin: 3.2rem auto; line-height: 1.68 }
-h1 { font-size: clamp(2.3rem,7vw,3.6rem) }
-h2 { margin: .5rem 0 1.3rem; font-size: clamp(1.75rem,5vw,2.3rem) }
-h3 { margin: 2rem 0 .6rem; font-size: 1.28rem }
-article { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.7rem }
-p { color: #36363e; overflow-wrap: anywhere }
-nav { background: white; padding: .8rem 1.5rem; border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 3px 6px #20234809 }
-ol { padding-left: 1.4rem; margin: 0 }
-li { padding: .38rem .35rem }
-li::marker { color: var(--muted); font-variant-numeric: tabular-nums }
-pre { background: #ebedf6; padding: 1rem; overflow: auto; white-space: pre }
-article > a { font-size: .88rem }
-@media print { header, footer, article > a { display: none } article { break-before: page } h3 { break-after: avoid } }
-</style>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../mast.css">
+<link rel="stylesheet" href="../publication.css">
+<link rel="stylesheet" href="../docs/reading.css">
 </head>
 <body>
-<header>
-  <a class="brand" href="../docs/"><img src="../mark.svg" width="25" height="29" alt="">qdoc</a>
-  <a href="../book/">Book</a>
-  <a href="../docs/#reference">Reference</a>
-  <a href="https://github.com/quartz-system/quartz/tree/main/docs">Source</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="wordmark" href="https://quartz-os.org/"><img src="../mark.svg" width="30" height="37" alt="">quartz</a>
+  <nav aria-label="Main">
+    <details><summary aria-controls="destinations">Menu</summary></details>
+    <div id="destinations">
+      <a href="https://quartz-os.org/">Overview</a>
+      <a href="https://store.quartz-os.org/">Applications</a>
+      <a href="https://docs.quartz-os.org/" aria-current="page">Documentation</a>
+      <a href="https://quartz-os.org/journal.html">Journal</a>
+      <a href="https://quartz-os.org/project.html">Project</a>
+      <a href="https://quartz-os.org/download.html">Download</a>
+    </div>
+  </nav>
 </header>
-<main>
-<small>quartz documentation · Draft</small>
-<h1>agate commands</h1>
-<p>Earlier project notes. See the <a href="/guide.html">field guide</a> for the current preview.</p>
-<nav aria-label="Contents"><ol>
+<main id="main">
+<div class="qnav"><a href="../docs/index.html">qdoc</a> / Earlier manuals</div>
+<div class="reader">
+<nav id="contents" aria-label="Contents"><strong>Contents</strong><details><summary aria-controls="chapters-list">Contents</summary></details><ol id="chapters-list">
 <li><a href="#overview">Using agate</a></li>
 <li><a href="#providers">Read-only filesystem providers</a></li>
 </ol></nav>
+<div class="chapters">
+<h1>agate commands</h1>
+<p class="note">Archived edition. See the <a href="../guide.html">field guide</a> for the current preview.</p>
+
 <article id="overview"><small>Page 1</small><h2>Using agate</h2>
 <h3>Native commands</h3>
 <p>Run cargo quartz mica and type help to list commands. Use help seq for one command's arguments.</p>
 <p>The native catalog includes pwd, cd, ls, tree, cat, mkdir, rm, rmdir, help, which, echo, seq, clear, true, false, arch, uname and osinfo. Which searches this catalog alone. Type clear to clear the terminal. The explicit form (command 'clear) returns the control bytes as data.</p>
 <h3>System information</h3>
 <p>Run osinfo for a quick summary of the native system. Boot RAM counts the memory available to lattice after firmware and boot reservations. It stays constant as programs allocate memory. Uptime is measured from the start of the kernel timer. The CPU label comes from the processor or virtual machine. Use --plain to omit the crystal in scripts.</p>
-<pre><code>osinfo
+<pre tabindex="0"><code>osinfo
 osinfo --plain | grep Kernel
 </code></pre>
 <h3>Home and visibility</h3>
 <p>Use ~ for the mounted home, currently /home. Projects and Applications are visible. Cache, Configuration and State start hidden. A leading dot has no special meaning. Hiding an entry preserves its name and contents. Anyone with access can still open it. Both ls and tree take -a.</p>
-<pre><code>echo hello &gt; ~/Projects/note
+<pre tabindex="0"><code>echo hello &gt; ~/Projects/note
 hide ~/Projects/note
 ls -a ~/Projects
 cat ~/Projects/note
@@ -58,7 +57,7 @@ unhide ~/Projects/note
 </code></pre>
 <h3>Edit a file</h3>
 <p>slate is preinstalled. Run docs slate for its guide. A bare name uses the configured network repository. A .gem suffix always selects a file. A missing file ends the request.</p>
-<pre><code>gem repos
+<pre tabindex="0"><code>gem repos
 docs slate
 slate ~/Projects/note
 </code></pre>
@@ -66,7 +65,7 @@ slate ~/Projects/note
 <p>The shell lends the terminal to slate until it exits. Use gem source slate for the first 4096 bytes of source and gem source slate 2 for the next page.</p>
 <h3>Versions and scope</h3>
 <p>With two local versions in Downloads and no existing selection, try the following. Rollback also restores the previous documentation.</p>
-<pre><code>cd ~/Downloads
+<pre tabindex="0"><code>cd ~/Downloads
 gem install slate-4.gem
 gem update slate.gem
 gem version slate
@@ -76,7 +75,7 @@ gem remove slate
 <p>Machine installs appear in /Applications. Use gem install --user irc in the repository client for a private selection in ~/Applications. Private selections take precedence for launching and documentation.</p>
 <p>Run gem repos to inspect ~/Configuration/repositories. The isolated repository launcher configures 10.42.0.1:7042. List one IPv4:port per line in priority order. An empty file disables name lookup. Only install packages from trusted sources.</p>
 <h3>Filter text</h3>
-<pre><code>seq 1 100 | grep 5 &gt; /home/results
+<pre tabindex="0"><code>seq 1 100 | grep 5 &gt; /home/results
 wc -l &lt; /home/results
 sort -r /home/results | head -n 3
 </code></pre>
@@ -84,7 +83,7 @@ sort -r /home/results | head -n 3
 <p>Native pipelines run up to 32 commands in order. Each stage buffers up to 4096 bytes of UTF-8. Even seq 10000 | head exceeds that limit before head starts. Only the last command can change your working directory.</p>
 <p>Redirection saves the result after all commands succeed. You can use sort &lt; /home/results &gt; /home/results. If grep finds nothing, it reports an error and skips the save. Commands such as rm still act immediately.</p>
 <h3>Browse the recovery files</h3>
-<pre><code>tree /
+<pre tabindex="0"><code>tree /
 cd /docs
 ls
 cat agate/overview.md
@@ -95,13 +94,13 @@ cd -
 <p>The shell starts at /. A bare cd returns there. A successful cd saves the old directory for cd -. Failed lookups leave both directories intact. The root is read-only. It contains the license and the qdoc archive's pages, served from disk by chert.</p>
 <h3>Keep a note</h3>
 <p>Running cargo quartz mounts a separate writable volume at /home. The first command below replaces the file. The second appends another line.</p>
-<pre><code>echo hello &gt; /home/note
+<pre tabindex="0"><code>echo hello &gt; /home/note
 echo quartz &gt;&gt; /home/note
 cat /home/note
 </code></pre>
 <p>Quit QEMU, launch the same command again and read /home/note. The file survives a restart. The shell accepts names up to 31 UTF-8 bytes. Use wc with a filename to stream larger files. Input redirection and pipeline captures still have a 4096-byte limit.</p>
 <h3>Manage a directory</h3>
-<pre><code>cd /home
+<pre tabindex="0"><code>cd /home
 mkdir reports
 seq 1 600 &gt; reports/data
 cat reports/data
@@ -112,7 +111,7 @@ rmdir reports
 <p>The following project examples require hosted cleave.</p>
 <h3>Explore a project</h3>
 <p>Start cleave in the quartz workspace. Type help for the current command list or help tree for the arguments that tree accepts.</p>
-<pre><code>cd mica
+<pre tabindex="0"><code>cd mica
 ls -al
 tree -L 2
 cd -
@@ -120,7 +119,7 @@ cd -
 <p>The root has depth zero. A depth of two shows children and grandchildren. Use tree -d to show directories alone. Add -a to include hidden names. Each directory is sorted by name. A symbolic link shows its target and ends that branch, even when the target is a directory.</p>
 <p>Each session remembers its own directory. Use pushd to save the current directory while visiting another one. Use dirs to inspect the stack and popd to return. Running agate as a standalone program starts a fresh session.</p>
 <h3>Filter output</h3>
-<pre><code>find mica .rs | sort
+<pre tabindex="0"><code>find mica .rs | sort
 cat Cargo.toml | grep quartz | wc -l
 seq 1 20 | tail -n 4
 </code></pre>
@@ -128,7 +127,7 @@ seq 1 20 | tail -n 4
 <h3>Changing files</h3>
 <p>These commands operate on your host files with your permissions. Use rm for files and rmdir for empty directories. Neither descends into a directory. Use two dashes before a filename beginning with a dash.</p>
 <p>Cp copies a single regular file into a new file. Mv checks for an existing destination before renaming. Another process can create a file between that check and the rename. Avoid concurrent moves into the same path.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="providers"><small>Page 2</small><h2>Read-only filesystem providers</h2>
 <h3>Starting a session</h3>
 <p>Pass a directory handle to quartz_agate::native::Session::new. The session treats that directory as /. Parent steps cannot escape it.</p>
@@ -149,14 +148,10 @@ seq 1 20 | tail -n 4
 <p>The standard session connects the state grant to a dedicated ISA IDE controller. Chert exchanges a 4 KiB block with lattice through a private page. The shell only sees the separate catalog page. The separate machine repository retains sector access for pinned gem releases.</p>
 <p>Each mutable child carries its object slot, reuse generation and revision. File reads add 32 high offset bits and reject stale content revisions. Directory handles stay valid when their children change. Each shell mutation addresses one name in a directory and supplies up to 4096 bytes.</p>
 <p>Chert flushes private writes before replacing one of two root blocks and flushes again before acknowledging a save. A failed publication can leave the outcome unknown. Stop writing and remount before deciding whether to retry.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 
+
+</div></div>
 </main>
-<footer>
-  <strong>quartz</strong>
-  <a href="../architecture/">Architecture</a>
-  <a href="../libquartz/">ABI reference</a>
-  <a href="../contribute/">Contribute</a>
-</footer>
-</body>
-</html>
+<footer><strong>qdoc</strong><a href="../docs/index.html">Library</a><a href="../docs/design.html">Design Manual</a><a href="https://github.com/quartz-system/quartz/tree/main/docs">Source</a><a href="#main">Back to top ↑</a></footer>
+</body></html>

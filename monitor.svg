@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" fill="none">
+<title>quartz display</title>
+<desc>A satin aluminium monitor with a blue alpine lake on its screen and a small crystal engraved below.</desc>
+<defs>
+  <linearGradient id="foot" x2="0" y2="1">
+    <stop stop-color="#a1a6b2"/><stop offset=".72" stop-color="#dedfe6"/><stop offset="1" stop-color="#fafafe"/>
+  </linearGradient>
+  <linearGradient id="post" x2="0" y2="1">
+    <stop stop-color="#484e60"/><stop offset=".45" stop-color="#a2a7b4"/><stop offset=".9" stop-color="#e4e6ed"/><stop offset="1" stop-color="#bec2cf"/>
+  </linearGradient>
+  <linearGradient id="edge">
+    <stop stop-color="#818694"/><stop offset=".02" stop-color="#fbfcff"/><stop offset=".24" stop-color="#bfc5d3"/>
+    <stop offset=".66" stop-color="#9399a6"/><stop offset=".98" stop-color="#e5e8ef"/><stop offset="1" stop-color="#777e8b"/>
+  </linearGradient>
+  <linearGradient id="aluminium" x2=".97" y2=".25">
+    <stop stop-color="#e7eaf1"/><stop offset=".3" stop-color="#d7dbe5"/><stop offset=".72" stop-color="#c2c7d2"/><stop offset="1" stop-color="#aeb4c0"/>
+  </linearGradient>
+  <linearGradient id="rim" x2=".25" y2="1">
+    <stop stop-color="#464b59"/><stop offset=".24" stop-color="#242634"/><stop offset="1" stop-color="#161822"/>
+  </linearGradient>
+  <linearGradient id="sky" x2=".16" y2="1">
+    <stop stop-color="#182d80"/><stop offset=".47" stop-color="#5379d4"/><stop offset=".75" stop-color="#acc6f7"/><stop offset="1" stop-color="#ffe3cc"/>
+  </linearGradient>
+  <linearGradient id="lake" x2="0" y2="1">
+    <stop stop-color="#b1d5ff"/><stop offset=".32" stop-color="#598bdb"/><stop offset="1" stop-color="#23459e"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".8" y2=".8">
+    <stop stop-color="white" stop-opacity=".16"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="8"/></filter>
+  <clipPath id="screen"><rect x="62" y="32" width="596" height="316" rx="7"/></clipPath>
+  <path id="pine" d="M0 0l-5 15 3-2-6 12 4-2-6 12h20L4 23l4 2-6-12 3 2Z"/>
+  <g id="trees"><use href="#pine" transform="translate(0 9) scale(.75)"/><use href="#pine" x="11"/><use href="#pine" transform="translate(21 14) scale(.6)"/></g>
+</defs>
+<!-- A shallow base with a rolled front edge. -->
+<ellipse cx="363" cy="472" rx="164" ry="7" fill="#101738" opacity=".24" filter="url(#blur)"/>
+<path d="M213 461h294v6q0 6-10 6H223q-10 0-10-6Z" fill="url(#edge)" stroke="#7b8192"/>
+<path d="M271 436h178q8 0 14 3l40 18q12 7-8 7H225q-20 0-8-7l40-18q6-3 14-3Z" fill="url(#foot)" stroke="#959aaa"/>
+<path d="M217 462q2 2 10 2h266q8 0 10-2" stroke="#fff" stroke-width="2"/>
+<path d="M305 384h110l5 55q1 8 12 12H288q11-4 12-12Z" fill="url(#post)" stroke="#8e94a1"/>
+<path d="M306 389l-5 50q-1 8-11 11" stroke="#fff" opacity=".7"/>
+<!-- Machined enclosure, glass surround and lower lip. -->
+<rect x="43" y="16" width="634" height="382" rx="23" fill="url(#edge)" stroke="#777e8e" stroke-width="1.5"/>
+<rect x="44" y="14" width="632" height="381" rx="22" fill="url(#aluminium)" stroke="#a2aab9"/>
+<path d="M45 355V36q0-21 21-21h588q19 0 21 19" stroke="white" stroke-width="2"/>
+<path d="M46 361V36q0-19 20-19h588q20 0 20 19v325Z" fill="url(#rim)"/>
+<path d="M46 362h628" stroke="#fff" stroke-opacity=".8"/>
+<rect x="60" y="30" width="600" height="320" rx="9" fill="#10111c" stroke="#575c69"/>
+<g clip-path="url(#screen)">
+  <!-- Alpine wallpaper. The snow ridges echo the facets of the mark. -->
+  <path fill="url(#sky)" d="M62 32h596v218H62z"/>
+  <circle cx="485" cy="150" r="43" fill="#fff5d9"/>
+  <path fill="#e2edff" opacity=".63" d="M75 133l97-5 93 5zm322 38 99-4 76 4zm58 7 91-4 97 4zM284 98l81-4 48 4z"/>
+  <path fill="#859bda" d="M62 213l106-46 92 24 79-43 78 47 36-15 49 22 94-64 62 27v86H62Z"/>
+  <path fill="#506fc2" d="M62 214l86-63 32 9 43-36 17 4 32-36 19 17 13-6 54 59 20-6 68 57 55-21 72 49H62Z"/>
+  <path fill="#ecf4ff" d="M139 158l9-7 32 9 43-36 17 4 32-36 19 17 13-6 54 59-49-35 7 23-28-30-17 13-13-6-34 32 6-20-44 30Z"/>
+  <path fill="#b9d1fc" d="M272 92l19 17 13-6 54 59-49-35 7 23-28-30-17 13 10-17zm-49 32 17 4-10 11-44 30Z"/>
+  <path fill="#344fa4" d="M165 231l89-60 34-51 13 58 28 15-7-34 46 51 51 25Z"/>
+  <path fill="#284392" d="M658 124l-50 24-31 30-33 3-46 32-119 30h279Z"/>
+  <path fill="#1b327e" d="M62 147l64 38 46 7 55 28 131 23H62Z"/>
+  <path fill="url(#lake)" d="M62 241h596v107H62z"/>
+  <path fill="#385fb6" opacity=".56" d="M184 242l70 47 32 41 29-47 86-41Z"/>
+  <path fill="#183579" opacity=".68" d="M62 241h284l-140 29-84 44-60 6zm596 0H404l111 28 26 20 117 27Z"/>
+  <path stroke="#e1ebff" stroke-linecap="round" opacity=".76" d="M186 245h353m-169 6h73m-139 4h60m29 4h68m-25 6h39m-166 3h96m-130 10h61m31 2h28m16 8h72m-161 9h58m-11 14h68m32-7h39m-199 18h88"/>
+  <g fill="#122563">
+    <path d="M62 201l77 30 132 18-209 12zm596-24-78 38-53 18-71 11h202Z"/>
+    <use href="#trees" x="62" y="184"/><use href="#trees" x="90" y="197"/>
+    <use href="#trees" transform="translate(121 210) scale(.7)"/>
+    <use href="#trees" transform="translate(146 219) scale(.52)"/>
+    <use href="#trees" transform="translate(545 211) scale(.6)"/>
+    <use href="#trees" x="570" y="189"/><use href="#trees" x="598" y="181"/>
+    <use href="#trees" transform="translate(626 153) scale(1.35)"/>
+  </g>
+  <g fill="#0e1d50">
+    <path d="M62 278l125 42 125 28H62zm596 7-82 24-117 39h199Z"/>
+    <use href="#trees" transform="translate(64 203) scale(2.7)"/>
+    <use href="#trees" transform="translate(123 242) scale(2.2)"/>
+    <use href="#trees" transform="translate(169 279) scale(1.45)"/>
+    <use href="#trees" x="208" y="297"/>
+    <use href="#trees" transform="translate(535 292) scale(1.1)"/>
+    <use href="#trees" transform="translate(568 257) scale(1.9)"/>
+    <use href="#trees" transform="translate(607 213) scale(2.7)"/>
+  </g>
+  <path fill="url(#glass)" d="M62 32h400L120 348H62Z"/>
+</g>
+<g transform="translate(348 366) scale(0.375)">
+<path fill="#444e66" d="M32 2 54 20V43L32 62 10 43V20Z"/>
+<path fill="#79839c" d="M10 20 32 2 21 26V47L10 43Z M43 26 32 2 54 20Z M21 47H43L32 62Z"/>
+</g>
+<rect x="636" y="376" width="14" height="5" rx="2.5" fill="#546171"/>
+<rect x="638" y="377" width="10" height="3" rx="1.5" fill="#89f6bf"/>
+</svg>

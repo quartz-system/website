@@ -5,50 +5,59 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>qdoc · quartz documentation</title>
 <meta name="description" content="Read The quartz Book or look up commands, mica language rules and libquartz interfaces.">
-<link rel="icon" href="/mark.svg">
-<link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/home.css">
-<style>
-body > main { max-width: 46rem; margin: 3rem auto }
-h1 { font-size: clamp(2.4rem,7vw,3.4rem) }
-h2 { font-size: 1.6rem; margin: 2.4rem 0 1rem }
-p { color: var(--muted); margin: .4rem 0 }
-.read { display: block; margin: 1.6rem 0; padding: 1.4rem; border-radius: 1rem; background: #e7ebfb; box-shadow: inset 0 1px #ffffffb0, 0 2px 4px #24295512 }
-.read strong { display: block; font-size: 1.6rem; margin: .35rem 0 }
-.read span { color: #333d64; font-weight: 400 }
-ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 1rem; background: white; box-shadow: 0 2px 5px #2023480b }
-li { padding: 1rem 1.3rem }
-li + li { border-top: 1px solid var(--line) }
-</style>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../mast.css">
+<link rel="stylesheet" href="../publication.css">
+<link rel="stylesheet" href="../docs/reading.css">
 </head>
 <body>
-<header>
-<a class="brand" href="https://quartz-os.org/"><img src="/mark.svg" width="25" height="29" alt="">quartz</a>
-<a href="/book/">Book</a>
-<a href="#reference">Reference</a>
-<a href="https://github.com/quartz-system/quartz/tree/main/docs">Source</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="wordmark" href="https://quartz-os.org/"><img src="../mark.svg" width="30" height="37" alt="">quartz</a>
+  <nav aria-label="Main">
+    <details><summary aria-controls="destinations">Menu</summary></details>
+    <div id="destinations">
+      <a href="https://quartz-os.org/">Overview</a>
+      <a href="https://store.quartz-os.org/">Applications</a>
+      <a href="https://docs.quartz-os.org/" aria-current="page">Documentation</a>
+      <a href="https://quartz-os.org/journal.html">Journal</a>
+      <a href="https://quartz-os.org/project.html">Project</a>
+      <a href="https://quartz-os.org/download.html">Download</a>
+    </div>
+  </nav>
 </header>
-<main>
-<small>qdoc</small>
-<h1>quartz documentation</h1>
-<p>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</p>
-<a class="read" href="/book/"><small>Start here</small><strong>The quartz Book →</strong>
-<span>Start with one editor on two systems. Learn how quartz connects programs to resources, then explore what travels inside a gem.</span></a>
-<h2 id="reference">Development preview</h2>
-<ul>
-<li><a href="/guide.html#gems">Inside a single-file gem</a><p>Explore a working example and see how editing affects verification.</p></li>
-<li><a href="/guide.html#scope">Application access</a><p>See how the launcher grants access to a document.</p></li>
-</ul>
-<h2>Earlier reference manuals</h2>
-<p>These describe an earlier implementation. Commands and interfaces may differ from the current development tree.</p>
-<ul>
-<li><a href="/agate/">agate commands</a><p>List a folder, read a file or filter command output.</p></li>
-<li><a href="/mica/">mica language and shell</a><p>Look up expressions, pattern matching and shell shorthand.</p></li>
-<li><a href="/libquartz/">libquartz API and ABI</a><p>Find interface revisions, handle layouts and calling conventions.</p></li>
-<li><a href="/quartz/">Native system and hardware</a><p>Check the boot profile, graphics support and system architecture.</p></li>
-</ul>
-<h2>Read offline</h2>
-<p>In a local quartz checkout, open <code>docs/reference/gems.md</code> and <code>docs/reference/launch.md</code> for the guides that match your revision.</p>
+<main id="main">
+<div class="library">
+<div class="cover">
+<div>
+<p class="folio">qdoc &nbsp; / &nbsp; Documentation</p>
+<h1>The quartz <em>Book</em></h1>
+<p>What does a text editor need to open one document? Follow a small application from its first request to a saved file, and learn how quartz connects programs to resources.</p>
+<a href="../book/index.html">Read the Book →</a></div>
+<img src="../docs/handbook.svg" width="220" height="240" alt="">
+</div>
+<section id="reference"><h2>Field guide</h2>
+<dl>
+<dt><a href="../guide.html#linux">Install on Linux</a></dt><dd>Choose a package, verify it and update or remove the framework.</dd>
+<dt><a href="../guide.html#xonotic">Play Xonotic</a></dt><dd>Run the game, join a match and find your player profile.</dd>
+<dt><a href="../guide.html#gems">Inside a gem</a></dt><dd>Inspect a private library or replace a map. See what happens to the signature.</dd>
+<dt><a href="../guide.html#scope">Access and scopes</a></dt><dd>Trace a document from the launcher to an application.</dd>
+<dt><a href="../guide.html#native">Native quartz</a></dt><dd>Boot the developer preview and try the QEMU demo.</dd>
+</dl></section>
+<section><h2>For contributors</h2>
+<dl><dt><a href="../docs/design.html">Design Manual</a></dt><dd>Choose type, draw icons, write instructions and check accessibility.</dd>
+<dt><a href="https://github.com/quartz-system/quartz/tree/main/docs/reference">Developer guides ↗</a></dt><dd>Read the current source guides to Mica recipes, launch, profiles and gems.</dd></dl></section>
+<section id="archive"><div><h2>Earlier manuals</h2><p>These describe earlier designs. Commands and interfaces may differ from the preview.</p></div>
+<dl>
+<dt><a href="../architecture/index.html">Architecture</a></dt><dd>How the desktop, framework and kernel fit together.</dd>
+<dt><a href="../agate/index.html">agate commands</a></dt><dd>Shell commands and filesystem providers.</dd>
+<dt><a href="../mica/index.html">Mica</a></dt><dd>Language, expressions and shell syntax.</dd>
+<dt><a href="../libquartz/index.html">libquartz</a></dt><dd>API, ABI and calling conventions.</dd>
+<dt><a href="../quartz/index.html">Native hardware</a></dt><dd>Boot profiles, graphics and storage.</dd>
+</dl></section>
+<section><h2>Read offline</h2><p>Open <code>docs/index.html</code> in the website checkout to read this library offline. In a quartz checkout, open <code>docs/reference/</code> for guides matching your revision.</p></section>
+</div>
 </main>
-</body>
-</html>
+<footer><strong>qdoc</strong><a href="../docs/index.html">Library</a><a href="../docs/design.html">Design Manual</a><a href="https://github.com/quartz-system/quartz/tree/main/docs">Source</a><a href="#main">Back to top ↑</a></footer>
+</body></html>

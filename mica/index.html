@@ -6,36 +6,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>mica language specification · qdoc</title>
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../fonts.css">
-<link rel="stylesheet" href="../home.css">
-<style>
-body > main { max-width: 39rem; margin: 3.2rem auto; line-height: 1.68 }
-h1 { font-size: clamp(2.3rem,7vw,3.6rem) }
-h2 { margin: .5rem 0 1.3rem; font-size: clamp(1.75rem,5vw,2.3rem) }
-h3 { margin: 2rem 0 .6rem; font-size: 1.28rem }
-article { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.7rem }
-p { color: #36363e; overflow-wrap: anywhere }
-nav { background: white; padding: .8rem 1.5rem; border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 3px 6px #20234809 }
-ol { padding-left: 1.4rem; margin: 0 }
-li { padding: .38rem .35rem }
-li::marker { color: var(--muted); font-variant-numeric: tabular-nums }
-pre { background: #ebedf6; padding: 1rem; overflow: auto; white-space: pre }
-article > a { font-size: .88rem }
-@media print { header, footer, article > a { display: none } article { break-before: page } h3 { break-after: avoid } }
-</style>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../mast.css">
+<link rel="stylesheet" href="../publication.css">
+<link rel="stylesheet" href="../docs/reading.css">
 </head>
 <body>
-<header>
-  <a class="brand" href="../docs/"><img src="../mark.svg" width="25" height="29" alt="">qdoc</a>
-  <a href="../book/">Book</a>
-  <a href="../docs/#reference">Reference</a>
-  <a href="https://github.com/quartz-system/quartz/tree/main/docs">Source</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="wordmark" href="https://quartz-os.org/"><img src="../mark.svg" width="30" height="37" alt="">quartz</a>
+  <nav aria-label="Main">
+    <details><summary aria-controls="destinations">Menu</summary></details>
+    <div id="destinations">
+      <a href="https://quartz-os.org/">Overview</a>
+      <a href="https://store.quartz-os.org/">Applications</a>
+      <a href="https://docs.quartz-os.org/" aria-current="page">Documentation</a>
+      <a href="https://quartz-os.org/journal.html">Journal</a>
+      <a href="https://quartz-os.org/project.html">Project</a>
+      <a href="https://quartz-os.org/download.html">Download</a>
+    </div>
+  </nav>
 </header>
-<main>
-<small>quartz documentation · Draft</small>
-<h1>mica language specification</h1>
-<p>Earlier project notes. See the <a href="/guide.html">field guide</a> for the current preview.</p>
-<nav aria-label="Contents"><ol>
+<main id="main">
+<div class="qnav"><a href="../docs/index.html">qdoc</a> / Earlier manuals</div>
+<div class="reader">
+<nav id="contents" aria-label="Contents"><strong>Contents</strong><details><summary aria-controls="chapters-list">Contents</summary></details><ol id="chapters-list">
 <li><a href="#overview">A first mica program</a></li>
 <li><a href="#reader">Reading source</a></li>
 <li><a href="#evaluation">Evaluation and scope</a></li>
@@ -46,12 +41,16 @@ article > a { font-size: .88rem }
 <li><a href="#runner">Portable scripts</a></li>
 <li><a href="#native">Native mica</a></li>
 </ol></nav>
+<div class="chapters">
+<h1>Mica language specification</h1>
+<p class="note">Archived edition. See the <a href="../guide.html">field guide</a> for the current preview.</p>
+
 <article id="overview"><small>Page 1</small><h2>A first mica program</h2>
 <h3>Scope</h3>
 <p>This draft specifies the first hosted mica interpreter. The words must and must not describe requirements for an implementation. The mica test suite reads the examples directly from this book.</p>
 <h3>A counter that accepts events</h3>
 <p>A counter takes its current value and a description of an event. A successful step returns the next value. The caller decides whether to keep it.</p>
-<pre><code>(def step
+<pre tabindex="0"><code>(def step
   (fn (count event)
     (match event
       ([add (?n integer)] (list 'ok (+ count n)))
@@ -59,7 +58,7 @@ article > a { font-size: .88rem }
       (_ [error invalid-event]))))
 </code></pre>
 <p>Try these calls in order after defining step.</p>
-<pre><code>(step 40 [add 2])
+<pre tabindex="0"><code>(step 40 [add 2])
 (step 40 [add "2"])
 (step 40 [reset])
 </code></pre>
@@ -67,11 +66,11 @@ article > a { font-size: .88rem }
 <h3>Reading the specification</h3>
 <p>Start with reader for syntax and evaluation for execution order. The patterns page defines the question mark in the example. The values page lists the initial bindings. Each example has a stable ID for future conformance tests.</p>
 <p>This core uses explicit parentheses. Layout, interactive command shorthand and the JIT will target the same behavior. Modules, host I/O and quartz resource bindings are outside this draft.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="reader"><small>Page 2</small><h2>Reading source</h2>
 <h3>Source</h3>
 <p>Read UTF-8. Spaces, tabs, CR and LF separate tokens outside strings. A semicolon starts a comment through the end of the line. Parentheses, brackets, double quotes, apostrophes and semicolons delimit tokens. Commas, braces and backticks are reserved outside strings and comments. A name is case sensitive. No Unicode normalization occurs.</p>
-<pre><code>source     = form*
+<pre tabindex="0"><code>source     = form*
 form       = atom | "(" form* ")" | "[" form* "]" | "'" form
 atom       = integer | boolean | string | symbol
 integer    = ("+" | "-")? digit+
@@ -80,7 +79,7 @@ digit      = "0" ... "9"
 </code></pre>
 <p>Read a maximal token before classifying it. An integer uses decimal ASCII digits and must fit signed 64 bits. A sign alone is a symbol. A symbol is any remaining nonempty token without delimiters, reserved characters, whitespace or control characters. For example, 12ms is a symbol.</p>
 <p>Strings use double quotes. The available escapes are shown below, in order, for a quote, a backslash, newline, carriage return and tab. Reject unescaped control characters and unknown escapes.</p>
-<pre><code>"\""
+<pre tabindex="0"><code>"\""
 "\\"
 "\n"
 "\r"
@@ -89,20 +88,20 @@ digit      = "0" ... "9"
 <h3>Grouping</h3>
 <p>A nonempty parenthesized form is a call or a special form in expression position. Empty parentheses are valid as a parameter list and as quoted data. Reject them as an expression. An apostrophe abbreviates quote around exactly one following form.</p>
 <p>In expression position a bracketed block constructs literal data recursively. Symbols keep their names. Nested parentheses and brackets inside the data both describe blocks. An apostrophe inside data contributes the two-element form containing the symbol quote and its operand. In pattern position brackets instead describe a shape. Keep this distinction until expansion.</p>
-<pre><code>(def n 7)
+<pre tabindex="0"><code>(def n 7)
 [n (+ 1 2)]
 (list n (+ 1 2))
 </code></pre>
 <p>The second form yields [n [+ 1 2]]. The third yields [7 3].</p>
 <h3>Diagnostics</h3>
 <p>Keep a source span for each form. Report one-based lines and one-based UTF-8 byte columns. Reject mismatched delimiters at the closer and report an unmatched opener at end of file. At an interactive prompt incomplete input may request another line. Grouping never depends on name lookup.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="evaluation"><small>Page 3</small><h2>Evaluation and scope</h2>
 <h3>Bindings</h3>
 <p>Evaluate top-level forms in order. Read and validate each complete form before running it. A definition introduces a top-level binding and returns its value. Publish it only after successful evaluation. A failed definition leaves a previous binding intact.</p>
 <p>Names resolve to the nearest lexical binding. A function captures the bindings visible when it is defined. Redefinition affects subsequent lookup. A direct function definition may refer to itself in its body. Other forward references and unbound names are errors. Bindings are immutable.</p>
 <h3>Five core forms</h3>
-<pre><code>(quote datum)
+<pre tabindex="0"><code>(quote datum)
 (if condition consequent alternative)
 (fn (parameter ...) body ...)
 (def name expression)
@@ -114,19 +113,19 @@ digit      = "0" ... "9"
 <p>Evaluate the operator first and arguments once from left to right. For a dynamic call, check callability and arity after evaluating the arguments. Check parameter constraints before entering the body. Each user function accepts exactly its declared number of arguments. The primitive list accepts any number of arguments.</p>
 <p>The last body expression is a tail position. Tail position passes through the selected branch of if or match, the last expression of begin and the body of let. Tail calls must use bounded control stack space.</p>
 <h3>Abbreviations</h3>
-<pre><code>(def (twice x) (+ x x))
+<pre tabindex="0"><code>(def (twice x) (+ x x))
 (let (n 21) (twice n))
 </code></pre>
 <p>The same program with both abbreviations expanded follows.</p>
-<pre><code>(def twice (fn (x) (+ x x)))
+<pre tabindex="0"><code>(def twice (fn (x) (+ x x)))
 ((fn (n) (twice n)) 21)
 </code></pre>
 <p>Let accepts one binding and a nonempty body. Evaluate the initializer in the outer scope. Short function headers accept the same parameters as fn.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="patterns"><small>Page 4</small><h2>Patterns and contracts</h2>
 <h3>Ordered selection</h3>
 <p>Match takes a subject and one or more clauses. A clause is a parenthesized pattern followed by a nonempty body. Evaluate the subject once. Try clauses in source order. Failed attempts leave no bindings behind. A successful clause introduces its bindings only in that body.</p>
-<pre><code>(def (classify x)
+<pre tabindex="0"><code>(def (classify x)
   (match x
     (0 'zero)
     ((?n integer) 'other-integer)
@@ -134,12 +133,12 @@ digit      = "0" ... "9"
 </code></pre>
 <p>The first matching clause wins. Calling classify with 0 yields the symbol zero. Once a clause is selected, a fault in its body propagates immediately. Exhausting the clauses is a match fault.</p>
 <h3>Pattern vocabulary</h3>
-<pre><code>pattern = "_" | "?name" | "(?name kind)" | literal | "[" pattern* "]"
+<pre tabindex="0"><code>pattern = "_" | "?name" | "(?name kind)" | literal | "[" pattern* "]"
 kind    = integer | boolean | string | symbol | block | function
 </code></pre>
 <p>An underscore ignores the subject. A binding begins with a question mark followed by a valid binding name. A constrained binding first checks the kind. Literal integers, booleans, strings and bare symbols match themselves. A block pattern requires an exact length and a match at each position. No pattern executes user code. Reject unknown kinds and duplicate binders within one pattern or parameter list.</p>
 <p>An ordinary function parameter is a binding name. A constrained parameter uses the same parenthesized binder as a pattern. A mismatch at entry is a contract fault. Only clause selection retries after a mismatch.</p>
-<pre><code>(def (inc (?n integer)) (+ n 1))
+<pre tabindex="0"><code>(def (inc (?n integer)) (+ n 1))
 (def (decode x)
   (match x
     ([inc (?v integer)] (list 'ok (inc v)))
@@ -148,12 +147,12 @@ kind    = integer | boolean | string | symbol | block | function
 <h3>Static and dynamic checks</h3>
 <p>Reject a direct primitive or constrained call when a literal argument has a provably incompatible kind on a reachable path. Check unknown arguments at runtime. Matching establishes the kind of the bound value for the selected body. An implementation may omit a redundant guard only when its assumptions still hold for the called definition.</p>
 <p>Never reject a pattern merely because one subject fails to match it. Do not evaluate either branch to decide which code is reachable. Syntax and binding errors apply even to unused branches. A literal boolean condition lets the checker skip type obligations in the unselected branch. General exhaustiveness analysis and checked modules are deferred.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="values"><small>Page 5</small><h2>Values and primitives</h2>
 <h3>Values</h3>
 <p>The six kinds are integer, boolean, string, symbol, block and function. Integers range from −9223372036854775808 through 9223372036854775807. Strings contain Unicode text. A symbol denotes its spelling. Blocks are immutable ordered sequences with constant-time length and indexing. A function is a callable value with lexical bindings or a host primitive.</p>
 <h3>Initial primitive bindings</h3>
-<pre><code>(+ a b)          integer addition
+<pre tabindex="0"><code>(+ a b)          integer addition
 (- a b)          integer subtraction
 (* a b)          integer multiplication
 (= a b)          equality
@@ -167,19 +166,19 @@ kind    = integer | boolean | string | symbol | block | function
 <h3>Outcomes</h3>
 <p>A fallible library operation may return [ok value] or [error reason]. Both are ordinary blocks. An absence can be represented by [none]. No tag automatically changes control flow. In a literal block, value and reason are symbols. Use list to insert evaluated expressions.</p>
 <p>A language fault stops the current evaluation. Report the cause and source location. The hosted prompt must accept another submission after an ordinary evaluation fault. Completed effects remain visible. A correct implementation keeps all reachable values alive across collection.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="conformance"><small>Page 6</small><h2>Conformance cases</h2>
 <h3>Reading these cases</h3>
 <p>Run each example in a fresh session. Forms within one example share bindings. The prose gives the expected result of the last form unless stated otherwise. The mica tests run these cases without shell bindings. qdoc only displays them.</p>
 <h3>Captured definitions</h3>
-<pre><code>(def offset 2)
+<pre tabindex="0"><code>(def offset 2)
 (def (shift x) (+ x offset))
 (def offset 100)
 (shift 40)
 </code></pre>
 <p>Expect 42. The closure retains its original binding. A collection before the last call must preserve it.</p>
 <h3>Proper tail calls</h3>
-<pre><code>(def (down n)
+<pre tabindex="0"><code>(def (down n)
   (if (= n 0)
       0
       (down (- n 1))))
@@ -187,39 +186,39 @@ kind    = integer | boolean | string | symbol | block | function
 </code></pre>
 <p>Expect 0 with bounded control stack use.</p>
 <h3>Failed binding and clause order</h3>
-<pre><code>(match [left 7]
+<pre tabindex="0"><code>(match [left 7]
   ([?x 0] x)
   ([left ?x] x)
   (_ false))
 </code></pre>
 <p>Expect 7. The unsuccessful first clause cannot leak its binding of x.</p>
 <h3>A fault is final</h3>
-<pre><code>(match 9223372036854775807
+<pre tabindex="0"><code>(match 9223372036854775807
   ((?n integer) (+ n 1))
   (_ 0))
 </code></pre>
 <p>Expect an overflow fault at the addition. The fallback must never run.</p>
 <h3>Evaluation order</h3>
-<pre><code>(list (at [] 0) (+ 9223372036854775807 1))
+<pre tabindex="0"><code>(list (at [] 0) (+ 9223372036854775807 1))
 </code></pre>
 <p>Expect an index fault in the first argument. Do not move the later overflow ahead of that lookup.</p>
 <h3>Untaken branch</h3>
-<pre><code>(if true 42 (+ 1 "wrong"))
+<pre tabindex="0"><code>(if true 42 (+ 1 "wrong"))
 </code></pre>
 <p>Expect 42. The second branch has valid syntax and bindings but is unreachable.</p>
 <h3>Static and dynamic rejection</h3>
-<pre><code>(+ 1 "2")
+<pre tabindex="0"><code>(+ 1 "2")
 </code></pre>
 <p>Reject the literal string before execution. Report line 1, column 6.</p>
-<pre><code>(def (add-one x) (+ x 1))
+<pre tabindex="0"><code>(def (add-one x) (+ x 1))
 (add-one "2")
 </code></pre>
 <p>The definition is valid. Reject the call with a type diagnostic pointing to the use of x in the addition. A compiler that proves the mismatch may diagnose the call earlier. Neither engine may convert the string into 2.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="hosted"><small>Page 7</small><h2>Using cleave</h2>
 <h3>One session</h3>
 <p>Run cargo run -q -p quartz-cleave from the quartz workspace. Try these lines in order. The first command changes the directory seen by entries. The last call changes it back.</p>
-<pre><code>cd mica
+<pre tabindex="0"><code>cd mica
 (current-directory)
 (entries)
 tree -L 1
@@ -228,13 +227,13 @@ tree -L 1
 <p>Entries returns a block tagged ok containing the names in sorted order. Command takes a command name followed by individual arguments. It accepts symbols, strings and integers. A successful command returns a block tagged ok with its UTF-8 output. On failure the tag is error and the second element is a message. Print writes its arguments to the terminal and returns an empty block.</p>
 <h3>Shorthand</h3>
 <p>Cleave builds mica calls from words and passes each stage as a block. Shorthand stops on errors. The explicit pipeline binding returns a tagged result that a program can inspect. Quotes keep spaces and pipes inside a word. The two lines below run the same filters.</p>
-<pre><code>seq 1 20 | tail -n 4
+<pre tabindex="0"><code>seq 1 20 | tail -n 4
 (pipeline [seq 1 20] [tail "-n" 4])
 </code></pre>
 <p>Up to 32 stages run concurrently. An upstream stage gets its own copy of the directory state. Only the last stage can change the session directory. Output may appear before a different stage fails. A reader such as head can close its pipe early. The command binding still limits captured text to 8 MiB. Pipelines stream bytes directly.</p>
 <h3>Writing a script</h3>
 <p>Save this example as report.qs and run cleave report.qs. It prints two numbers and then the word done.</p>
-<pre><code>def limit (+ 1 2)
+<pre tabindex="0"><code>def limit (+ 1 2)
 fn report n
   if (&lt; n limit)
     echo $n
@@ -249,31 +248,31 @@ end
 <p>Def binds a top-level name to one mica expression. A function captures bindings when defined. For visits each element of a block in order. If requires a boolean. End closes the innermost block. Indentation is optional.</p>
 <p>In command arguments, a dollar sign followed by a name occupies a whole word. Double quotes allow expansion. Single quotes preserve literal text. An expanded value stays one argument even when it contains spaces or pipes. Call invokes a mica function with these same argument rules. Ordinary words are text. Use explicit mica calls for computed arguments.</p>
 <h3>File input and output</h3>
-<pre><code>echo first &gt; report.txt
+<pre tabindex="0"><code>echo first &gt; report.txt
 echo second &gt;&gt; report.txt
 cat &lt; report.txt | wc -l
 </code></pre>
 <p>The single output marker creates a new file and fails if it already exists. The double marker appends. Choose an output file separate from all inputs. Input defaults to an empty stream. Paths use the session directory.</p>
 <h3>Handling a command failure</h3>
-<pre><code>(match (command 'cat "notes.txt")
+<pre tabindex="0"><code>(match (command 'cat "notes.txt")
   ([ok ?text] (print text))
   ([error ?reason] (print "Could not read notes" reason)))
 </code></pre>
 <h3>Running files</h3>
 <p>Use cleave -e for explicit mica source or pass a file ending in .mica. Both print the last result. Use cleave -c for a mixed script or pass a file with a different suffix. A line beginning with a parenthesis, opening square bracket, single quote or semicolon starts mica input. Incomplete forms continue on the next line. A failed shorthand command stops a script. Type exit to leave the interactive session.</p>
 <p>Scripts can modify host files. Run only scripts you trust.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="runner"><small>Page 8</small><h2>Portable scripts</h2>
 <h3>Running portable scripts</h3>
 <p>The standalone mica executable reads explicit forms from a file. It runs without cleave or agate. Only run trusted scripts. They can read and write files and start other programs with your account's permissions.</p>
 <p>Save these forms in show.mica and run mica show.mica one "two words".</p>
-<pre><code>(print (args))
+<pre tabindex="0"><code>(print (args))
 (print (host))
 </code></pre>
 <p>Args returns the arguments following the filename as a block of strings. Print writes a line. Results of other expressions stay silent. Fail takes a message and ends the script with a failure status.</p>
 <h3>Files and names</h3>
 <p>Include reads a literal filename relative to the containing file. It shares bindings with the caller. Use it at the top level. The nesting limit is 32 files. Other relative paths use the process working directory.</p>
-<pre><code>(def folder (path "target" "example"))
+<pre tabindex="0"><code>(def folder (path "target" "example"))
 (mkdir folder)
 (def report (path folder "report.txt"))
 (write-text report "ready")
@@ -281,23 +280,23 @@ cat &lt; report.txt | wc -l
 </code></pre>
 <p>Path joins components using host rules. Absolute resolves a path against the working directory. Exe adds the executable suffix used on this host. Mkdir creates missing parents. Copy and write-text replace existing files. Concat joins strings without separators. Words splits text at whitespace.</p>
 <h3>Child processes</h3>
-<pre><code>(def cargo (env "CARGO" "cargo"))
+<pre tabindex="0"><code>(def cargo (env "CARGO" "cargo"))
 (set-env "CARGO_TARGET_DIR" (absolute "target"))
 (run cargo ["build" "--locked" "-p" "quartz-kit"])
 </code></pre>
 <p>Env reads a variable with a fallback. Set-env overrides it for this script and its children. Run passes each string as one argument. A block contributes one argument per item. No command interpreter processes the text.</p>
 <p>Run inherits the terminal. Capture returns standard output as UTF-8. Both stop the script on a failed command. Attempt returns a block containing a success boolean, standard output and standard error. Failure to start a program always stops the script.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="native"><small>Page 9</small><h2>Native mica</h2>
 <p>Run cargo quartz mica and enter these lines separately. The second returns 81.</p>
-<pre><code>(def (square x) (* x x))
+<pre tabindex="0"><code>(def (square x) (* x x))
 (square 9)
 </code></pre>
 <p>The .. prompt means the reader needs another line. Backspace edits the current line. Ctrl+U cancels the whole entry. Input accepts printable ASCII and up to 512 bytes per entry, including continuation newlines. An oversized entry is discarded when you press Enter.</p>
 <p>Use (ticks) to read the kernel tick count. Try (print "hello" (ticks)) to write a line. The prompt also displays the return value, an empty block for print. The read-only root contains LICENSE and the qdoc pages. Try tree /, cd /docs and ls. Use (current-directory) to get the path and (entries) to get the names as a tagged block. Cat reads one or more text files within the capture limit. There is no host disk access.</p>
 <h3>Shell shorthand</h3>
 <p>Type help to see the commands available on quartz. The same reader runs here and in hosted cleave. It translates shorthand to mica forms. Both ways of writing a program use the same definitions.</p>
-<pre><code>echo hello
+<pre tabindex="0"><code>echo hello
 def n 8
 (* n n)
 (def answer 42)
@@ -310,12 +309,12 @@ end
 <p>Try seq 1 100 | grep 5 &gt; /home/results and wc -l &lt; /home/results. Use &gt;&gt; to append. See the agate overview for pipeline limits. The explicit form (pipeline [seq 1 5] [wc "-l"]) prints 5 and returns [ok []].</p>
 <h3>Calling agate</h3>
 <p>Use command to collect output as a value. The first form shows the native catalog. The second returns a block containing ok and the text of the descending sequence. The last displays the catalog as lines.</p>
-<pre><code>(command 'help)
+<pre tabindex="0"><code>(command 'help)
 (command 'seq 5 -2 1)
 (print (at (command 'help) 1))
 </code></pre>
 <p>Pass words as symbols, strings or integers. No shell reinterprets them. Each entry can capture 4,096 bytes across calls to command. A capture that runs out of space discards partial output and returns an error block. Use match to handle failures before printing the result.</p>
-<pre><code>(match (command 'which 'tree)
+<pre tabindex="0"><code>(match (command 'which 'tree)
   ([ok ?path] (print path))
   ([error ?reason] (print "tree unavailable" reason)))
 </code></pre>
@@ -324,13 +323,13 @@ end
 <p>Each entry gets 65,536 expression evaluations across all its forms. Tail calls count toward that budget. Nested evaluation stops above depth 32. Print and displayed results share 4,096 bytes of output.</p>
 <p>Try (def (spin) (spin)) and then (spin). After the evaluation limit error, try (square 9) again. Earlier definitions survive. An interrupted definition leaves its previous binding in place. Output already printed and other completed effects remain visible.</p>
 <h3>Files at the prompt</h3>
-<pre><code>echo 'def n 20' &gt; /home/report.mica
+<pre tabindex="0"><code>echo 'def n 20' &gt; /home/report.mica
 echo 'seq 1 $n | wc -l' &gt;&gt; /home/report.mica
 source /home/report.mica
 (include "/home/report.mica")
 </code></pre>
 <p>Source and include share your definitions and directory, even on error. Use include for spaces in paths. For fresh bindings, try either call below.</p>
-<pre><code>echo '(print (args))' &gt; /home/show.mica
+<pre tabindex="0"><code>echo '(print (args))' &gt; /home/show.mica
 mica /home/show.mica "two words" 7
 (mica "/home/show.mica" "two words" 7)
 </code></pre>
@@ -339,14 +338,10 @@ mica /home/show.mica "two words" 7
 <p>Run an installed gem by name. Pass a path when the app needs a document. For a gem with a headless entry point, use start name. Run jobs to list active jobs and stop name to end one. Each session can run one job per name. A successful start confirms launch. An app that needs a terminal may exit immediately.</p>
 <h3>Memory pressure</h3>
 <p>The 128 KiB heap stops evaluation at 80 KiB of live data and refuses definitions at 48 KiB. Fragmentation can cause earlier failures. Redefine large values to release them. Closures may keep them alive. A restart clears all definitions. Press Ctrl+C to quit QEMU.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 
+
+</div></div>
 </main>
-<footer>
-  <strong>quartz</strong>
-  <a href="../architecture/">Architecture</a>
-  <a href="../libquartz/">ABI reference</a>
-  <a href="../contribute/">Contribute</a>
-</footer>
-</body>
-</html>
+<footer><strong>qdoc</strong><a href="../docs/index.html">Library</a><a href="../docs/design.html">Design Manual</a><a href="https://github.com/quartz-system/quartz/tree/main/docs">Source</a><a href="#main">Back to top ↑</a></footer>
+</body></html>

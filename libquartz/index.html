@@ -6,41 +6,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>libquartz 0.1 · qdoc</title>
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../fonts.css">
-<link rel="stylesheet" href="../home.css">
-<style>
-body > main { max-width: 39rem; margin: 3.2rem auto; line-height: 1.68 }
-h1 { font-size: clamp(2.3rem,7vw,3.6rem) }
-h2 { margin: .5rem 0 1.3rem; font-size: clamp(1.75rem,5vw,2.3rem) }
-h3 { margin: 2rem 0 .6rem; font-size: 1.28rem }
-article { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.7rem }
-p { color: #36363e; overflow-wrap: anywhere }
-nav { background: white; padding: .8rem 1.5rem; border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 3px 6px #20234809 }
-ol { padding-left: 1.4rem; margin: 0 }
-li { padding: .38rem .35rem }
-li::marker { color: var(--muted); font-variant-numeric: tabular-nums }
-pre { background: #ebedf6; padding: 1rem; overflow: auto; white-space: pre }
-.comparison { overflow-x: auto; margin: 1.4rem 0 }
-.comparison table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.4 }
-.comparison :is(th,td) { text-align: left; padding: .65rem .45rem; border-bottom: 1px solid var(--line) }
-.comparison th { font-weight: 600 }
-.comparison thead { background: #ebedf6 }
-article > a { font-size: .88rem }
-@media print { header, footer, article > a { display: none } article { break-before: page } h3 { break-after: avoid } }
-</style>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../mast.css">
+<link rel="stylesheet" href="../publication.css">
+<link rel="stylesheet" href="../docs/reading.css">
 </head>
 <body>
-<header>
-  <a class="brand" href="../docs/"><img src="../mark.svg" width="25" height="29" alt="">qdoc</a>
-  <a href="../book/">Book</a>
-  <a href="../docs/#reference">Reference</a>
-  <a href="https://github.com/quartz-system/quartz/tree/main/docs">Source</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="wordmark" href="https://quartz-os.org/"><img src="../mark.svg" width="30" height="37" alt="">quartz</a>
+  <nav aria-label="Main">
+    <details><summary aria-controls="destinations">Menu</summary></details>
+    <div id="destinations">
+      <a href="https://quartz-os.org/">Overview</a>
+      <a href="https://store.quartz-os.org/">Applications</a>
+      <a href="https://docs.quartz-os.org/" aria-current="page">Documentation</a>
+      <a href="https://quartz-os.org/journal.html">Journal</a>
+      <a href="https://quartz-os.org/project.html">Project</a>
+      <a href="https://quartz-os.org/download.html">Download</a>
+    </div>
+  </nav>
 </header>
-<main>
-<small>quartz documentation · Draft</small>
-<h1>libquartz 0.1</h1>
-<p>Earlier project notes. See the <a href="/guide.html">field guide</a> for the current preview.</p>
-<nav aria-label="Contents"><ol>
+<main id="main">
+<div class="qnav"><a href="../docs/index.html">qdoc</a> / Earlier manuals</div>
+<div class="reader">
+<nav id="contents" aria-label="Contents"><strong>Contents</strong><details><summary aria-controls="chapters-list">Contents</summary></details><ol id="chapters-list">
 <li><a href="#overview">libquartz 0.1</a></li>
 <li><a href="#types">Binary conventions</a></li>
 <li><a href="#executable">Portable executable</a></li>
@@ -58,6 +48,10 @@ article > a { font-size: .88rem }
 <li><a href="#network">Network exchanges</a></li>
 <li><a href="#conformance">Conformance tests</a></li>
 </ol></nav>
+<div class="chapters">
+<h1>libquartz 0.1</h1>
+<p class="note">Archived edition. See the <a href="../guide.html">field guide</a> for the current preview.</p>
+
 <article id="overview"><small>Page 1</small><h2>libquartz 0.1</h2>
 <h3>libquartz 0.1 draft</h3>
 <p>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</p>
@@ -65,7 +59,7 @@ article > a { font-size: .88rem }
 <p>The launcher supplies an input grant and an output grant. The reader finds quartz.io through the bootstrap table, copies bytes until EOF and exits with a status. The same executable can read a different document on the next launch. Only the grants change.</p>
 <h3>A Rust application</h3>
 <p>Depend on the quartz crate in runtime/libquartz. This example displays the selected document name without allocating a string.</p>
-<pre><code>#![no_std]
+<pre tabindex="0"><code>#![no_std]
 #![no_main]
 
 quartz::entry!(main);
@@ -92,7 +86,7 @@ fn main(app: quartz::App) -&gt; quartz::Result&lt;i32&gt; {
 <p>Graphical gems can use quartz.window for fixed-size pixel buffers.</p>
 <p>Passing qdoc validation checks the book's structure. Run cargo quartz check-libquartz to exercise native launches in QEMU.</p>
 <p>For a given architecture and contract revision, another host must run the same ELF bytes without recompilation, relinking or file modification. Native quartz comes first. Linux hosting and long-term support for old revisions are deferred. The draft can change before stabilization.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="types"><small>Page 2</small><h2>Binary conventions</h2>
 <p>Revision 1 uses little-endian x86-64. Offsets and lengths count bytes. Records use C layout with natural alignment. u8, u32 and u64 are unsigned integers occupying 1, 4 and 8 bytes respectively. i32 is a signed 32-bit integer. Pointers and function addresses occupy 8 bytes. A record aligns to its most strictly aligned field. All offsets in this book are decimal unless prefixed with 0x.</p>
 <p>Use the System V AMD64 C calling convention for every table entry. Signatures list arguments in order. A Handle argument passes the two words by value as one C struct. No exception or panic may unwind across an entry. No signature exposes language objects or allocator internals.</p>
@@ -106,7 +100,7 @@ fn main(app: quartz::App) -&gt; quartz::Result&lt;i32&gt; {
 <p>For the six primitive tables, validate arguments before acting. Reject a stale or closed grant with INVALID_HANDLE, a lost provider session with DISCONNECTED, a missing right with DENIED and an unsupported operation on an authorized resource with UNSUPPORTED. A resource budget or slot limit yields LIMIT. Failure to supply backing memory yields NO_MEMORY. An error must not publish a partial grant.</p>
 <h3>Status values</h3>
 <p>Status is a u32 returned directly. Each operation specifies its outputs. A binding must preserve an unknown nonzero status as a failure.</p>
-<pre><code>0  OK                    operation succeeded
+<pre tabindex="0"><code>0  OK                    operation succeeded
 1  INVALID_ARGUMENT      malformed argument or range
 2  UNAVAILABLE           interface absent from this process
 3  UNSUPPORTED_REVISION  visible name, no exact revision
@@ -122,7 +116,7 @@ fn main(app: quartz::App) -&gt; quartz::Result&lt;i32&gt; {
 13 NO_MEMORY             backing memory unavailable
 </code></pre>
 <p>These numbers belong to libquartz. The native adapter translates internal errors. There is no process-wide last-error variable.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="executable"><small>Page 3</small><h2>Portable executable</h2>
 <p>The first profile accepts a statically linked, little-endian ELF64 ET_EXEC for EM_X86_64. A compact gem fits in 48 KiB. A continued gem fits in 216 KiB including metadata and excluding its 16-byte transfer footer. Chert removes the footer before staging the executable. The ELF header and at least its first 64 bytes must fit in the transfer prefix. The 64-byte ELF header and the complete program header table must lie in the file. Use ELF version 1 and one to seven program headers of 56 bytes each. The table begins at or after byte 64. Section headers and symbol names play no role.</p>
 <h3>Image validation</h3>
@@ -140,11 +134,11 @@ fn main(app: quartz::App) -&gt; quartz::Result&lt;i32&gt; {
 <h3>Launch from memory</h3>
 <p>App::execute accepts up to 16 MiB of ELF bytes in a readable memory object, subject to the caller's remaining memory budget. The native loader maps the source read-only while the other tasks are stopped. It validates the image before copying loadable pages into the child's private address space. Changes to the source after launch cannot affect the child. Lattice releases the temporary mapping on rejection too.</p>
 <p>Use runtime/libquartz/large.ld for applications using the extended window. Physical frames for the image and zero-filled data are acquired at launch. The gem catalog still stages a maximum of 216 KiB per launcher. A large BSS segment requires no corresponding bytes in the package.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="bootstrap"><small>Page 4</small><h2>Startup and discovery</h2>
 <h3>Startup record</h3>
 <p>The loader supplies the following records. All sizes and offsets are bytes. Each record is aligned to 8. The grant array and tables remain readable and immutable until process exit. A grant can expire while its original record remains visible.</p>
-<pre><code>Startup, 32-byte prefix
+<pre tabindex="0"><code>Startup, 32-byte prefix
  0  u32  size
  4  u32  revision
  8  ptr  bootstrap
@@ -167,7 +161,7 @@ Bootstrap, 24 bytes
 <p>The native foreground record adds a 16-byte launch plan Handle at offset 32. Its header size is 48. The plan is separate from the two document roles. Existing readers can ignore this suffix. Rust callers can use Startup::worker_plan on the original entry pointer.</p>
 <p>A worker gets the 32-byte record with a null grants pointer and a count of zero. Check the count before calling Startup::reader. The worker can query quartz.time and quartz.wait for deadlines. It can also use quartz.memory and quartz.handle for its own allocations.</p>
 <h3>Query</h3>
-<pre><code>query(name: ptr, length: u32, revision: u32, out_table: ptr) -&gt; Status
+<pre tabindex="0"><code>query(name: ptr, length: u32, revision: u32, out_table: ptr) -&gt; Status
 exit(status: i32) -&gt; never
 </code></pre>
 <p>Name is a case-sensitive ASCII byte sequence of 1 to 63 bytes without a terminator. A name consists of nonempty dot-separated components. Each starts with a lowercase letter and continues with lowercase letters, digits or underscores. Revision zero and malformed names yield INVALID_ARGUMENT. The result slot holds one table pointer.</p>
@@ -179,10 +173,10 @@ exit(status: i32) -&gt; never
 <p>Each table starts with size and revision as in Bootstrap. Check both before calling a slot. All slots in the required prefix must be present and non-null. Ignore unknown trailing bytes. Within a published revision new slots can only be appended. Changing a slot's layout or behavior requires a new revision. Do not silently fall back to another revision.</p>
 <h3>Exit</h3>
 <p>Exit ends the process and reports the signed status to its authorized observer. Zero denotes success. The system releases remaining grants even if the application skips cleanup. Fault and forced termination are distinct outcomes from an explicit exit.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="handles"><small>Page 5</small><h2>Resource handles</h2>
 <p>A Handle occupies 16 bytes, aligned to 8. It is local to a process. Treat the words as opaque. Never serialize them as a permanent resource identifier or pass their bytes to another process as a grant.</p>
-<pre><code> 0  u64  route
+<pre tabindex="0"><code> 0  u64  route
  8  u64  token
 </code></pre>
 <p>Route zero is invalid. A nonzero route with token zero designates a kernel resource. With both words nonzero, the route selects a provider session and the token selects a grant in that session. This convention does not expose slot numbering or generation encoding.</p>
@@ -192,16 +186,16 @@ exit(status: i32) -&gt; never
 <h3>Ownership</h3>
 <p>The reader owns both initial grants. Passing a handle to read_at or write borrows it for the call. Copying its bits creates an alias. Closing one alias invalidates all aliases of that grant. A separately issued grant has an independent lifetime. Closing one file leaves other grants on the same session usable.</p>
 <p>A retired slot must never make a stale handle valid again. A replacement provider gets a new session identity. Existing function tables remain callable, but operations on a lost session report DISCONNECTED. Reopening a file by name or replaying a write requires an explicit decision by the application. The runtime must do neither automatically.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="io"><small>Page 6</small><h2>quartz.io revision 1</h2>
 <p>Query quartz.io with length 9 and revision 1. The minimum table size is 32 bytes, aligned to 8. This draft puts close here so the reader needs only one interface beyond bootstrap.</p>
-<pre><code> 0  u32  size
+<pre tabindex="0"><code> 0  u32  size
  4  u32  revision
  8  fn   read_at
 16  fn   write
 24  fn   close
 </code></pre>
-<pre><code>read_at(file: Handle, offset: u64, dst: ptr, length: u64, count: ptr) -&gt; Status
+<pre tabindex="0"><code>read_at(file: Handle, offset: u64, dst: ptr, length: u64, count: ptr) -&gt; Status
 write(stream: Handle, src: ptr, length: u64, count: ptr) -&gt; Status
 close(resource: Handle) -&gt; Status
 </code></pre>
@@ -215,11 +209,11 @@ close(resource: Handle) -&gt; Status
 <p>A zero-length transfer still checks the handle, rights and operation. On success it returns zero without accessing buffer bytes.</p>
 <h3>Close</h3>
 <p>Close consumes the owned grant on success. Closing an already closed grant on a live session returns INVALID_HANDLE. If the provider was lost, report DISCONNECTED and discard the stale handle. Close makes no promise to flush data. The first profile serializes calls on each session, including close.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="memory"><small>Page 7</small><h2>Memory objects</h2>
 <h3>quartz.memory revision 1</h3>
 <p>A memory object owns storage. A mapping exposes that storage in the calling process. A heap allocator divides a private mapping into smaller allocations without making a call for each value.</p>
-<pre><code>Table size 32
+<pre tabindex="0"><code>Table size 32
  8  create(bytes: u64, out_object: ptr) -&gt; Status
 16  map(object: Handle, access: u32, out_mapping: ptr) -&gt; Status
 24  unmap(identity: u64) -&gt; Status
@@ -251,7 +245,7 @@ Mapping, 24 bytes, alignment 8
 <p>The memory rights READ and WRITE apply only to the object. Even a writable memory grant cannot commit a document.</p>
 <h3>Optional sharing suffix</h3>
 <p>Check for a 56-byte table before accessing these extra slots. Older callers can keep using the 32-byte prefix.</p>
-<pre><code>32  share(object: Handle, access: u32) -&gt; Status
+<pre tabindex="0"><code>32  share(object: Handle, access: u32) -&gt; Status
 40  accept(out_object: ptr) -&gt; Status
 48  usage(out_charged_bytes: ptr, out_mapped_bytes: ptr) -&gt; Status
 </code></pre>
@@ -263,17 +257,17 @@ Mapping, 24 bytes, alignment 8
 <h3>Rust heap</h3>
 <p>For an application using alloc, declare a static quartz::Heap with the global_allocator attribute. Call HEAP.init(&amp;app, bytes) once before allocating. Initialization takes one private writable mapping. The handle closes immediately. The mapping lasts until exit and counts toward the backing and view limits above. The allocator splits free ranges and coalesces neighbours on release. It cannot grow past the chosen size.</p>
 <p>See runtime/libquartz/examples/probe/src/heap.rs for allocation failure and reuse with Vec. Programs that do not use a heap pay no heap charge.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="capabilities"><small>Page 8</small><h2>Capabilities</h2>
 <h3>quartz.handle revision 1</h3>
 <p>A capability grants operations on one resource. The Handle layout and session rules are defined in Resource handles. A process may duplicate a grant with fewer rights. Copying the two words only creates an alias.</p>
-<pre><code>Table size 24
+<pre tabindex="0"><code>Table size 24
  8  close(resource: Handle) -&gt; Status
 16  duplicate(source: Handle, rights: u64, out_handle: ptr) -&gt; Status
 </code></pre>
 <h3>Rights</h3>
 <p>Rights form a bit mask. Each value below grants one permission. The resource owner records the mask. Handle bits carry no trusted claims about authority.</p>
-<pre><code>0x001  READ       read bytes or map for reading
+<pre tabindex="0"><code>0x001  READ       read bytes or map for reading
 0x002  WRITE      write bytes or map for writing
 0x004  MAP        create a mapping
 0x008  WAIT       observe a supported condition
@@ -297,11 +291,11 @@ Mapping, 24 bytes, alignment 8
 <p>The launcher gives input READ and GRANT, and output WRITE and GRANT. Each foreground application has 16 slots shared by documents, channel endpoints, memory grants, the worker plan and process observers. The launcher uses three for the two documents and the plan. A stale alias stays invalid even after the slot is reused.</p>
 <p>Duplicate input with READ alone to keep an independent reference to the snapshot. Closing the original leaves the copy readable. Calling duplicate on that copy returns DENIED because it lacks GRANT.</p>
 <p>Output copies share the same staged bytes. Any copy with WRITE can commit them to the selected document. Closing a copy never commits.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="ipc"><small>Page 9</small><h2>Messages</h2>
 <h3>quartz.ipc revision 1</h3>
 <p>A channel has two endpoints and an independent bounded FIFO queue in each direction. Use messages for short commands and replies. For bulk data, agree on a shared region and validate each offset and length.</p>
-<pre><code>Table prefix 32 bytes, extended table 40 bytes
+<pre tabindex="0"><code>Table prefix 32 bytes, extended table 40 bytes
  8  channel(out_a: ptr, out_b: ptr) -&gt; Status
 16  send(endpoint: Handle, message: ptr) -&gt; Status
 24  receive(endpoint: Handle, out_message: ptr) -&gt; Status
@@ -328,7 +322,7 @@ Message, 32 bytes, alignment 8
 <p>Use App::inbox in a wait list and App::receive_resource to take the next Resource::Endpoint or Resource::Memory. Inbox delivery holds a reference even if the sender immediately drops its handle. A child that exits releases both queued and accepted grants. To connect two children directly, give each a different side and close both local copies.</p>
 <h3>quartz.service revision 1</h3>
 <p>Use this table to find a running provider by its exact name and protocol revision. Querying the table confers no authority. A successful lookup returns a CONNECT handle. Each connection returns an ordinary channel endpoint. Closing the lookup handle leaves existing channels open.</p>
-<pre><code>Table prefix 32 bytes, extended table 48 bytes
+<pre tabindex="0"><code>Table prefix 32 bytes, extended table 48 bytes
  8  publish(protocol_revision: u32) -&gt; Status
 16  discover(scope: Handle, name: ptr, length: u32,
              protocol_revision: u32, out_service: ptr) -&gt; Status
@@ -349,11 +343,11 @@ Message, 32 bytes, alignment 8
 <h3>Synchronous calls</h3>
 <p>A call helper can send a request and wait for one reply. It needs no extra ABI slot. Use a dedicated session with one outstanding call and one final reply. Keep notifications on a different channel. A concurrent call on the same session yields BUSY. Keep the session occupied until the consumer has copied any shared reply data.</p>
 <p>Use one absolute deadline throughout. Before enqueue, a timeout leaves the session idle. After enqueue, TIMED_OUT leaves a pending call with an unknown outcome. Finish or discard that reply before issuing another request, or abandon the entire session and invalidate its grants. A timeout alone never resets a channel. If the peer disappears without replying, report DISCONNECTED. Never automatically replay a mutation.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="execution"><small>Page 10</small><h2>Execution</h2>
 <h3>quartz.process revision 1</h3>
 <p>A process owns one address space and one capability space. It starts with one scheduled execution context. Language runtimes can multiplex tasks within it. Tasks in the same process share authority.</p>
-<pre><code>Table prefix 32 bytes, extended table 48 bytes
+<pre tabindex="0"><code>Table prefix 32 bytes, extended table 48 bytes
  8  spawn(plan: Handle, out_child: ptr) -&gt; Status
 16  status(child: Handle, out_outcome: ptr) -&gt; Status
 24  terminate(child: Handle) -&gt; Status
@@ -392,11 +386,11 @@ Outcome, 8 bytes, alignment 4
 <p>Word 6 gives four unsigned 16-bit page counts from low to high. These are the image, user stack, page tables and anonymous allocations. Ignore the breakdown if the sum differs from word 5.</p>
 <p>The timer charges the current worker once every 10 ms. Samples wrap at 32 bits. Private pages include ELF images, stack, page tables and anonymous backing charged to the live creator. Mapping another process's object adds no backing charge. Pages retained after the creator exits stay in the backing pool and disappear from live task totals. Kernel stacks are excluded.</p>
 <p>A successful end queues a request against the live instance. Seed stops eligible leaf services and restarts them under supervision. A request expires when its target exits. A guest cannot request termination.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="waiting"><small>Page 11</small><h2>Waiting</h2>
 <h3>quartz.wait revision 1</h3>
 <p>Wait observes current conditions without consuming messages or replies. A caller can poll, sleep or wait for any of several resources with one operation.</p>
-<pre><code>Table size 16
+<pre tabindex="0"><code>Table size 16
  8  wait(interests: ptr, count: u32, deadline: u64) -&gt; Status
 
 Interest, 24 bytes, alignment 8
@@ -406,7 +400,7 @@ Interest, 24 bytes, alignment 8
 </code></pre>
 <h3>Conditions</h3>
 <p>Requested is a nonempty mask. A wait requires WAIT on each resource. Channel conditions also require the corresponding operation right. The ready mask can contain PEER_CLOSED even if it was not requested.</p>
-<pre><code>0x01  RECEIVABLE   inbox has a grant or endpoint has input with RECEIVE
+<pre tabindex="0"><code>0x01  RECEIVABLE   inbox has a grant or endpoint has input with RECEIVE
 0x02  SENDABLE     channel or child inbox has space, requires SEND
 0x04  EXITED       process outcome available
 0x08  PEER_CLOSED  endpoint peer closed
@@ -428,27 +422,27 @@ Interest, 24 bytes, alignment 8
 <p>A process observer with SEND can request SENDABLE while the child is alive. The child accepting a grant wakes the parent. Combine SENDABLE with EXITED so a child that exits first also ends the wait. Readiness does not reserve an inbox slot.</p>
 <h3>Resource inbox</h3>
 <p>The borrowed handle with route 2 and token 1 refers only to the caller's inbox. Request RECEIVABLE alone. Readiness remains set until a grant is accepted. Waiting never takes the grant. The inbox can share a wait list with channel endpoints and process observers. It cannot be closed, duplicated or delegated.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="time"><small>Page 12</small><h2>Monotonic time</h2>
 <h3>quartz.time revision 1</h3>
 <p>Use monotonic time for elapsed durations and deadlines. Calendar changes must not make a deadline move. This interface exposes no date or time zone.</p>
-<pre><code>Table size 16
+<pre tabindex="0"><code>Table size 16
  8  now(out_time: ptr) -&gt; Status
 </code></pre>
 <p>Now writes a u64 count of nanoseconds since an unspecified origin shared by all processes in this running system. Two calls may return the same value. Successive observations must never decrease. The unit does not promise nanosecond resolution. Values from different boots cannot be compared.</p>
 <p>Native applications can query this table at launch, even without a terminal. The current timer advances in steps of 10,000,000 nanoseconds (10 ms). Two samples within one tick report the same time.</p>
 <h3>Absolute deadlines</h3>
-<pre><code>0                     poll
+<pre tabindex="0"><code>0                     poll
 1..18446744073709551614 finite absolute time
 18446744073709551615    wait indefinitely
 </code></pre>
 <p>A finite deadline expires when now is greater than or equal to it. Reserve the largest u64 for infinity. Now saturates at the largest finite value. A runtime using coarser ticks must round a sleep up so that it cannot report a timeout early. Scheduling can delay a return.</p>
 <p>To wait at most five seconds for a reply, add 5000000000 to the start time once, saturating at the largest finite value. Use that same deadline while waiting for queue space and then for the reply. If sending used two seconds, only three remain. A wake with no usable data does not restart the budget.</p>
 <p>No timer object is required. Use quartz.wait with an empty interest list for a simple sleep.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="terminal"><small>Page 13</small><h2>Foreground applications</h2>
 <p>The document profile extends the two-grant reader. Query quartz.terminal and quartz.document at revision 1. Both have 24-byte prefixes aligned to 8 bytes. Check for 32 bytes before using the optional final slot in either table. A background process must not receive a terminal table.</p>
-<pre><code>quartz.terminal
+<pre tabindex="0"><code>quartz.terminal
  0  Header
  8  key(out: ptr u8) -&gt; Status
 16  write(bytes: ptr u8, length: u64) -&gt; Status
@@ -474,10 +468,10 @@ quartz.document
 <p>Snapshot requires READ on the launch input. It opens a channel to chert for the original bytes, even after a save. The returned endpoint has SEND, RECEIVE, WAIT and GRANT. It has its own lifetime. Only one active snapshot connection is available per launch. A second open or a full channel or grant budget returns LIMIT.</p>
 <p>Send a quartz.ipc message with the unsigned byte offset in word zero. Set the other words to zero. Wait for RECEIVABLE and receive a reply. Word zero gives the byte count from 0 through 24. The remaining words hold the bytes in little-endian order, padded with zeros. Replies follow request order. A short nonempty reply still leaves the channel open.</p>
 <p>At or beyond the end, chert queues a zero-length reply and closes its endpoint. Drain the reply even if PEER_CLOSED is already set. Later requests receive no reply. Close the application endpoint when done. For bulk reads use quartz.io.read_at.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="window"><small>Page 14</small><h2>Pixel windows</h2>
 <p>A graphical gem can open two pixel windows alongside its main window. Each owns a zeroed back buffer. Draw rows from top to bottom, starting at the upper left. One u32 holds one opaque pixel in 0x00RRGGBB order.</p>
-<pre><code>let mut plot = app.window("Plot", 256, 128)?;
+<pre tabindex="0"><code>let mut plot = app.window("Plot", 256, 128)?;
 for row in plot.pixels().chunks_exact_mut(256) {
     row[..80].fill(0x3879dc);
 }
@@ -493,18 +487,18 @@ plot.present()?;
 <p>PixelBuffer contains a u32 token, u32 stride in pixels equal to width and a writable u32 pointer valid until close. Present and close take the token. Poll also takes a WindowEvent output pointer and returns WOULD_BLOCK when empty. WindowEvent contains a u32 kind and two u16 coordinates. Kind 1 means click, 2 carries a key in x and 3 requests close.</p>
 <p>The 48-byte table adds present_sized at byte 40. It accepts three u32 values for token, width and height. It publishes both dimensions with the new pixels and enables event kind 4. Its x and y fields carry the requested width and height. Older clients can still use the 40-byte prefix.</p>
 <p>Invalid sizes or titles return INVALID_ARGUMENT. A third live window returns LIMIT. Only the four desktop gem workers have pixel mappings. Process exit retires both tokens.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="network"><small>Page 15</small><h2>Network exchanges</h2>
 <h3>quartz.network revision 1</h3>
 <p>A gem requests network access with a final (network) clause inside its manifest. This applies only to releases pinned by the host. Installing one grants outbound access to that program on network-enabled boots. There is no interactive consent prompt or per-host permission in this profile. A final (network listen) grants outbound access plus TCP listeners and bound UDP ports on IPv4 and link-local IPv6. Plain (network) cannot bind either. Use (network link) for outbound traffic confined to the connected IPv4 subnet. It denies IPv6 and off-subnet resolvers. A session job gets at most the gem's outbound grant. A child worker receives no network table. Changing window focus leaves the original grants intact.</p>
 <p>Enable the network feature of the Rust quartz crate. Discovery alone does not confer authority. A call without the grant returns DENIED. The boot plan must also give tide the network device.</p>
-<pre><code>let ip = app.resolve("echo.test")?;
+<pre tabindex="0"><code>let ip = app.resolve("echo.test")?;
 let mut bytes = [0; 512];
 let count = app.udp(ip, 7, b"hello", &amp;mut bytes)?;
 </code></pre>
 <h3>Wire format</h3>
 <p>The table occupies 16 bytes with alignment 8. Its first eight bytes are the common header. The only slot begins at offset 8.</p>
-<pre><code>exchange(kind: u32, ip: u32, port: u16,
+<pre tabindex="0"><code>exchange(kind: u32, ip: u32, port: u16,
          input: ptr, length: u32, output: ptr, capacity: u32,
          count: ptr u32) -&gt; Status
 </code></pre>
@@ -527,7 +521,7 @@ let count = app.udp(ip, 7, b"hello", &amp;mut bytes)?;
 <p>Tide queues up to 5840 bytes per stream. The Rust readable method polls this queue. Read regularly to reopen the window. Tide acknowledges peer keepalive probes on idle streams without waking the application for an empty read. Idle keepalive is opt-in. When a peer advertises a zero window, tide probes for a lost window update even if keepalive is off. These probes back off to one every eight seconds.</p>
 <p>Tide starts with one segment and grows the send window on acknowledgment up to four segments or 2920 bytes, whichever comes first. It retries the oldest unacknowledged segment first. The initial 25-tick data timeout adapts to round trip times and backs off on loss. Reads can consume queued data while a write is outstanding. Close cancels an unfinished connection or waits for queued output before sending FIN.</p>
 <p>Each call has its own deadline. Drop closes the stream. Call close explicitly to see errors. Discard the ID after a transport failure, exit or provider restart. There is no automatic reconnect.</p>
-<pre><code>let address = app.resolve6("echo.test")?;
+<pre tabindex="0"><code>let address = app.resolve6("echo.test")?;
 let mut stream = app.connect6(address, 7)?;
 stream.write_all(b"hello")?;
 let mut bytes = [0; 128];
@@ -536,7 +530,7 @@ stream.close()?;
 </code></pre>
 <p>For an inbound connection, request (network listen) in the manifest. The returned stream has the same read and write operations as an outbound stream. For a backlog, call app.listen(port, backlog) with one through four slots. The listener replenishes slots on try_accept and cancels pending accepts when dropped. Accepted streams stay open.</p>
 <p>Use app.listen6(port, backlog) for the adapter's link-local IPv6 address. Operation 32 (ARM_ACCEPT6) reserves a slot and returns a four-byte stream ID. Operation 33 (PEER6) takes that ID and returns the peer's 16 address bytes and two port bytes in network order once the connection is ready.</p>
-<pre><code>let mut client = app.accept(8080)?;
+<pre tabindex="0"><code>let mut client = app.accept(8080)?;
 client.write_all(b"hello")?;
 client.close()?;
 </code></pre>
@@ -558,7 +552,7 @@ client.close()?;
 <p>The client follows up to four absolute HTTPS redirects on port 443. In pinned mode every destination needs its own pin. During rotation, list both leaf digests under the same host. A redirect checks the new host separately. Only a 200 response with one Content-Length and no content or transfer coding can produce a file. URLs are limited to 4096 bytes and headers to 16384 bytes. Return from the application on error to discard staged writes. The client commits only after checking the byte count and digest.</p>
 <p>Run cargo quartz check-internet for the opt-in QEMU test. The probe downloads the historical zlib test gem from GitHub Releases, follows the redirect to release-assets.githubusercontent.com and saves it in ~/Projects on a disposable disk. The shell installs it and checks a round trip on /LICENSE. Both hosts use the system trust store. The probe retains the file digest independently of TLS and contains no certificate pins.</p>
 <p>Use only for development. This implementation has not undergone independent cryptographic or side-channel review. Keep secrets off this network. See the hardware guide for the test commands.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="conformance"><small>Page 16</small><h2>Conformance tests</h2>
 <h3>Native conformance suite</h3>
 <p>Run cargo quartz check-libquartz from the workspace root. The full cargo quartz check runs it too. The probe links only against quartz-abi. It discovers the runtime tables after launch.</p>
@@ -575,7 +569,7 @@ client.close()?;
 <p>Build a reader once. Record its ELF identity and run those bytes with two different input grants. Use a private output sink for each run. Check the entire output against the selected file and require exit status zero. Include an empty file and a binary file containing zeros.</p>
 <h3>Reference loop</h3>
 <p>Resolve quartz.io and validate its header before entering the loop. This pseudocode uses a 4096-byte local buffer. Stop with a nonzero exit status on any failed call or invalid transfer count.</p>
-<pre><code>offset = 0
+<pre tabindex="0"><code>offset = 0
 repeat
     n = checked_read_at(input, offset, buffer, 4096)
     if n == 0 then break
@@ -605,14 +599,10 @@ exit(0)
 <h3>Document authority benchmark</h3>
 <p>The Rust boot installs one probe and runs it twice on different files in ~/Projects. Each launch verifies its own input and rejects reversed stream rights. It also tries to use an unrelated memory grant for document I/O. The shell checks both files after each replacement. Look for two "document grant passed" lines in target/libquartz-rust.log.</p>
 <p>The target/libquartz-rust.gem fixture also runs under the Linux framework's document-probe feature. The shared test checks the document boundary only. The native foreground launch still has its usual terminal and process interfaces.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 
+
+</div></div>
 </main>
-<footer>
-  <strong>quartz</strong>
-  <a href="../architecture/">Architecture</a>
-  <a href="../libquartz/">ABI reference</a>
-  <a href="../contribute/">Contribute</a>
-</footer>
-</body>
-</html>
+<footer><strong>qdoc</strong><a href="../docs/index.html">Library</a><a href="../docs/design.html">Design Manual</a><a href="https://github.com/quartz-system/quartz/tree/main/docs">Source</a><a href="#main">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,48 @@
+body{font:1.0625rem/1.55 "quartz Sans","Adwaita Sans",system-ui,sans-serif}
+code{font-family:"quartz Mono","DejaVu Sans Mono",monospace;font-size:.92em}
+p a,.story a:not(.get,.choices a),article a{text-decoration:underline;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(3rem,6.05vw,5.35rem);line-height:1.02;letter-spacing:-.047em}
+.hero h1+p{margin:1.5rem 0 0;max-width:27em;font-size:clamp(1.05rem,1.42vw,1.22rem)}
+.hero .folio,.folio{font:600 .78rem/1.5 system-ui,sans-serif;letter-spacing:.105em;text-transform:uppercase;color:var(--blue);margin:0 0 1.2rem}
+.hero .buttons{margin-top:1.8rem}
+.hero .buttons a{min-height:44px}
+figcaption{color:var(--muted);margin-top:1rem}
+.spread{margin:auto;width:min(1130px,88%);border-top:3px double var(--muted);padding:2.6rem 0 3rem}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:2rem 0 0;padding:0;gap:4%}
+.steps li{display:grid;align-content:start;grid-template-columns:3.65rem 1fr;align-items:center;column-gap:1rem}
+.steps img{width:100%;filter:drop-shadow(0 2px 2px #11173326)}
+.steps p{margin:.8rem 0 0;grid-column:1/-1;align-self:start;overflow-wrap:anywhere}
+.story{font-size:1.1rem;padding:3rem 0}
+.story#project{border-top:1px solid var(--line)}
+.game{grid-template-columns:1fr 1fr;align-items:center}
+.game img{width:100%;display:block;border-radius:12px;box-shadow:0 3px 9px #14142b29}
+.choices{background:var(--surface);border-radius:12px;border:1px solid var(--muted);margin:1.2rem 0;box-shadow:0 2px 3px #14142b0c;font-size:1rem}
+.choices a,.choices summary{padding:.9rem 1rem;color:var(--blue);cursor:pointer;font-weight:550}
+.choices a{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.25rem}
+.choices details{border-top:1px solid var(--line)}
+.choices summary:hover{text-decoration:underline}
+.choices p,.choices pre{margin:0 1rem 1rem}
+#journal h2,.journal .folio{color:var(--wine)}
+#journal a{display:block;padding:.65rem 0;font:1.35rem/1.4 var(--type)}
+#journal a+a{border-top:1px solid var(--line)}
+article .folio{margin:0 0 1.2rem;color:var(--wine)}
+#download-page h1{font-size:clamp(2.7rem,6vw,5rem)}
+#download-page{border:0}
+.panel h2{margin:0;font-size:clamp(1.5rem,2.1vw,1.875rem)}
+@media(max-width:760px){
+.hero,.game,.steps{grid-template-columns:1fr}
+.hero{padding:2rem 0}
+.hero h1{font-size:clamp(2rem,11.75vw,4.6rem)}
+.hero figure{max-width:28rem;margin:2rem auto 0}
+.spread,.story{padding:2rem 0}
+.steps{gap:1.45rem;margin-top:1.5rem}
+.steps li{grid-template-columns:3rem 1fr;align-items:start}
+.steps img{grid-row:span 2}
+.steps p{grid-column:2;margin:.25rem 0 0}
+.game figure{order:2;margin-top:1rem}
+}
+.spread h2{text-wrap:balance}
+@media(max-width:340px){.hero .buttons{gap:.5rem}}

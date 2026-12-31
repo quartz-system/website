@@ -6,49 +6,40 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>quartz hardware · qdoc</title>
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../fonts.css">
-<link rel="stylesheet" href="../home.css">
-<style>
-body > main { max-width: 39rem; margin: 3.2rem auto; line-height: 1.68 }
-h1 { font-size: clamp(2.3rem,7vw,3.6rem) }
-h2 { margin: .5rem 0 1.3rem; font-size: clamp(1.75rem,5vw,2.3rem) }
-h3 { margin: 2rem 0 .6rem; font-size: 1.28rem }
-article { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.7rem }
-p { color: #36363e; overflow-wrap: anywhere }
-nav { background: white; padding: .8rem 1.5rem; border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 3px 6px #20234809 }
-ol { padding-left: 1.4rem; margin: 0 }
-li { padding: .38rem .35rem }
-li::marker { color: var(--muted); font-variant-numeric: tabular-nums }
-nav li span { display: block; font-size: .91rem; color: var(--muted) }
-article { scroll-margin-top: 1rem }
-article .next { display: inline-block; margin-left: 1.5rem }
-pre { background: #ebedf6; padding: 1rem; overflow: auto; white-space: pre }
-.comparison { overflow-x: auto; margin: 1.4rem 0 }
-.comparison table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.4 }
-.comparison :is(th,td) { text-align: left; padding: .65rem .45rem; border-bottom: 1px solid var(--line) }
-.comparison th { font-weight: 600 }
-.comparison thead { background: #ebedf6 }
-article > a { font-size: .88rem }
-@media print { header, footer, article > a { display: none } article { break-before: page } h3 { break-after: avoid } }
-</style>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../mast.css">
+<link rel="stylesheet" href="../publication.css">
+<link rel="stylesheet" href="../docs/reading.css">
 </head>
 <body>
-<header>
-  <a class="brand" href="../docs/"><img src="../mark.svg" width="25" height="29" alt="">qdoc</a>
-  <a href="../book/">Book</a>
-  <a href="../docs/#reference">Reference</a>
-  <a href="https://github.com/quartz-system/quartz/tree/main/docs">Source</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="wordmark" href="https://quartz-os.org/"><img src="../mark.svg" width="30" height="37" alt="">quartz</a>
+  <nav aria-label="Main">
+    <details><summary aria-controls="destinations">Menu</summary></details>
+    <div id="destinations">
+      <a href="https://quartz-os.org/">Overview</a>
+      <a href="https://store.quartz-os.org/">Applications</a>
+      <a href="https://docs.quartz-os.org/" aria-current="page">Documentation</a>
+      <a href="https://quartz-os.org/journal.html">Journal</a>
+      <a href="https://quartz-os.org/project.html">Project</a>
+      <a href="https://quartz-os.org/download.html">Download</a>
+    </div>
+  </nav>
 </header>
-<main>
-<small>quartz documentation · Draft</small>
-<h1>quartz hardware</h1>
-<p>Earlier project notes. See the <a href="/guide.html">field guide</a> for the current preview.</p>
-<nav aria-label="Contents"><ol>
+<main id="main">
+<div class="qnav"><a href="../docs/index.html">qdoc</a> / Earlier manuals</div>
+<div class="reader">
+<nav id="contents" aria-label="Contents"><strong>Contents</strong><details><summary aria-controls="chapters-list">Contents</summary></details><ol id="chapters-list">
 <li><a href="#q35">Native Q35 profile</a></li>
 <li><a href="#graphics">Graphical preview</a></li>
 <li><a href="#architecture">How quartz works</a></li>
 <li><a href="#scopes">Scoped composition</a></li>
 </ol></nav>
+<div class="chapters">
+<h1>quartz hardware</h1>
+<p class="note">Archived edition. See the <a href="../guide.html">field guide</a> for the current preview.</p>
+
 <article id="q35"><small>Page 1</small><h2>Native Q35 profile</h2>
 <p>The quartz maintainers own this virtual machine profile. The reference run uses QEMU 11.1.3 with TCG, one qemu64 CPU and 256 MiB of RAM. The launcher selects q35 and disables automatic peripheral creation. No network adapter or graphics card is required. The q35 alias follows the installed QEMU version. Record that version when reporting failures.</p>
 <h3>Physical memory</h3>
@@ -76,7 +67,7 @@ article > a { font-size: .88rem }
 <h3>Verify a build</h3>
 <p>Run cargo quartz check-hardware from the checkout. The test verifies the packaged archives, boots the raw image and waits for the timer and services. It reads this page, writes and removes a file on a test home disk, then requests shutdown through seed. See target/q35.log.</p>
 <p>TCG is the baseline. Set QUARTZ_ACCEL to kvm for a separate run on a host with KVM access. The launcher fails if the requested accelerator is unavailable. Physical PCs remain outside this profile.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="graphics"><small>Page 2</small><h2>Graphical preview</h2>
 <p>Use cargo quartz run with QEMU and OVMF. On Wayland the launcher prefers SDL for relative pointer capture when QEMU has that backend. Otherwise it uses GTK. Click the guest to capture input. Ctrl+Alt+G releases it. Set QUARTZ_QEMU_DISPLAY to gtk or sdl to override the choice. Close the text session first because both use the same persistent disks. The graphical plan starts glint and terminal in place of stria. The other services are trace, repl and chert. By default cargo quartz opens the desktop. Use cargo quartz run --composition headless for the serial session.</p>
 <h3>Display ownership</h3>
@@ -114,7 +105,7 @@ article > a { font-size: .88rem }
 <p>The second test boot restarts Terminal, then glint and its dependents. See target/qemu/opal-restart.log for the readiness and heartbeat checks. The two services also check that each is denied access to the other's device at startup.</p>
 <h3>Disk image</h3>
 <p>Build with cargo quartz export --composition desktop --format img. Start the result with QUARTZ_DISPLAY set to opal and run cargo quartz boot-image. The image contains the boot plan, source and offline documentation. The launcher attaches persistent home and application disks separately.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="architecture"><small>Page 3</small><h2>How quartz works</h2>
 <p>Architecture draft 0.1</p>
 <p>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</p>
@@ -135,14 +126,14 @@ article > a { font-size: .88rem }
 <h3>What goes into a system</h3>
 <p>A composition is a description of the parts to include and how they connect. A subsystem is a part you can select as a unit. It can itself be a composition. A service is a running process. Some subsystems are just libraries and need no process of their own.</p>
 <p>Consider the shell. It needs a terminal. On a machine without a desktop, a console service supplies one. On a desktop, a graphical app does.</p>
-<pre><code>Console     stria  -&gt; shell
+<pre tabindex="0"><code>Console     stria  -&gt; shell
 Desktop     glint  -&gt; Terminal app -&gt; shell
 </code></pre>
 <p>Each arrow means the part on the left must be ready first. The shell uses the same terminal interface in both cases. An interface defines what a program can ask for. The composition picks who answers.</p>
 <p>The shell speaks mica, our Lisp language. Short commands translate to mica. The agate subsystem supplies familiar tools like ls and tree. A machine built to run a single application can leave out the shell.</p>
 <h3>From a plan to a running machine</h3>
 <p>We write system code in Rust and describe the machine in mica. The builder checks the plan before boot. It rejects missing or ambiguous providers, circular startup requirements and requests for excess access.</p>
-<pre><code>Machine plan  -&gt; fixed system image + boot plan
+<pre tabindex="0"><code>Machine plan  -&gt; fixed system image + boot plan
 Native boot   -&gt; prism loads lattice
               -&gt; lattice starts seed
               -&gt; seed starts services in order
@@ -160,7 +151,7 @@ Native boot   -&gt; prism loads lattice
 <p>A gem carries the application's private libraries. You can run a downloaded gem directly, install it for yourself or share it across the machine. A repository offers another way to find and obtain gems.</p>
 <p>Installation selects a complete release without running installer scripts. An update changes that selection only if it still matches the version you started with. Open apps keep using their current release. The previous release stays available for rollback. A new publisher cannot take over your data or permissions by reusing an app's name.</p>
 <p>The OS follows the same rule. Try a new generation before accepting it. If it fails to start a usable session, return to the last working one offline. Check data compatibility before switching. Your documents and installed gems stay in place, including apps that came with the desktop.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 <article id="scopes"><small>Page 4</small><h2>Scoped composition</h2>
 <p>These are the design rules for quartz. The current launchers implement a subset. The freeze covers semantics. Wire layouts can still change.</p>
 <p>A composition describes how to give a program its world. A scope is the result. It binds local names to values or capabilities. A value carries information. A capability gives its holder authority to use a particular resource through an interface.</p>
@@ -187,14 +178,10 @@ Native boot   -&gt; prism loads lattice
 <p>The foundation defines contracts, scoped authority, execution and failure rules. A subsystem is a composition with exports. Standard distributions supply policy, composition tools, gem management and qdoc. A small appliance can omit services it never imports.</p>
 <p>Extensions preserve external contracts such as POSIX and OpenGL. Gems carry applications and private libraries. Toolkits and desktops remain optional. Only explicitly composed providers supply system interfaces.</p>
 <p>Share userspace across native quartz and the Linux framework. Each subsystem owns its host dependencies. Only native code uses facet to reach lattice. A supported gem must run unchanged on both hosts for the same CPU architecture when its requirements are met.</p>
-<a href="#">Back to contents</a></article>
+<a href="#main">Back to top</a></article>
 
+
+</div></div>
 </main>
-<footer>
-  <strong>quartz</strong>
-  <a href="../architecture/">Architecture</a>
-  <a href="../libquartz/">ABI reference</a>
-  <a href="../contribute/">Contribute</a>
-</footer>
-</body>
-</html>
+<footer><strong>qdoc</strong><a href="../docs/index.html">Library</a><a href="../docs/design.html">Design Manual</a><a href="https://github.com/quartz-system/quartz/tree/main/docs">Source</a><a href="#main">Back to top ↑</a></footer>
+</body></html>

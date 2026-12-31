@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Journal · quartz</title>
+  <meta name="description" content="Engineering notes from the quartz project.">
+  <meta property="og:title" content="Journal · quartz">
+  <meta property="og:description" content="Engineering notes from the quartz project.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mast.css">
+  <link rel="stylesheet" href="publication.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="wordmark" href="index.html"><img src="mark.svg" width="30" height="37" alt="">quartz</a>
+  <nav aria-label="Main">
+    <details><summary aria-controls="destinations">Menu</summary></details>
+    <div id="destinations">
+      <a href="index.html">Overview</a>
+      <a href="https://store.quartz-os.org/">Applications</a>
+      <a href="https://docs.quartz-os.org/">Documentation</a>
+      <a href="journal.html" aria-current="page">Journal</a>
+      <a href="project.html">Project</a>
+      <a href="download.html">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<article class="journal"><h1>Journal</h1>
+<p>Notes from building the Linux framework.</p>
+<h2 id="maps">Where does a game keep its maps?</h2>
+<p class="folio">Field note 01 &nbsp; / &nbsp; Xonotic</p>
+<p>Copy a game to a friend’s computer. You want them to have the arena you spent a weekend building. Do you also want them to inherit your mouse sensitivity?</p>
+<p>That question gave us a useful way to think about the boundary between a gem and a profile. In the Xonotic preview, the engine, maps and textures travel together in <code>Xonotic.gem</code>. Player settings live in a separate profile. Moving the game out of Applications leaves those settings in place.</p>
+<p>For a custom edition of a game, you can unpack a gem, add the map and pack it again. There’s a consequence. The publisher signed the original release, so you can no longer verify your new copy against that signature. Keep the original if you need a clean starting point.</p>
+<p><a href="guide.html#gems">Read the field guide on gems →</a></p>
+<h2 id="libraries">What travels with the binary?</h2>
+<p class="folio">Field note 02 &nbsp; / &nbsp; Compatibility</p>
+<p>A game might expect a specific version of a sound library. Keeping a private copy beside the executable lets the developer choose when to change it. There’s a cost. Updating the distribution’s copy leaves that private one untouched.</p>
+<p>Graphics drivers are a different case. The player who copies the game to another machine may have a different GPU. The Linux preview uses the host’s OpenGL driver. A copy of the developer’s driver would be of little use there.</p>
+<p>Our long-term compatibility work depends on keeping that boundary clear. We can test a game on today’s machines. Keeping the same binary running through years of upgrades will take years of testing.</p>
+<p><a href="why/">Compare quartz with other approaches →</a></p></article>
+</main>
+<footer><a class="brand" href="index.html"><img width="26" height="32" src="mark.svg" alt="">quartz</a>
+<a href="guide.html">Field guide</a><a href="docs/design.html">Design Manual</a>
+<a href="https://github.com/quartz-system/quartz-framework">Source</a>
+<a href="project.html#help">Contribute</a><a href="mailto:security@quartz-os.org">Security</a><a href="mailto:hello@quartz-os.org">Contact</a></footer>
+</body></html>

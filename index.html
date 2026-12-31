@@ -4,112 +4,70 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>A longer life for Linux software · quartz</title>
-  <meta name="description" content="quartz is an experimental compatibility framework for Linux. Its goal is to run the same application binary across distributions and system upgrades.">
+  <meta name="description" content="Try the quartz framework on Linux. Download Xonotic as a single gem or install it from the repository.">
   <meta property="og:title" content="A longer life for Linux software · quartz">
-  <meta property="og:description" content="quartz is an experimental compatibility framework for Linux. Its goal is to run the same application binary across distributions and system upgrades.">
+  <meta property="og:description" content="Try the quartz framework on Linux. Download Xonotic as a single gem or install it from the repository.">
   <meta property="og:type" content="website">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mast.css">
+  <link rel="stylesheet" href="publication.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<aside><span aria-hidden="true">✳</span> Early development. <a href="index.html#help">Contributions welcome →</a></aside>
-<header>
-  <a class="brand" href="index.html"><img width="34" height="40" src="mark.svg" alt="">quartz</a>
+<header class="mast">
+  <a class="wordmark" href="index.html"><img src="mark.svg" width="30" height="37" alt="">quartz</a>
   <nav aria-label="Main">
-    <a href="index.html" aria-current="page">Home</a>
-    <a href="why/">Why quartz?</a>
-    <a href="guide.html">Field guide</a>
-    <a href="https://store.quartz-os.org/">Store</a>
+    <details><summary aria-controls="destinations">Menu</summary></details>
+    <div id="destinations">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="https://store.quartz-os.org/">Applications</a>
+      <a href="https://docs.quartz-os.org/">Documentation</a>
+      <a href="journal.html">Journal</a>
+      <a href="project.html">Project</a>
+      <a href="download.html">Download</a>
+    </div>
   </nav>
-  <a class="github" href="https://github.com/quartz-system/quartz-framework"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.4 4.9 18.4 5.2 18.4 5.2c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .5"/></svg>GitHub <span>↗</span></a>
 </header>
 <main id="main">
 <div class="hero">
-  <section>
-    <h1>A longer life for<br><em>Linux software.</em></h1>
-    <p>quartz is an experimental compatibility framework for Linux. Its goal is to keep the same application binary running across distributions and system upgrades.</p>
-    <p>Our first game port is Xonotic. The game, its maps and its textures travel together in one file. Your player settings stay on your machine.</p>
-    <div class="buttons"><a class="primary" href="#download">Try a gem on Linux <span>↓</span></a><a href="#framework">How it works →</a></div>
-  </section>
-  <figure><img class="art" src="crystal.svg" width="600" height="500" alt="Blue ink illustration of intergrown quartz crystals"><figcaption>Fig. 1 &nbsp; <i>Rock crystal</i> &nbsp; · &nbsp; SiO₂</figcaption></figure>
+<section>
+<p class="folio">Linux preview 4</p>
+<h1>A longer life for<br><em>Linux software.</em></h1>
+<p>quartz is an experimental framework for Linux. It gives developers a common platform so their applications can keep running when you upgrade or switch distributions.</p>
+<div class="buttons"><a class="primary" href="download.html">Download quartz <span aria-hidden="true">↓</span></a><a href="#framework">How it works →</a></div>
+</section>
+<figure><img class="art" src="monitor.svg" width="720" height="500" alt="A silver monitor displaying a mountain lake in shades of blue."></figure>
 </div>
-<section class="story" id="download">
-  <h2 id="try">Try a gem on Linux</h2>
-  <p>Developer preview 1 · x86-64 · Tested on Fedora</p>
-  <div class="panel">
-    <div id="linux">
-      <h3>1. Get the framework</h3>
-      <p>Install once on your Linux desktop. No root access required.</p>
-      <a class="get" href="https://store.quartz-os.org/linux-preview-1/quartz-install">Download quartz-install ↓</a>
-      <details open><summary>Installation commands</summary>
-        <p>From your download directory, run</p>
-        <pre><code>chmod +x quartz-install
-./quartz-install install
-./quartz-install check
-export PATH=~/.local/bin:"$PATH"</code></pre>
-      </details>
-      <details><summary>Already using RubyGems?</summary>
-        <p>If the name <code>gem</code> is taken, the installer uses <code>quartz-gem</code>. Substitute that name in the game commands.</p>
-      </details>
-    </div>
-    <div id="xonotic">
-      <h3 id="gems">2. Download a gem</h3>
-      <p>Run Xonotic from your download folder.</p>
-      <a class="get" href="https://store.quartz-os.org/linux-preview-1/Xonotic.gem">Xonotic.gem · 2.06 GB ↓</a>
-      <pre><code>gem run ./Xonotic.gem</code></pre>
-      <div class="either">or</div>
-      <h3>Install from the repository</h3>
-      <p>Get the same file in <code>~/Applications</code>.</p>
-      <pre><code>gem install xonotic
-gem run xonotic</code></pre>
-    </div>
-  </div>
-  <p>Only run trusted gems. Both options fetch a small launcher on first use.</p>
-  <div class="release-links"><a href="guide.html#linux">Requirements</a><a href="https://store.quartz-os.org/apps/xonotic/">Xonotic in the store →</a><a href="guide.html#xonotic">Controls and offline play</a><a href="https://store.quartz-os.org/linux-preview-1/SHA256SUMS">Checksums</a><a href="https://store.quartz-os.org/linux-preview-1/preview-source.tar.gz">Source and licenses</a></div>
+<section class="spread" id="framework">
+<h2>Installing an application</h2>
+<ol class="steps">
+<li><img src="gem.svg" alt=""><h3>Download</h3><p>Download the application as a single <code>.gem</code> file.</p></li>
+<li><img src="folder.svg" alt=""><h3>Move</h3><p>Drop it into <code>~/Applications</code> to add it to your app menu. Move it out to remove the entry.</p></li>
+<li><img src="desktop.svg" alt=""><h3>Run</h3><p>Launch it from the menu or type its name. Your settings stay in a separate profile.</p></li>
+</ol></section>
+<section class="story" id="inside">
+<div><h2>Inside a gem</h2><p><a href="guide.html#gems">Inspect a gem</a></p></div>
+<div><p>A gem is an uncompressed file you can open as a directory. It holds the program, its private libraries and its assets. Add a map to a game and repack it, and your map travels with that copy.</p>
+<p>The framework supplies shared interfaces for tasks like opening a window. On Linux it uses the graphics driver already on your machine.</p>
+<a href="why/">Compare quartz with AppImage and Flatpak</a></div>
 </section>
-<section class="story" id="framework">
-  <h2>What stays with<br>the application?</h2>
-  <div>
-    <p>A <a href="guide.html#gems">gem</a> is one uncompressed <code>.gem</code> file. Inside are the application, its private libraries and its assets. The framework provides the system interfaces the program uses to open a document or display output.</p>
-    <p>Take a game with custom maps and textures. You can unpack the gem, add your files and repack it. The next time you copy the game, your maps go with it.</p>
-    <p>When a distribution changes, quartz can adapt those interfaces in one place. The aim is to spare each application author a separate rebuild for every supported distribution.</p>
-    <a href="why/">Compare quartz with AppImage and Flatpak →</a>
-  </div>
-</section>
-<section id="project">
-  <h2>Development status</h2>
-  <div class="ways">
-    <a href="guide.html#linux">
-      <div><img src="gem.svg" alt=""><h3>Linux framework</h3></div>
-      <p>The public CLI preview runs Xonotic on Linux using your host’s OpenGL driver. We tested it on Fedora with AMD graphics.</p>
-      <strong>Linux setup →</strong>
-    </a>
-    <a href="guide.html#desktop">
-      <div><img src="desktop.svg" alt=""><h3>quartz on Fedora</h3></div>
-      <p>The planned Fedora desktop includes the framework and gem manager, with KDE Plasma as the default. No image is available yet.</p>
-      <strong>The desktop plan →</strong>
-    </a>
-    <a href="guide.html#native">
-      <div><img src="chip.svg" alt=""><h3>Native quartz</h3></div>
-      <p>The public developer preview boots in QEMU. Its demo shows how two applications exchange data with limited access to documents.</p>
-      <strong>Run the demo →</strong>
-    </a>
-  </div>
-</section>
-<section class="story">
-  <h2>Application updates</h2>
-  <div><p>You can keep a standalone gem offline. A repository is an optional source of updates. The Xonotic preview pins one release. Installing it leaves you in control of when to replace it.</p>
-  <p>Keeping an older release also means keeping its bundled libraries. Security fixes to those copies require an application update.</p>
-  <a href="guide.html#gems">Read about installation and verification →</a></div>
-</section>
-<section id="help" class="story">
-  <h2>Contribute</h2>
-  <div><p>Try <a href="#xonotic">Xonotic</a> or the <a href="guide.html#native">native demo</a> and <a href="https://github.com/quartz-system/quartz/issues">report a reproducible issue</a>. Include your host distribution, the command you ran and its output.</p>
-  <p>Send general questions to <a href="mailto:hello@quartz-os.org">hello@quartz-os.org</a> and private security reports to <a href="mailto:security@quartz-os.org">security@quartz-os.org</a>.</p>
-  <p>For sponsorship inquiries, contact <a href="mailto:sponsor@quartz-os.org">sponsor@quartz-os.org</a>. Online donations are not yet available.</p></div>
-</section></main>
+<section class="story game" id="download">
+<figure id="xonotic"><img src="stormkeep.jpg" loading="lazy" alt="The Stormkeep arena in Xonotic"></figure>
+<div id="try"><h2 id="gems">Try <em>Xonotic</em></h2>
+<p id="linux">Start with the <a href="download.html">Linux framework</a>. Then choose how to get the game.</p>
+<div class="choices">
+<a href="https://store.quartz-os.org/linux-preview-1/Xonotic.gem">Download Xonotic.gem <small>2.06 GB ↓</small></a>
+<details><summary>Install from repository</summary>
+<pre><code>gem install xonotic</code></pre><p>If Ruby uses <code>gem</code>, run <code>quartz-gem install xonotic</code>. Launch with <code>xonotic</code>.</p></details></div>
+<p>Both options give you the same version of Xonotic.</p>
+<a href="https://store.quartz-os.org/apps/xonotic/">View Xonotic in the store</a></div></section>
+<section class="story" id="journal"><h2>From the Journal</h2>
+<div><a href="journal.html#maps">Where does a game keep its maps?</a><a href="journal.html#libraries">What travels with the binary?</a></div></section>
+<section class="story" id="project"><div id="help"><h2>Testing the preview</h2></div><div><p>We tested Xonotic on Fedora with AMD graphics. Trying another setup? Tell us your distribution, desktop and graphics hardware.</p><a href="project.html#help">Report an issue or contribute</a></div></section>
+</main>
 <footer><a class="brand" href="index.html"><img width="26" height="32" src="mark.svg" alt="">quartz</a>
-<a href="index.html#help">Contribute</a><a href="mailto:security@quartz-os.org">Security</a><a href="mailto:hello@quartz-os.org">Contact</a></footer>
-</body>
-</html>
+<a href="guide.html">Field guide</a><a href="docs/design.html">Design Manual</a>
+<a href="https://github.com/quartz-system/quartz-framework">Source</a>
+<a href="project.html#help">Contribute</a><a href="mailto:security@quartz-os.org">Security</a><a href="mailto:hello@quartz-os.org">Contact</a></footer>
+</body></html>

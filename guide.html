@@ -10,38 +10,84 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mast.css">
+<link rel="stylesheet" href="publication.css">
+<link rel="stylesheet" href="docs/reading.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<aside><span aria-hidden="true">✳</span> Early development. <a href="index.html#help">Contributions welcome →</a></aside>
-<header>
-  <a class="brand" href="index.html"><img width="34" height="40" src="mark.svg" alt="">quartz</a>
+<header class="mast">
+  <a class="wordmark" href="index.html"><img src="mark.svg" width="30" height="37" alt="">quartz</a>
   <nav aria-label="Main">
-    <a href="index.html">Home</a>
-    <a href="why/">Why quartz?</a>
-    <a href="guide.html" aria-current="page">Field guide</a>
+    <details><summary aria-controls="destinations">Menu</summary></details>
+    <div id="destinations">
+      <a href="index.html">Overview</a>
+      <a href="https://store.quartz-os.org/">Applications</a>
+      <a href="https://docs.quartz-os.org/">Documentation</a>
+      <a href="journal.html">Journal</a>
+      <a href="project.html">Project</a>
+      <a href="download.html">Download</a>
+    </div>
   </nav>
-  <a class="github" href="https://github.com/quartz-system/quartz"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.4 4.9 18.4 5.2 18.4 5.2c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .5"/></svg>GitHub <span>↗</span></a>
 </header>
 <main id="main">
-<article>
+<div class="qnav"><a href="docs/index.html">qdoc</a> / Linux preview</div>
+<div class="reader">
+<nav id="contents" aria-label="Contents"><strong>Contents</strong><details><summary aria-controls="chapters-list">Contents</summary></details><ol id="chapters-list">
+<li><a href="#linux">Install on Linux</a></li>
+<li><a href="#xonotic">Play Xonotic</a></li>
+<li><a href="#native">Boot the native demo</a></li>
+<li><a href="#scope">How an application gets access</a></li>
+<li><a href="#gems">One file, two ways to open it</a></li>
+<li><a href="#desktop">The Fedora desktop</a></li>
+</ol></nav>
+<div class="chapters guide">
 <h1>The quartz <em>field guide</em></h1>
 <p>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</p>
-<h2 id="linux">The Linux preview</h2>
-<p><a href="index.html#download">Install the framework</a> on x86-64 Linux. We tested Fedora with AMD graphics. The preview needs a recent glibc, Bash, curl, sha256sum, tar, flock and Python 3. For Xonotic, use X11 or XWayland, EGL, OpenGL 3.2 or later and PulseAudio or PipeWire with PulseAudio support.</p>
-<p>The installer writes to <code>~/.local/lib/quartz</code> and links the CLI in <code>~/.local/bin</code>. Add that directory to your shell’s PATH for future sessions. If the installer detects RubyGems or another <code>gem</code> command, it gives you <code>quartz-gem</code>. It refuses to overwrite an existing framework.</p>
-<h3 id="xonotic">Xonotic 0.8.6</h3>
-<p><a href="index.html#xonotic">Choose a standalone download or repository install.</a> For a direct download, keep the name <code>Xonotic.gem</code> and check its SHA-256 against the <a href="https://store.quartz-os.org/linux-preview-1/SHA256SUMS">release checksums</a>. The CLI checks repository downloads against hashes built into the installer. This release has no automatic updates.</p>
-<p>Use these commands after a repository install. For a standalone copy, replace <code>xonotic</code> with <code>./Xonotic.gem</code> in the directory containing your file.</p>
-<pre><code>gem run xonotic --match
-gem run xonotic --online</code></pre>
-<p>The first starts Stormkeep with two bots and a temporary profile. The second contacts public servers and shares your IP address with them. Choose a guest server running a bundled map. Signed player identities are unavailable. Automatic map downloads require a separate list of approved URLs and hashes.</p>
-<p>Press Alt+Enter to toggle fullscreen. Resize the window to change the rendering resolution. Quit from the game menu to save settings. The menu and online sessions use separate profiles under <code>~/.local/share/quartz/xonotic</code> or your configured XDG data directory.</p>
-<h3>Take a copy offline</h3>
-<p>The CLI caches the launcher. To start on an offline machine with the framework installed, take the gem and <a href="https://store.quartz-os.org/linux-preview-1/xonotic-launcher.tar">launcher archive</a> together. Extract in a fresh directory containing the game.</p>
-<pre><code>tar xf xonotic-launcher.tar
-./run-linux.sh</code></pre>
-<p>This game port targets Linux. Smaller test gems have also run unchanged on native quartz.</p>
+<h2 id="linux">Install on Linux</h2>
+<p><a href="download.html">Choose one download</a> for x86-64 Linux with glibc 2.36 or newer. Check with <code>ldd --version</code>. The preview was tested on Fedora with AMD graphics. Xonotic needs X11 or XWayland, EGL, OpenGL 3.2+, PulseAudio or PipeWire Pulse, curl, Python 3, Bash, sha256sum and flock.</p>
+<p>The distro packages install the framework for everyone. The generic installer works in your home directory. Verify the <a href="https://store.quartz-os.org/linux-preview-4/SHA256SUMS">package checksums</a> before running the installer. Each download also has a detached OpenPGP signature. The RPM includes an embedded signature.</p>
+<div id="verify"></div><details><summary>Verify a download with GnuPG</summary>
+<p>In your download directory, set <code>file</code> to the filename you chose. Use the original filename. Compare the key fingerprint with <code>9D6118FE5A43FE78631E1B6493B3718C8175142A</code> before verifying.</p>
+<pre><code>file=quartz-framework.deb
+base=https://store.quartz-os.org/linux-preview-4
+curl -fSLO "$base/quartz.asc"
+curl -fSL "$base/$file.sig" -o "$file.openpgp"
+gpg --show-keys --fingerprint quartz.asc</code></pre>
+<p>If the fingerprint matches, verify the file in a temporary keyring. Stop if verification fails.</p>
+<pre><code>keys=$(mktemp -d)
+gpg --homedir "$keys" --import quartz.asc &amp;&amp;
+gpg --homedir "$keys" --verify "$file.openpgp" "$file"</code></pre>
+<p>On Fedora, you can also check the embedded signature with <code>rpmkeys --checksig quartz-framework.rpm</code> after importing the verified key with <code>sudo rpm --import quartz.asc</code>.</p></details>
+<h3>Install and uninstall commands</h3>
+<p>Run the commands for your package in your download directory. Remove games first if you want to reclaim their space. Before removing a system package run <code>quartz-gem unlink</code> from each account that uses it.</p>
+<details name="packages"><summary>Fedora · RPM</summary><p>Install</p><pre><code>sudo dnf install ./quartz-framework.rpm</code></pre><p>Uninstall</p><pre><code>sudo dnf remove quartz-framework</code></pre></details>
+<details name="packages"><summary>Debian / Ubuntu · DEB</summary><p>Install</p><pre><code>sudo apt install ./quartz-framework.deb</code></pre><p>Uninstall</p><pre><code>sudo apt remove quartz-framework</code></pre></details>
+<details name="packages"><summary>Arch Linux · PKG</summary><p>Install</p><pre><code>sudo pacman -U ./quartz-framework.pkg.tar.zst</code></pre><p>Uninstall</p><pre><code>sudo pacman -R quartz-framework</code></pre></details>
+<details name="packages"><summary>Generic Linux · CLI</summary><p>Install</p><pre><code>chmod +x quartz-install
+./quartz-install install
+./quartz-install check</code></pre><p>Uninstall</p><pre><code>./quartz-install uninstall</code></pre></details>
+
+<h3>Upgrading from an earlier preview</h3>
+<p>For distro packages, install the newer package using the same command. For a generic installation, move any existing <code>~/.local/lib/quartz.previous</code> backup to a safe location first. Download the new generic <code>quartz-install</code>. Run <code>chmod +x quartz-install</code>, then <code>./quartz-install upgrade</code>. This keeps the original framework in <code>~/.local/lib/quartz.previous</code>. Your existing <code>~/Applications/Xonotic.gem</code> is registered automatically.</p>
+<h3>Command names and login</h3>
+<p>Include <code>~/.local/bin</code> in your PATH. For this shell, run <code>export PATH="$HOME/.local/bin:$PATH"</code>. All packages provide <code>quartz-gem</code>. Preview 4 registers <code>gem</code> when the name is free. If Ruby owns it, use <code>quartz-gem</code> for the personal commands below. After a distro install, sign out and back in to activate the watcher and file association. Keep the generic installer for removal.</p>
+<h2 id="xonotic">Play Xonotic</h2>
+<p><a href="https://store.quartz-os.org/linux-preview-1/Xonotic.gem">Download Xonotic.gem</a> and double-click it to play without installing. Choose <strong>Open With → Quartz</strong> if prompted. Keep the original filename. The desktop handler verifies the official release before launch.</p>
+<p>To install, move the file to <code>~/Applications</code>. Alternatively, download and install from the repository in one step.</p>
+<pre><code>gem install xonotic</code></pre>
+<p>Open <strong>Xonotic</strong> from the Games menu or type <code>xonotic</code>. For an optional desktop shortcut run <code>gem shortcut xonotic</code>. Some desktops hide icons or ask you to allow launching.</p>
+<details><summary>Portable launch from a terminal</summary><p>Check the <a href="https://store.quartz-os.org/linux-preview-1/SHA256SUMS">checksum</a> before running a downloaded file. The CLI accepts trusted local modifications.</p><pre><code>gem run ./Xonotic.gem</code></pre></details>
+<p>The generic installer uses shared-mime-info and desktop-file-utils for file icons and opening gems. Desktop shortcuts use xdg-user-dirs.</p>
+<h3>Share one game across accounts</h3>
+<p>With a distro package installed, the administrator can install one copy in <code>/opt/quartz/Applications</code>. Each user starts the game without sudo. A personal copy takes priority.</p>
+<pre><code>sudo /usr/bin/quartz-gem install --system xonotic</code></pre>
+<p>Use <code>xonotic --match</code> for a temporary bot match or <code>xonotic --online</code> to contact public servers. Servers see your IP address. Signed identities are unavailable. Map downloads require an approved catalog. Alt+Enter toggles fullscreen.</p>
+<h3>Move or uninstall</h3>
+<p>Move the gem out of its Applications directory to keep it as a portable file. The watcher removes its command and menu entry. Move it back under its original name to restore them. The preview recognizes Xonotic.gem. The optional desktop shortcut can be created again.</p>
+<p>On systemd, the directory watcher runs on changes. After a distro package install, sign out and back in to activate your user watcher or run <code>systemctl --user daemon-reload</code> and <code>systemctl --user start quartz-apps.path quartz-apps.service</code>. For a manual refresh use <code>quartz-gem sync</code>. Without systemd keep <code>quartz-gem watch</code> running.</p>
+<p>To delete the personal game file, use <code>quartz-gem uninstall xonotic</code>. To delete the shared file, use <code>sudo /usr/bin/quartz-gem uninstall --system xonotic</code>. Profiles stay under <code>~/.local/share/quartz/xonotic</code> or your XDG data directory. Back them up before removing them separately.</p>
+<p><a href="https://store.quartz-os.org/apps/xonotic/#reviews">Share a comment or review →</a></p>
 <h2 id="native">Boot the native demo</h2>
 <p>The public demo boots the native quartz kernel in QEMU. It runs on an x86-64 Linux host without installing the Linux framework.</p>
 <p>Use x86-64 Linux with stable Rust, QEMU for x86-64, GNU objcopy, timeout, OpenSSH with signing support and Bubblewrap with user and network namespaces enabled. Put the <a href="https://github.com/parallel-minds0/depth">Depth</a> and <a href="https://github.com/quartz-system/quartz">quartz</a> checkouts side by side. Run these commands from the quartz checkout.</p>
@@ -67,7 +113,7 @@ main</code></pre>
 <p>The launcher can give the reader access to the message. Copying the gem carries the message with it. Access to documents on your computer still depends on what you grant when you launch it.</p>
 <h3>Changing what travels with the app</h3>
 <p>Imagine a game with a custom map. Unpack a copy, put the map where the game looks for it, then repack the directory into a new gem. You can edit those files with ordinary tools. The current Linux preview uses the command line for packing and inspection. Browsing directly in GNOME Files or Dolphin is a goal.</p>
-<p><a href="book/#gems">Read about game mods and private libraries in the Book →</a></p>
+<p><a href="book/index.html#gems">Read about game mods and private libraries in the Book →</a></p>
 <h3>Updates and signatures</h3>
 <p>The development preview can install a single-file gem, update it and roll back one release. The rollback copy stays on the machine. A verified launch checks the publisher and the files listed in the signed release. Adding a map changes what you have, so the modified copy no longer passes that check.</p>
 <p>Attach a signed gem to a repository and quartz checks that the channel recognizes your copy. Sync when you want the next compatible release, or pin this one. The subscription stays on your machine. You can detach offline. If you repack a gem with a custom map, sync leaves the edited file alone.</p>
@@ -76,7 +122,7 @@ main</code></pre>
 <h2 id="desktop">The Fedora desktop</h2>
 <p>The planned distribution will include the framework and command-line gem manager. The installer design offers KDE Plasma by default and allows a different desktop selection.</p>
 <p>Fedora will manage the host and its updates. On existing distributions, the standalone framework is designed to preserve the current desktop.</p>
-</article></main>
+<a href="#main">Back to top ↑</a></div></div></main>
 <footer><a class="brand" href="index.html"><img width="26" height="32" src="mark.svg" alt="">quartz</a>
 <a href="index.html#help">Contribute</a><a href="mailto:security@quartz-os.org">Security</a><a href="mailto:hello@quartz-os.org">Contact</a></footer>
 </body>

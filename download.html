@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Download quartz for Linux · quartz</title>
+  <meta name="description" content="Get the Linux framework, check signatures and try Xonotic.">
+  <meta property="og:title" content="Download quartz for Linux · quartz">
+  <meta property="og:description" content="Get the Linux framework, check signatures and try Xonotic.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mast.css">
+  <link rel="stylesheet" href="publication.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="wordmark" href="index.html"><img src="mark.svg" width="30" height="37" alt="">quartz</a>
+  <nav aria-label="Main">
+    <details><summary aria-controls="destinations">Menu</summary></details>
+    <div id="destinations">
+      <a href="index.html">Overview</a>
+      <a href="https://store.quartz-os.org/">Applications</a>
+      <a href="https://docs.quartz-os.org/">Documentation</a>
+      <a href="journal.html">Journal</a>
+      <a href="project.html">Project</a>
+      <a href="download.html" aria-current="page">Download</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<section class="story" id="download-page">
+  <h1 id="try">Download <em>quartz</em></h1>
+  <p>Linux preview 4 · x86-64 · glibc 2.36 or newer · <a href="guide.html#linux">System requirements</a></p>
+  <div class="panel">
+    <div id="linux">
+      <h2>1. Get the framework</h2>
+      <p>Choose a package for everyone or the generic installer for your account.</p>
+      <div class="platforms"><a class="get" href="https://store.quartz-os.org/linux-preview-4/quartz-framework.rpm"><img width="29" height="29" src="icons/fedora.svg" alt=""><span>Fedora<small>RPM ↓</small></span></a>
+<a class="get" href="https://store.quartz-os.org/linux-preview-4/quartz-framework.deb"><img width="29" height="29" src="icons/debian.svg" alt=""><span>Debian / Ubuntu<small>DEB ↓</small></span></a>
+<a class="get" href="https://store.quartz-os.org/linux-preview-4/quartz-framework.pkg.tar.zst"><img width="29" height="29" src="icons/arch.svg" alt=""><span>Arch Linux<small>PKG ↓</small></span></a>
+<a class="get" href="https://store.quartz-os.org/linux-preview-4/quartz-install"><img width="29" height="29" src="icons/linux.svg" alt=""><span>Generic Linux<small>CLI ↓</small></span></a>
+</div>
+      <details><summary>Installation and removal</summary>
+      <p>Run from the download folder. Before removing a distro package, run <code>quartz-gem unlink</code> in your account.</p><details name="packages"><summary>Fedora · RPM</summary><p>Install</p><pre><code>sudo dnf install ./quartz-framework.rpm</code></pre><p>Uninstall</p><pre><code>sudo dnf remove quartz-framework</code></pre></details>
+<details name="packages"><summary>Debian / Ubuntu · DEB</summary><p>Install</p><pre><code>sudo apt install ./quartz-framework.deb</code></pre><p>Uninstall</p><pre><code>sudo apt remove quartz-framework</code></pre></details>
+<details name="packages"><summary>Arch Linux · PKG</summary><p>Install</p><pre><code>sudo pacman -U ./quartz-framework.pkg.tar.zst</code></pre><p>Uninstall</p><pre><code>sudo pacman -R quartz-framework</code></pre></details>
+<details name="packages"><summary>Generic Linux · CLI</summary><p>Install</p><pre><code>chmod +x quartz-install
+./quartz-install install
+./quartz-install check</code></pre><p>Uninstall</p><pre><code>./quartz-install uninstall</code></pre></details>
+</details>
+      <p><a href="guide.html#linux">Upgrading from an earlier preview?</a></p>
+    </div>
+    <div id="xonotic">
+      <h2 id="gems">2. Download a gem</h2>
+      <p>Open the file with quartz, or move it into <code>~/Applications</code> to install.</p>
+      <a class="get" href="https://store.quartz-os.org/linux-preview-1/Xonotic.gem">Xonotic.gem · 2.06 GB ↓</a>
+      <div class="either">or</div>
+      <h2>Install from the repository</h2>
+      <p>If Ruby owns <code>gem</code>, use <code>quartz-gem</code> instead.</p>
+      <pre><code>gem install xonotic</code></pre>
+    </div>
+  </div>
+  <p>Once installed, open <strong>Xonotic</strong> from the app menu or type <code>xonotic</code>. Move the file out of <code>~/Applications</code> to unregister it.</p>
+  <div class="release-links"><a href="guide.html#linux">Setup and removal</a><a href="https://store.quartz-os.org/apps/xonotic/">Xonotic in the store →</a><a href="guide.html#xonotic">Controls and offline play</a><a href="https://store.quartz-os.org/linux-preview-4/SHA256SUMS">Framework checksums</a><a href="guide.html#verify">Verify signatures</a><a href="https://store.quartz-os.org/linux-preview-4/preview-source.tar.gz">Source and licenses</a></div>
+</section>
+
+</main>
+<footer><a class="brand" href="index.html"><img width="26" height="32" src="mark.svg" alt="">quartz</a>
+<a href="guide.html">Field guide</a><a href="docs/design.html">Design Manual</a>
+<a href="https://github.com/quartz-system/quartz-framework">Source</a>
+<a href="project.html#help">Contribute</a><a href="mailto:security@quartz-os.org">Security</a><a href="mailto:hello@quartz-os.org">Contact</a></footer>
+</body></html>
