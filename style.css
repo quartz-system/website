@@ -111,3 +111,6 @@ td,th{font-size:14px;padding:8px}
   #xonotic{border:0;border-top:1px solid var(--line)}
   .panel pre{font-size:13px}
 }
+
+@media(min-width:761px){.panel h3:first-child+p{min-height:3.16em}}
+@media(min-width:1150px){.panel h3:first-child+p{min-height:0}}
