@@ -29,36 +29,43 @@
     <h1>A longer life for<br><em>Linux software.</em></h1>
     <p>quartz is an experimental compatibility framework for Linux. Its goal is to keep the same application binary running across distributions and system upgrades.</p>
     <p>Our first game port is Xonotic. The game, its maps and its textures travel together in one file. Your player settings stay on your machine.</p>
-    <div class="buttons"><a class="primary" href="#download">Get the Linux preview <span>↓</span></a><a href="#framework">How it works →</a></div>
+    <div class="buttons"><a class="primary" href="#download">Try a gem on Linux <span>↓</span></a><a href="#framework">How it works →</a></div>
   </section>
   <figure><img class="art" src="crystal.svg" width="600" height="500" alt="Blue ink illustration of intergrown quartz crystals"><figcaption>Fig. 1 &nbsp; <i>Rock crystal</i> &nbsp; · &nbsp; SiO₂</figcaption></figure>
 </div>
 <section class="story" id="download">
-  <div>
-    <h2>Install the<br>framework</h2>
-    <p>Linux preview 1 · x86-64</p>
-    <div class="buttons"><a class="primary" href="https://store.quartz-os.org/linux-preview-1/quartz-install">Download quartz-install <span>↓</span></a></div>
-    <p class="release-links"><a href="https://store.quartz-os.org/linux-preview-1/SHA256SUMS">Checksums</a> · <a href="https://store.quartz-os.org/linux-preview-1/preview-source.tar.gz">Source and licenses</a></p>
-  </div>
-  <div>
-    <p>Run these commands in your download directory. The installer puts the framework in your home directory. No root access is required.</p>
-    <pre><code>chmod +x quartz-install
+  <h2 id="try">Try a gem on Linux</h2>
+  <p>Developer preview 1 · x86-64 · Tested on Fedora</p>
+  <div class="panel">
+    <div id="linux">
+      <h3>1. Get the framework</h3>
+      <p>Install once on your Linux desktop. No root access required.</p>
+      <a class="get" href="https://store.quartz-os.org/linux-preview-1/quartz-install">Download quartz-install ↓</a>
+      <details open><summary>Installation commands</summary>
+        <p>From your download directory, run</p>
+        <pre><code>chmod +x quartz-install
 ./quartz-install install
 ./quartz-install check
 export PATH="$HOME/.local/bin:$PATH"</code></pre>
-    <p>If you already have a command called <code>gem</code>, use <code>quartz-gem</code> below. <a href="guide.html#linux">Requirements and setup →</a></p>
+      </details>
+      <details><summary>Already using RubyGems?</summary>
+        <p>If the name <code>gem</code> is taken, the installer uses <code>quartz-gem</code>. Substitute that name in the game commands.</p>
+      </details>
+    </div>
+    <div id="xonotic">
+      <h3 id="gems">2. Download a gem</h3>
+      <p>Keep Xonotic anywhere. Run it from the folder where you saved it.</p>
+      <a class="get" href="https://store.quartz-os.org/linux-preview-1/Xonotic.gem">Xonotic.gem · 2.06 GB ↓</a>
+      <pre><code>gem run ./Xonotic.gem</code></pre>
+      <div class="either">or</div>
+      <h3>Install from the repository</h3>
+      <p>Get the same file in <code>~/Applications</code>.</p>
+      <pre><code>gem install xonotic
+gem run xonotic</code></pre>
+    </div>
   </div>
-</section>
-<section class="story" id="xonotic">
-  <div><h2>Play <em>Xonotic</em></h2>
-    <p>An unofficial port of the open-source arena shooter. Both options give you the same 2.06 GB game file.</p>
-    <a href="guide.html#xonotic">Controls and offline play →</a>
-  </div>
-  <div>
-    <h3>Release in progress</h3>
-    <p>The Linux installer is available now. The game is uploading to the quartz repository. Downloads will open after the server verifies the complete file.</p>
-    <a href="https://store.quartz-os.org/linux-preview-1/">Check the release page →</a>
-  </div>
+  <p>Only run trusted gems. Both options fetch a small launcher on first use.</p>
+  <div class="release-links"><a href="guide.html#linux">Requirements</a><a href="guide.html#xonotic">Controls and offline play</a><a href="https://store.quartz-os.org/linux-preview-1/SHA256SUMS">Checksums</a><a href="https://store.quartz-os.org/linux-preview-1/preview-source.tar.gz">Source and licenses</a></div>
 </section>
 <section class="story" id="framework">
   <h2>What stays with<br>the application?</h2>
