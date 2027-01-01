@@ -62,3 +62,13 @@ article .folio{margin:0 0 1.2rem;color:var(--wine)}
 .essay>p+p{margin-top:1.1em}
 .essay h2,.essay h1{text-wrap:balance}
 .essay li+li{margin-top:.65em}
+.essay table{overflow-wrap:normal}
+.essay tr>th:first-child{white-space:nowrap;width:1%}
+@media(max-width:42rem){
+  .essay table,.essay tbody,.essay tr,.essay td,.essay th[scope=row]{display:block}
+  .essay thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .essay tr>th:first-child{width:auto}
+  .essay tbody th,.essay td{padding:.75rem;font-size:1rem}
+  .essay td::before{content:attr(data-label);display:block;font-weight:600;margin-bottom:.2rem}
+  .essay tbody tr+tr{margin-top:1rem}
+}
