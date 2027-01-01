@@ -36,7 +36,8 @@
 <p class="folio">Field note 01 &nbsp; / &nbsp; Xonotic</p>
 <p>Copy a game to a friend’s computer. You want them to have the arena you spent a weekend building. Do you also want them to inherit your mouse sensitivity?</p>
 <p>That question gave us a useful way to think about the boundary between a gem and a profile. In the Xonotic preview, the engine, maps and textures travel together in <code>Xonotic.gem</code>. Player settings live in a separate profile. Moving the game out of Applications leaves those settings in place.</p>
-<p>For a custom edition of a game, you can unpack a gem, add the map and pack it again. There’s a consequence. The publisher signed the original release, so you can no longer verify your new copy against that signature. Keep the original if you need a clean starting point.</p>
+<p>You can unpack the gem, add your map under <code>mods/</code> and pack it again. Attach the original release before editing if you want updates. When both releases allow additions there, <a href="guide.html#updates">sync</a> keeps your map. The publisher’s signature covers the original files. Your map travels with the game as a local addition, and the modified gem no longer matches the original download byte for byte.</p>
+<p>Loading the map in Xonotic is a separate step. If you edit the packed game data in <code>assets/base.tree</code>, sync treats that whole file as one change.</p>
 <p><a href="guide.html#gems">Read the field guide on gems →</a></p>
 <h2 id="libraries">What travels with the binary?</h2>
 <p class="folio">Field note 02 &nbsp; / &nbsp; Compatibility</p>

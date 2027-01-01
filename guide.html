@@ -46,11 +46,11 @@
 <p>quartz is an operating system architecture. The quartz framework is an implementation of its application contract on another operating system.</p>
 <h2 id="linux">Install on Linux</h2>
 <p><a href="download.html">Choose one download</a> for x86-64 Linux with glibc 2.36 or newer. Check with <code>ldd --version</code>. The preview was tested on Fedora with AMD graphics. Xonotic needs X11 or XWayland, EGL, OpenGL 3.2+, PulseAudio or PipeWire Pulse, curl, Python 3, Bash, sha256sum and flock.</p>
-<p>The distro packages install the framework for everyone. The generic installer works in your home directory. Verify the <a href="https://store.quartz-os.org/linux-preview-4/SHA256SUMS">package checksums</a> before running the installer. Each download also has a detached OpenPGP signature. The RPM includes an embedded signature.</p>
+<p>The distro packages install the framework for everyone. The generic installer works in your home directory. Verify the <a href="https://store.quartz-os.org/linux-preview-7.1/SHA256SUMS">package checksums</a> before running the installer. Each download also has a detached OpenPGP signature. The RPM includes an embedded signature.</p>
 <div id="verify"></div><details><summary>Verify a download with GnuPG</summary>
 <p>In your download directory, set <code>file</code> to the filename you chose. Use the original filename. Compare the key fingerprint with <code>9D6118FE5A43FE78631E1B6493B3718C8175142A</code> before verifying.</p>
 <pre><code>file=quartz-framework.deb
-base=https://store.quartz-os.org/linux-preview-4
+base=https://store.quartz-os.org/linux-preview-7.1
 curl -fSLO "$base/quartz.asc"
 curl -fSL "$base/$file.sig" -o "$file.openpgp"
 gpg --show-keys --fingerprint quartz.asc</code></pre>
@@ -71,7 +71,7 @@ gpg --homedir "$keys" --verify "$file.openpgp" "$file"</code></pre>
 <h3>Upgrading from an earlier preview</h3>
 <p>For distro packages, install the newer package using the same command. For a generic installation, move any existing <code>~/.local/lib/quartz.previous</code> backup to a safe location first. Download the new generic <code>quartz-install</code>. Run <code>chmod +x quartz-install</code>, then <code>./quartz-install upgrade</code>. This keeps the original framework in <code>~/.local/lib/quartz.previous</code>. Your existing <code>~/Applications/Xonotic.gem</code> is registered automatically.</p>
 <h3>Command names and login</h3>
-<p>Include <code>~/.local/bin</code> in your PATH. For this shell, run <code>export PATH="$HOME/.local/bin:$PATH"</code>. All packages provide <code>quartz-gem</code>. Preview 4 registers <code>gem</code> when the name is free. If Ruby owns it, use <code>quartz-gem</code> for the personal commands below. After a distro install, sign out and back in to activate the watcher and file association. Keep the generic installer for removal.</p>
+<p>Include <code>~/.local/bin</code> in your PATH. For this shell, run <code>export PATH="$HOME/.local/bin:$PATH"</code>. All packages provide <code>quartz-gem</code>. Preview 7.1 registers <code>gem</code> when the name is free. If Ruby owns it, use <code>quartz-gem</code> for the personal commands below. After a distro install, sign out and back in to activate the watcher and file association. Keep the generic installer for removal.</p>
 <h2 id="xonotic">Play Xonotic</h2>
 <p><a href="https://store.quartz-os.org/linux-preview-1/Xonotic.gem">Download Xonotic.gem</a> and double-click it to play without installing. Choose <strong>Open With → Quartz</strong> if prompted. Keep the original filename. The desktop handler verifies the official release before launch.</p>
 <p>To install, move the file to <code>~/Applications</code>. Alternatively, download and install from the repository in one step.</p>
@@ -114,11 +114,14 @@ main</code></pre>
 <h3>Changing what travels with the app</h3>
 <p>Imagine a game with a custom map. Unpack a copy, put the map where the game looks for it, then repack the directory into a new gem. You can edit those files with ordinary tools. The current Linux preview uses the command line for packing and inspection. Browsing directly in GNOME Files or Dolphin is a goal.</p>
 <p><a href="book/index.html#gems">Read about game mods and private libraries in the Book →</a></p>
-<h3>Updates and signatures</h3>
-<p>The development preview can install a single-file gem, update it and roll back one release. The rollback copy stays on the machine. A verified launch checks the publisher and the files listed in the signed release. Adding a map changes what you have, so the modified copy no longer passes that check.</p>
-<p>Attach a signed gem to a repository and quartz checks that the channel recognizes your copy. Sync when you want the next compatible release, or pin this one. The subscription stays on your machine. You can detach offline. If you repack a gem with a custom map, sync leaves the edited file alone.</p>
+<h3 id="updates">Updates and signatures</h3>
 <p><em>An application belongs to its owner. A repository is an optional source of updates.</em></p>
-<p>These signed repository operations are separate from the fixed Xonotic preview. Run only gems you trust.</p>
+<p>Repository installs already track updates. If you have the original download in <code>~/Applications/Xonotic.gem</code>, run <code>quartz-gem attach xonotic</code> once. The framework checks your copy against the signed inventory. Generic Linux installations need <code>gpgv</code> and coreutils.</p>
+<pre><code>quartz-gem status xonotic
+quartz-gem sync xonotic</code></pre>
+<p>Include the application name to request an update. Running <code>quartz-gem sync</code> alone refreshes desktop entries. To stop tracking updates while keeping the game installed, run <code>quartz-gem detach xonotic</code>. This works offline.</p>
+<p>Sync compares the last signed inventory, your files and the incoming release. If both sides changed the same file differently, repeat the sync command with <code>--keep PATH</code> for your copy or <code>--take PATH</code> for the publisher’s. Use <code>--save PATH</code> to save your version separately in the current directory before taking the update.</p>
+<p>To restore the previous local release, run <code>quartz-gem rollback xonotic</code>. This pins the restored version. Run <code>quartz-gem unpin xonotic</code> to allow updates again.</p>
 <h2 id="desktop">The Fedora desktop</h2>
 <p>The planned distribution will include the framework and command-line gem manager. The installer design offers KDE Plasma by default and allows a different desktop selection.</p>
 <p>Fedora will manage the host and its updates. On existing distributions, the standalone framework is designed to preserve the current desktop.</p>
