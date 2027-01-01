@@ -46,3 +46,13 @@ article .folio{margin:0 0 1.2rem;color:var(--wine)}
 }
 .spread h2{text-wrap:balance}
 @media(max-width:340px){.hero .buttons{gap:.5rem}}
+
+.preview-warning{border-block:1px solid var(--wine);background:var(--surface)}
+.preview-warning>div{width:min(1130px,88%);margin:auto;padding:clamp(1.4rem,3vw,2.6rem) 0}
+.preview-warning h2{font-size:clamp(2.1rem,4.4vw,4.1rem);color:var(--wine);line-height:1.06;text-wrap:balance}
+.preview-warning p{max-width:79ch;margin:.75rem 0 0;color:var(--ink)}
+.preview-warning nav{display:flex;flex-wrap:wrap;gap:0 2rem;margin-top:.65rem}
+.preview-warning a{padding:.55rem 0;text-decoration:underline;text-underline-offset:.2em}
+.essay>p+p{margin-top:1.1em}
+.essay h2,.essay h1{text-wrap:balance}
+.essay li+li{margin-top:.65em}
