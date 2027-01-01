@@ -33,6 +33,7 @@ dd:last-child{margin-bottom:0}
 article>a{display:inline-block;padding:.6rem 1.2rem .6rem 0}
 pre,.comparison{overflow:auto;max-width:100%}
 pre{white-space:pre;font-size:1rem;line-height:1.6;background:var(--terminal)}
+.comparison table{overflow-wrap:normal}
 th{background:var(--surface);text-align:left}
 th,td{padding:.65rem}
 footer{flex-wrap:wrap;font-size:1rem}

@@ -64,7 +64,7 @@ article h3{margin-top:32px}
 article>p:first-of-type{font:24px/1.45 var(--type)}
 pre{padding:20px 22px;border-radius:8px;background:var(--terminal);color:white;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 code{font-family:"Silica Mono","Adwaita Mono",monospace}
-table{border-collapse:collapse;width:100%;font-size:16px}
+table{overflow-wrap:normal;border-collapse:collapse;width:100%;font-size:16px}
 td,th{padding:14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--tint)}
 @media(max-width:960px){

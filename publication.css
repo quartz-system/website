@@ -72,3 +72,7 @@ article .folio{margin:0 0 1.2rem;color:var(--wine)}
   .essay td::before{content:attr(data-label);display:block;font-weight:600;margin-bottom:.2rem}
   .essay tbody tr+tr{margin-top:1rem}
 }
+
+.demo-note{margin:1.4rem 0;padding-left:1rem;border-left:3px solid var(--wine);font:1rem/1.55 "quartz Sans",system-ui,sans-serif;color:var(--soft)}
+.demo-note strong{color:var(--ink)}
+.demo-note a{text-decoration:underline;text-underline-offset:.18em}
